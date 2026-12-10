@@ -1,0 +1,101 @@
+/* 全ページ共通の部品（2026-12-10 改修指示書 ①）：検索・小窓・その他・知らせ・フォーカス */
+
+/* P1-7 キーボードで動かしたときの枠 */
+:focus-visible { outline: 2px solid var(--blue, #246BFF) !important; outline-offset: 2px; border-radius: 6px; }
+.ui-ov :focus-visible, .ui-sh :focus-visible { outline-offset: 1px; }
+
+/* P0-1 検索 */
+.top .search { position: relative; color: var(--ink-3); }
+.top .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 13.5px; color: var(--ink); outline: none; }
+.top .search input::placeholder { color: #6B6F77; }
+.top .search input::-webkit-search-cancel-button { display: none; }
+.top .search:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--blue, #246BFF); }
+.top .search kbd { flex: none; }
+.ui-sr { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px rgba(20,30,60,.3); max-height: 60vh; overflow: auto; }
+.ui-sg { font-size: 12px; font-weight: 500; color: #6B6F77; padding: 8px 10px 4px; }
+.ui-sr a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--ink); }
+.ui-sr a .ic { width: 16px; height: 16px; color: #6B6F77; flex: none; }
+.ui-sr a span { min-width: 0; display: flex; flex-direction: column; }
+.ui-sr a b { font-weight: 500; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-sr a small { font-size: 12px; color: #6B6F77; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-sr a:hover, .ui-sr a.on { background: var(--blue-soft, #EAF1FF); }
+.ui-sm { margin: 0; padding: 14px 10px; font-size: 13px; color: #6B6F77; }
+
+/* 小窓 */
+body.ui-lock { overflow: hidden; }
+.ui-ov { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(17,20,30,.34); backdrop-filter: blur(3px); }
+.ui-md { width: 480px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto; background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 30px 60px -20px rgba(20,30,60,.35); }
+.ui-mh { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.ui-mh > div { flex: 1; }
+.ui-mh h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.ui-mh p { margin: 4px 0 0; font-size: 12.5px; color: #6B6F77; }
+.ui-x { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #6B6F77; flex: none; }
+.ui-x:hover { background: var(--hover, #F3F3F5); }
+.ui-x .ic { width: 16px; height: 16px; }
+.ui-l { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-2); margin: 14px 0 6px; }
+.ui-l em { font-style: normal; font-size: 12px; color: #A8392E; margin-left: 6px; }
+.ui-md input, .ui-md select, .ui-md textarea { width: 100%; box-sizing: border-box; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 11px; padding: 9px 12px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+.ui-md select:disabled { background: var(--soft); color: #6B6F77; }
+.ui-md input:focus, .ui-md select:focus, .ui-md textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--blue, #246BFF); }
+.ui-md textarea { margin-top: 8px; resize: vertical; }
+.ui-two { display: flex; align-items: center; gap: 8px; }
+.ui-two > input { flex: 1; min-width: 0; }
+.ui-two > span { color: #6B6F77; flex: none; }
+.ui-two > .ic { width: 16px; height: 16px; color: #6B6F77; flex: none; }
+.ui-now { font-size: 13px; color: var(--ink-2) !important; background: var(--soft); border-radius: 10px; padding: 9px 12px; white-space: nowrap; }
+.ui-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.ui-unit { position: relative; }
+.ui-unit input { padding-right: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.ui-unit span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #6B6F77; }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ui-chips button { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ui-chips button[aria-pressed="true"] { background: var(--blue-soft, #EAF1FF); color: var(--blue-text, #1D5AE6); box-shadow: inset 0 0 0 1px var(--blue-border, #BDD3FF); }
+.ui-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ui-seg button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border-radius: 12px; font-size: 12px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ui-seg button b { font: 600 15px var(--num, inherit); color: var(--ink); }
+.ui-seg button[aria-checked="true"] { background: var(--blue-soft, #EAF1FF); color: var(--blue-text, #1D5AE6); box-shadow: inset 0 0 0 2px var(--blue, #246BFF); }
+.ui-seg button[aria-checked="true"] b { color: var(--blue-text, #1D5AE6); }
+.ui-ft { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+.ui-need { flex: 1; font-size: 12px; color: #6B6F77; }
+.ui-q, .ui-p { height: 38px; padding: 0 16px; border-radius: 11px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.ui-q { color: var(--ink-2); }
+.ui-q:hover { background: var(--hover, #F3F3F5); }
+.ui-p { background: var(--blue, #246BFF); color: #fff; }
+.ui-p:hover { background: var(--blue-hover, #1F5BD9); }
+.ui-p:disabled { background: #C8DAFF; cursor: not-allowed; }
+
+/* 知らせ（トースト） */
+#ui-toast { position: fixed; left: 50%; bottom: 28px; z-index: 90; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 14px 12px 18px; border-radius: 14px; background: #1D1E22; color: #fff; font-size: 13.5px; box-shadow: 0 16px 36px -14px rgba(0,0,0,.45); transition: .2s; }
+#ui-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#ui-toast button { flex: none; color: #9EC0FF; font-weight: 600; font-size: 13.5px; padding: 4px 6px; border-radius: 8px; }
+
+/* P0-4 その他（下から出るメニュー） */
+.ui-sh { position: fixed; inset: 0; z-index: 85; background: rgba(17,20,30,.34); display: flex; align-items: flex-end; }
+.ui-sh[hidden] { display: none; }
+.ui-shp { width: 100%; max-height: 82vh; overflow: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); }
+.ui-grab { width: 40px; height: 4px; border-radius: 4px; background: #D9DBE0; margin: 2px auto 10px; }
+.ui-shp .ui-mh { align-items: center; }
+.ui-shh { font-size: 12px; font-weight: 500; color: #6B6F77; margin: 14px 2px 8px; }
+.ui-shg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ui-shg a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 14px; background: var(--soft, #F7F7F8); font-size: 14px; color: var(--ink); }
+.ui-shg a .ic { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+.ui-shg a[aria-current="page"] { background: var(--blue-soft, #EAF1FF); color: var(--blue-text, #1D5AE6); font-weight: 500; }
+.ui-shg a[aria-current="page"] .ic { color: var(--blue-text, #1D5AE6); }
+
+@media (max-width: 760px) {
+  .ui-ov { align-items: end; padding: 0; }
+  .ui-md { width: 100%; border-radius: 22px 22px 0 0; max-height: 90vh; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .ui-g2 { grid-template-columns: 1fr; }
+  .ui-ft { flex-wrap: wrap; } .ui-need { flex-basis: 100%; }
+  #ui-toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+.top .search input:focus-visible { outline: none !important; }
+.ui-two > .ui-now { flex: 1; text-align: center; }
+.ui-shp .ui-mh h3 { flex: 1; }
+/* P1-2 スマホの上の帯：売上の札は隠す（ダッシュボードにある）。日付を直すはアイコンだけ */
+@media (max-width: 760px) {
+  .top .goal { display: none !important; }
+  .top .acts .btn-dark { width: 38px; padding: 0 !important; justify-content: center; font-size: 0 !important; gap: 0; }
+  .top .acts .btn-dark .ic { width: 18px; height: 18px; }
+}
+.ui-md input:focus-visible, .ui-md select:focus-visible, .ui-md textarea:focus-visible { outline: none !important; }

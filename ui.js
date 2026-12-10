@@ -1,0 +1,154 @@
+// 全ページ共通の動き（2026-12-10 改修指示書 ①）：検索・日付を直す・新しい案件・その他・行き先リンク・知らせ
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CASTERS = ['佐々木 あや','中村 りん','高木 ゆい','森 さくら','小川 みお','藤井 なつ','石田 かな','岡本 れい','松本 ひな','井上 あおい'];
+const CLIENTS = ['ほしぞら広告','あおば代理店','こもれび商事','ゆうなぎ企画','しらかば通商'];
+const OWNERS = [['山','山本'],['実','実務担当'],['営','営業担当']];
+const TYPES = ['A 選考型','B ギフティング','C イベント','D 著名人'];
+const STEPS = ['候補者リスト提出','起用者へ打診','住所の引き上げ','発送','構成案の提出・お戻し','初稿の提出・お戻し','投稿','投稿URLの回収','数値の取りまとめ','完了報告'];
+const REASONS = ['先方の確認待ち','起用者の都合','発送の遅れ','撮り直し'];
+const deals = () => (typeof D !== 'undefined' ? D : []);
+const md = d => { const t = new Date(2026, 11, 9 + d); return `${t.getMonth() + 1}/${t.getDate()}`; };
+
+/* ---------- 知らせ（トースト） ---------- */
+let toastT;
+function toast(msg, undo) {
+  let el = $('#ui-toast'); if (!el) { el = document.createElement('div'); el.id = 'ui-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button">元に戻す</button>' : ''}`;
+  el.className = 'on'; clearTimeout(toastT); toastT = setTimeout(() => el.className = '', 6000);
+  if (undo) el.querySelector('button').onclick = () => { undo(); el.className = ''; };
+}
+
+/* ---------- 小窓（モーダル）共通 ---------- */
+let back = null;
+function modal(title, sub, html, onReady) {
+  close(); back = document.activeElement;
+  const ov = document.createElement('div'); ov.className = 'ui-ov'; ov.id = 'ui-ov';
+  ov.innerHTML = `<div class="ui-md" role="dialog" aria-modal="true" aria-labelledby="ui-mt"><div class="ui-mh"><div><h3 id="ui-mt">${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div><button type="button" class="ui-x" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>${html}</div>`;
+  document.body.appendChild(ov); document.body.classList.add('ui-lock');
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  $('.ui-x', ov).onclick = close; $$('[data-close]', ov).forEach(b => b.onclick = close);
+  onReady(ov); const f = $('select, input, textarea', ov); if (f) f.focus();
+}
+function close() { const ov = $('#ui-ov'); if (!ov) return; ov.remove(); document.body.classList.remove('ui-lock'); if (back) back.focus(); }
+
+/* ---------- P0-2 日付を直す：案件 → 工程 → 新しい日付 → 理由（必須）→ 保存 ---------- */
+function openDateFix() {
+  const ds = deals();
+  modal('日付を直す', '直すと、案件の担当と依頼した人に知らせが届きます', `
+    <label class="ui-l" for="df-d">案件</label>
+    <select id="df-d"><option value="">案件を選ぶ</option>${ds.map((x, i) => `<option value="${i}">${esc(x[0])}（${esc(x[1])}）</option>`).join('')}</select>
+    <label class="ui-l" for="df-s">工程</label>
+    <select id="df-s" disabled><option>先に案件を選んでください</option></select>
+    <label class="ui-l" for="df-n">新しい日付</label>
+    <div class="ui-two"><span class="ui-now" id="df-now">いまの期日 —</span><svg class="ic"><use href="#i-arrow"/></svg><input id="df-n" type="date" min="2026-12-01"></div>
+    <label class="ui-l" for="df-r">理由<em>必須</em></label>
+    <div class="ui-chips" role="group" aria-label="よくある理由">${REASONS.map(r => `<button type="button" aria-pressed="false">${r}</button>`).join('')}</div>
+    <textarea id="df-r" rows="2" placeholder="ひとこと（例：先方の確認が12/12になるため）"></textarea>
+    <div class="ui-ft"><span class="ui-need" id="df-need">案件・工程・新しい日付・理由を入れると保存できます</span><button type="button" class="ui-q" data-close>やめる</button><button type="button" class="ui-p" id="df-ok" disabled>保存する</button></div>`, ov => {
+    const d = $('#df-d', ov), s = $('#df-s', ov), n = $('#df-n', ov), r = $('#df-r', ov), ok = $('#df-ok', ov);
+    const check = () => { const go = d.value !== '' && !s.disabled && n.value && r.value.trim(); ok.disabled = !go; $('#df-need', ov).style.visibility = go ? 'hidden' : 'visible'; };
+    d.onchange = () => { const x = ds[d.value]; s.disabled = !x;
+      s.innerHTML = x ? [x[4], ...STEPS.filter(t => t !== x[4])].map((t, i) => `<option${i ? '' : ' selected'}>${esc(t)}</option>`).join('') : '<option>先に案件を選んでください</option>';
+      s.onchange(); check(); };
+    s.onchange = () => { const x = ds[d.value]; $('#df-now', ov).textContent = x && s.selectedIndex === 0 ? `いまの期日 ${md(x[5])}` : 'いまの期日 —'; };
+    $$('.ui-chips button', ov).forEach(b => b.onclick = () => { $$('.ui-chips button', ov).forEach(o => o.setAttribute('aria-pressed', o === b)); r.value = b.textContent; check(); });
+    n.oninput = r.oninput = check;
+    ok.onclick = () => { const x = ds[d.value], step = s.value, [, m, dd] = n.value.split('-').map(Number); close();
+      toast(`「${x[0]}」の${step}を${m}/${dd}に変更しました`, () => toast('変更を取り消しました')); };
+  });
+}
+
+/* ---------- P0-3 新しい案件 ---------- */
+function openNewDeal() {
+  modal('新しい案件', '保存すると案件の画面へ進みます。あとから直せます', `
+    <label class="ui-l" for="nd-n">案件名<em>必須</em></label><input id="nd-n" placeholder="例：ブランドA 冬の保湿ケア">
+    <div class="ui-g2">
+      <div><label class="ui-l" for="nd-c">クライアント<em>必須</em></label><select id="nd-c"><option value="">選ぶ</option>${CLIENTS.map(c => `<option>${c}</option>`).join('')}</select></div>
+      <div><label class="ui-l" for="nd-o">担当<em>必須</em></label><select id="nd-o"><option value="">選ぶ</option>${OWNERS.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>
+    </div>
+    <span class="ui-l" id="nd-tl">種類<em>必須</em></span>
+    <div class="ui-seg" role="radiogroup" aria-labelledby="nd-tl">${TYPES.map(t => `<button type="button" role="radio" aria-checked="false" data-t="${t}"><b>${t[0]}</b>${t.slice(2)}</button>`).join('')}</div>
+    <div class="ui-g2">
+      <div><label class="ui-l" for="nd-a">受注額</label><div class="ui-unit"><input id="nd-a" inputmode="numeric" placeholder="1,200,000"><span>円</span></div></div>
+      <div><label class="ui-l" for="nd-m">粗利率</label><div class="ui-unit"><input id="nd-m" inputmode="numeric" value="60"><span>%</span></div></div>
+    </div>
+    <div class="ui-g2">
+      <div><label class="ui-l" for="nd-s">投稿期間</label><div class="ui-two"><input id="nd-s" type="date" aria-label="投稿の始まり"><span>〜</span><input id="nd-e" type="date" aria-label="投稿の終わり"></div></div>
+      <div><label class="ui-l" for="nd-k">起用者数</label><div class="ui-unit"><input id="nd-k" inputmode="numeric" placeholder="10"><span>人</span></div></div>
+    </div>
+    <div class="ui-ft"><span class="ui-need" id="nd-need">案件名・クライアント・担当・種類を入れると保存できます</span><button type="button" class="ui-q" data-close>やめる</button><button type="button" class="ui-p" id="nd-ok" disabled>保存して案件を開く</button></div>`, ov => {
+    let typ = '';
+    const ok = $('#nd-ok', ov), check = () => { const go = $('#nd-n', ov).value.trim() && $('#nd-c', ov).value && $('#nd-o', ov).value && typ; ok.disabled = !go; $('#nd-need', ov).style.visibility = go ? 'hidden' : 'visible'; };
+    $$('.ui-seg button', ov).forEach(b => b.onclick = () => { typ = b.dataset.t; $$('.ui-seg button', ov).forEach(o => o.setAttribute('aria-checked', o === b)); check(); });
+    $$('input, select', ov).forEach(e => e.addEventListener('input', check));
+    $('#nd-a', ov).addEventListener('blur', e => { const v = e.target.value.replace(/[^\d]/g, ''); e.target.value = v ? Number(v).toLocaleString() : ''; });
+    ok.onclick = () => { location.href = 'deal.html?new=1'; };
+  });
+}
+
+/* ---------- P0-1 検索（⌘K / Ctrl+K）：案件・起用者・取引先 ---------- */
+function setupSearch() {
+  const box = $('.top .search'); if (!box) return;
+  box.innerHTML = `<svg class="ic"><use href="#i-search"/></svg><input type="search" id="ui-q" autocomplete="off" aria-label="案件・起用者・取引先を探す" aria-controls="ui-sr" aria-expanded="false" placeholder="${matchMedia('(max-width:760px)').matches ? '探す' : '案件・起用者・取引先を探す'}"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd><div class="ui-sr" id="ui-sr" role="listbox" hidden></div>`;
+  const q = $('#ui-q'), sr = $('#ui-sr'); let cur = -1;
+  const hit = (s, w) => s.toLowerCase().includes(w);
+  const draw = () => { const w = q.value.trim().toLowerCase(); cur = -1;
+    if (!w) { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    let html;
+    if (w.length < 2) html = '<p class="ui-sm">2文字以上で探せます</p>';
+    else {
+      const g = [['案件', deals().filter(x => hit(x[0], w) || hit(x[1], w)).slice(0, 5).map(x => [x[0], `${x[1]}・${x[4]}`, 'deal.html', 'i-deal'])],
+                 ['起用者', CASTERS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, '起用者', 'deal.html', 'i-team'])],
+                 ['取引先', CLIENTS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, `案件 ${deals().filter(x => x[1] === c).length}件`, 'clients.html', 'i-client'])]].filter(x => x[1].length);
+      html = g.length ? g.map(([h, it]) => `<div class="ui-sg">${h}</div>${it.map(([t, s, u, ic]) => `<a role="option" href="${u}"><svg class="ic"><use href="#${ic}"/></svg><span><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join('')}`).join('')
+        : '<p class="ui-sm">見つかりません。条件を変えてください</p>';
+    }
+    sr.innerHTML = html; sr.hidden = false; q.setAttribute('aria-expanded', 'true'); };
+  q.addEventListener('input', draw); q.addEventListener('focus', draw);
+  q.addEventListener('keydown', e => { const it = $$('a', sr);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!it.length) return; cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length; it.forEach((a, i) => a.classList.toggle('on', i === cur)); }
+    else if (e.key === 'Enter' && it.length) { e.preventDefault(); location.href = (it[cur] || it[0]).getAttribute('href'); }
+    else if (e.key === 'Escape') { q.value = ''; draw(); q.blur(); } });
+  document.addEventListener('click', e => { if (!box.contains(e.target)) { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); } });
+}
+
+/* ---------- P0-4 スマホ「その他」：全メニューを下から出す ---------- */
+function setupMore() {
+  const more = $$('.tabbar a').pop(); if (!more || !$('#nav')) return;
+  more.setAttribute('role', 'button'); more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-controls', 'ui-more'); more.setAttribute('aria-label', 'その他のメニュー');
+  const sh = document.createElement('div'); sh.className = 'ui-sh'; sh.id = 'ui-more'; sh.hidden = true;
+  let html = '', open = false;
+  $$('#nav > *').forEach(el => {
+    if (el.classList.contains('nav-h')) { html += `${open ? '</div>' : ''}<div class="ui-shh">${el.textContent}</div><div class="ui-shg">`; open = true; return; }
+    if (!open) { html += '<div class="ui-shg">'; open = true; }
+    const ic = $('use', el); html += `<a href="${el.getAttribute('href')}"${el.classList.contains('on') ? ' aria-current="page"' : ''}><svg class="ic"><use href="${ic ? ic.getAttribute('href') : '#i-dash'}"/></svg>${esc(el.textContent.replace(/\d+$/, '').trim())}</a>`;
+  });
+  sh.innerHTML = `<div class="ui-shp" role="dialog" aria-modal="true" aria-label="すべてのメニュー"><div class="ui-grab"></div><div class="ui-mh"><h3>メニュー</h3><button type="button" class="ui-x" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>${html}${open ? '</div>' : ''}</div>`;
+  document.body.appendChild(sh);
+  const set = v => { sh.hidden = !v; more.setAttribute('aria-expanded', v); document.body.classList.toggle('ui-lock', v); if (v) $('.ui-x', sh).focus(); else more.focus(); };
+  more.addEventListener('click', e => { e.preventDefault(); set(sh.hidden); });
+  sh.addEventListener('click', e => { if (e.target === sh) set(false); });
+  $('.ui-x', sh).onclick = () => set(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden) set(false); });
+}
+
+/* ---------- P0-5 / P1-7 行き先・名前 ---------- */
+function setupLinks() {
+  const g = $('.top .goal'); if (g) { g.href = 'dash.html'; g.setAttribute('aria-label', '今月の売上目標 62%（ダッシュボードを開く）'); }
+  $$('.top .acts .btn').forEach(b => { const t = b.textContent.trim();
+    if (t === '打刻') b.onclick = () => location.href = 'punch.html';
+    if (t === '日付を直す') { b.onclick = openDateFix; b.setAttribute('aria-label', '日付を直す'); } });
+  const bell = $('.top .bell'); if (bell) bell.onclick = () => location.href = 'notice.html';
+  $$('.btn').forEach(b => { if (b.textContent.trim() === '新しい案件') b.onclick = openNewDeal; });
+  const col = $('.ws .collapse'); if (col) col.setAttribute('aria-label', '左のメニューを畳む');
+  $$('[role="tablist"] > button').forEach(b => { if (!b.getAttribute('role')) b.setAttribute('role', 'tab'); });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+const init = () => { setupSearch(); setupMore(); setupLinks(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+window.GVA = { toast, modal, close, openDateFix, openNewDeal };
+})();

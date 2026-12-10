@@ -4,12 +4,12 @@
 
 /* ===== 色の意味の統一（DESIGN.md「色」）参考：Auton / Montra の柔らかい札 =====
    淡い地＋文字＋小さな点だけ。札にアイコンは入れない。信号の色：赤＝遅れ／黄＝もうすぐ／緑＝済み／灰＝先 */
-.pill2, .due { gap: 5px !important; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; font-size: 11.5px !important; font-weight: 400 !important; box-shadow: none !important; }
+.pill2, .due { gap: 5px !important; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; font-size: 12px !important; font-weight: 400 !important; box-shadow: none !important; }
 .pill2::before, .due::before { content: "" !important; width: 5px !important; height: 5px !important; border-radius: 50% !important; margin-right: 0 !important; background: currentColor !important; -webkit-mask: none !important; mask: none !important; }
-.pill2.r, .due.r { background: #FCEFED !important; color: #C25B50 !important; }
-.pill2.o, .due.o, .due.t { background: #EAF2FE !important; color: #3F6FD1 !important; }
-.pill2.g { background: #EBF6EF !important; color: #3C8C60 !important; }
-.pill2.b, .due.b, .pill2.w { background: #F2F3F5 !important; color: #7A7E87 !important; }
+.pill2.r, .due.r { background: #FCEFED !important; color: #A8392E !important; }
+.pill2.o, .due.o, .due.t { background: #EAF1FF !important; color: #2F59B8 !important; }
+.pill2.g { background: #EBF6EF !important; color: #2D7048 !important; }
+.pill2.b, .due.b, .pill2.w { background: #F2F3F5 !important; color: #5C6068 !important; }
 .pill2.b::before, .due.b::before, .pill2.w::before { display: none !important; }
 .sg5 { display: inline-flex; gap: 2px; vertical-align: middle; } .sg5 i { width: 6px; height: 6px; border-radius: 2px; background: #E3E5EA; } .sg5 i.on { background: #8FA6EE; } .sg5.fin i.on { background: #8CCBA6; }
 
@@ -22,9 +22,25 @@
 @media (max-width: 760px) {
   .tabbar { left:12px !important; right:12px !important; bottom:12px !important; height:58px !important; border-radius:20px !important; border:0 !important;
     background:rgba(255,255,255,.94) !important; box-shadow:0 0 0 1px #E6E7EA, 0 10px 30px -12px rgba(20,22,30,.25) !important; padding:6px !important; gap:4px; }
-  .tabbar a { font-size:0 !important; gap:0 !important; border-radius:14px; color:#8A8D94 !important; }
+  .tabbar a { font-size:0 !important; gap:0 !important; border-radius:14px; color:#6B6F77 !important; }
   .tabbar a .ic { width:22px !important; height:22px !important; }
   .tabbar a.on { background:#EEF0F3; color:#15171C !important; }
   body { padding-bottom:84px; }
 }
 .nav a.on .tile .ic { color: #fff; }
+
+/* ===== 2026-12-10 改修指示書 P1-9 青 #246BFF の色見本・P1-8 文字の濃さ ===== */
+:root { --blue: #246BFF; --blue-hover: #1F5BD9; --blue-active: #1B50BF; --blue-soft: #EAF1FF; --blue-border: #BDD3FF; --blue-text: #1D5AE6;
+  --ink-3: #575A62; --ink-4: #6B6F77; }
+.btn-dark:hover, .ui-p:hover { background: var(--blue-hover) !important; }
+.btn-dark:active, .ui-p:active { background: var(--blue-active) !important; }
+/* P2-3 左メニューの色付きタイルをやめて線のアイコンに。選んでいる項目は淡い青 */
+.nav .tile { background: none !important; width: auto !important; height: auto !important; margin-left: 0 !important; border-radius: 0 !important; }
+.nav .tile .ic { color: var(--ink-3) !important; width: 18px !important; height: 18px !important; stroke-width: inherit !important; }
+.nav a.on { background: var(--blue-soft) !important; color: var(--blue-text) !important; }
+.nav a.on .ic, .nav a.on .tile .ic, .nav a.on .b { color: var(--blue-text) !important; }
+/* P2-7 スマホの下のタブが中身に重ならないように */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  .tabbar { bottom: calc(12px + env(safe-area-inset-bottom)) !important; }
+}
