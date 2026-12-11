@@ -930,9 +930,9 @@ function stacked(svgId, tipId, secId, labels, series, colors, opts) {
 }
 function draw() {
   const colors = BZ.map(b => b[1]);
-  legend('l1', [['今月', '#92B5FF'], ['過去の実績', '#B9C9F5'], ['見込み', '', 'fc'], ['目標', '', 'tg3']]);
+  legend('l1', [['今月', '#246BFF'], ['過去の実績', '#5B8FF0'], ['見込み', '', 'fc'], ['目標', '', 'tg3']]);
   const sum = r => [r.reduce((a,b)=>a+b,0)];
-  stacked('s1','t1','c1', M, [{vals:A.map(sum)},{vals:F.map(sum),fc:1}], ['#92B5FF'], { h: 260, max: 500, ticks: [0,100,200,300,400,500], fmt: v => v ? v + '万' : '0', maxW: 22, goal: GOAL, em: 5, hl: 5, dim: '#B9C9F5',
+  stacked('s1','t1','c1', M, [{vals:A.map(sum)},{vals:F.map(sum),fc:1}], ['#246BFF'], { h: 260, max: 500, ticks: [0,100,200,300,400,500], fmt: v => v ? v + '万' : '0', maxW: 22, goal: GOAL, em: 5, hl: 5, dim: '#5B8FF0', _o: '#B9C9F5',
     tip: i => { const a = A[i], f = F[i], at = a.reduce((x,y)=>x+y,0), ft = f.reduce((x,y)=>x+y,0);
       return `<b>${M[i]}</b>` + (i === 5 ? BZ.map(b => `<div>${b[0]}<span>${yen(b[1])}</span></div>`).join('') : '') + `<div class="tot">${at?'実績 '+yen(at):''}${at&&ft?'・':''}${ft?'見込み '+yen(ft):''}<span>${Math.round((at+ft)/GOAL*100)}%</span></div>`; } });
   const TY = [['投稿予定',KIND.post.c],['発送',KIND.ship.c],['工程の期日',KIND.due.c]];

@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -722,6 +722,7 @@ body { background: #EEF0F5 !important; }
 .kt4 dt { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
 .kt4 dd { margin: 8px 0 0; font: 400 28px/1.15 var(--num); letter-spacing: -.02em; }
 .kt4 dd small { font-size: 13px; color: var(--ink-4); margin-left: 3px; letter-spacing: 0; }
+.kt4 dd.kx { margin: 0; font: inherit; letter-spacing: normal; }
 .kt4 .s { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
 .kt4 > div.r dd { color: #A8392E; } .kt4 > div.z dd { color: var(--ink-4); }
 .kt4 .bar { height: 6px; border-radius: 999px; background: #EEF1F7; margin-top: 10px; overflow: hidden; } .kt4 .bar b { display: block; height: 100%; border-radius: 999px; background: #92B5FF; }
@@ -986,16 +987,19 @@ function drawCols(el) {
   for (let v = mn; v <= mx + 1e-9; v += st) g += `<line class="${v === 0 ? 'bl' : 'gl'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}${d.unit && v === mx ? '' : ''}</text>`;
   g += `<text x="${L - 8}" y="9" text-anchor="end" style="font-size:12px">${d.unit || ''}</text>`;
   d.cats.forEach((c, i) => { const x0 = L + i * cw; const em = i === d.em;
-    let bars = ''; d.series.forEach((s, k) => { const v = s.v[i]; if (!v) return; const x = x0 + cw / 2 - (ns * bw + (ns - 1) * 2) / 2 + k * (bw + 2); const y1 = y(Math.max(v, 0)), y2 = y(Math.min(v, 0));
-      const col = v < 0 && s.neg ? s.neg : s.c; const r = Math.min(4, bw / 2);
+    let bars = ''; const none = d.series.every(s => !s.v[i]);   // P2-5：全部0円の月は、棒を出さずに灰色の短い線だけ
+    if (none) bars = `<rect x="${x0 + cw / 2 - 6}" y="${y(0) - 1}" width="12" height="2" rx="1" fill="#C9CDD6"/>`;
+    if (!none) d.series.forEach((s, k) => { const v = s.v[i]; if (!v) return; const x = x0 + cw / 2 - (ns * bw + (ns - 1) * 2) / 2 + k * (bw + 2); const y1 = y(Math.max(v, 0)), y2 = y(Math.min(v, 0));
+      const col = v < 0 && s.neg ? s.neg : s.pat ? `url(#pt-${s.k})` : (em && s.now ? s.now : s.c); const r = Math.min(4, bw / 2);
       bars += v >= 0 ? `<path d="M${x},${y2}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y2}Z" fill="${col}"/>` : `<path d="M${x},${y1}V${y2 - r}Q${x},${y2} ${x + r},${y2}H${x + bw - r}Q${x + bw},${y2} ${x + bw},${y2 - r}V${y1}Z" fill="${col}"/>`; });
     const lab = (!sp || i % 2 === 1 || em) ? `<text x="${x0 + cw / 2}" y="${H - 8}" text-anchor="middle" class="${em ? 'em' : ''}">${d.lab[i]}</text>` : '';
     g += `<g class="cg ${em ? 'em' : ''}" data-i="${i}"><rect class="hl" x="${x0 + 2}" y="${T - 4}" width="${cw - 4}" height="${H - T - B + 8}" rx="8"/>${bars}${lab}<rect class="hit" x="${x0}" y="0" width="${cw}" height="${H}"/></g>`; });
   if (d.target != null) g += `<line class="tg" x1="${L}" x2="${W}" y1="${y(d.target)}" y2="${y(d.target)}"/>`;
-  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg><div class="tip"></div>`;
+  const defs = d.series.filter(s => s.pat).map(s => `<pattern id="pt-${s.k}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><rect width="2" height="4" fill="${s.c}"/></pattern>`).join('');
+  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${g}</svg><div class="tip"></div>`;
   const tip = el.querySelector('.tip');
   el.querySelectorAll('g.cg').forEach((gr) => { gr.onmousemove = (e) => { const i = +gr.dataset.i; const r = el.getBoundingClientRect();
-    tip.innerHTML = `<b>${d.cats[i]}</b>` + d.series.map((s) => `<div><i style="background:${s.v[i] < 0 && s.neg ? s.neg : s.c}"></i>${s.n}<span>${d.fmt[s.k][i]}</span></div>`).join('') + (d.target != null ? `<div><i style="background:#9AA3B5;height:2px"></i>目標<span>${d.tfmt}</span></div>` : '');
+    tip.innerHTML = `<b>${d.cats[i]}</b>` + d.series.map((s) => `<div><i style="background:${s.v[i] < 0 && s.neg ? s.neg : s.pat ? `repeating-linear-gradient(45deg, ${s.c} 0 2px, #fff 2px 4px)` : s.c}"></i>${s.n}<span>${d.fmt[s.k][i]}</span></div>`).join('') + (d.target != null ? `<div><i style="background:#9AA3B5;height:2px"></i>目標<span>${d.tfmt}</span></div>` : '');
     tip.style.display = 'block'; let lx = e.clientX - r.left + 14; if (lx + tip.offsetWidth > r.width) lx = e.clientX - r.left - tip.offsetWidth - 14; tip.style.left = lx + 'px'; tip.style.top = Math.max(0, e.clientY - r.top - 20) + 'px'; };
     gr.onmouseleave = () => { tip.style.display = 'none'; }; });
 }

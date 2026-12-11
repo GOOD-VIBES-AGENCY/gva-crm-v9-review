@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -718,7 +718,7 @@ body { background: #EEF0F5 !important; }
 .td-h h1 { margin: 0; font-size: 30px; font-weight: 500; } .td-h p { margin: 2px 0 0; color: var(--ink-3); } .td-h p b { color: var(--ink); } .td-h .sp { flex: 1; }
 .otabs { display: flex; gap: 2px; border-bottom: 1px solid #E6E8EE; margin-bottom: 14px; overflow-x: auto; }
 .otabs button { height: 38px; padding: 0 12px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-.otabs button b { font: 500 12px var(--num); color: var(--ink-4); background: #EEF0F5; border-radius: 999px; padding: 0 7px; }
+.otabs button b { font: 500 12px var(--num); color: #5C6068; background: #EEF0F5; border-radius: 999px; padding: 0 7px; }
 .otabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #246BFF; }
 @media (max-width: 760px) { .otabs { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 28px; scroll-snap-type: x proximity; } .otabs button { min-height: 44px; } }
 .otabs .avx { width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 500 12px var(--font); display: grid; place-items: center; }
@@ -846,8 +846,8 @@ body { background: #EEF0F5 !important; }
 
     <div class="td2">
       <div>
-        <div class="td-h"><div><h1>ToDo</h1><p>残り <b class="num" id="rem"></b> 件・期限を過ぎた <b class="num" style="color:#A8392E" id="lt"></b> 件</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">期日順</button><button>案件ごと</button></div></div>
-        <div class="otabs" id="ot"></div>
+        <div class="td-h"><div><h1>ToDo</h1><p>残り <b class="num" id="rem"></b> 件・期限を過ぎた <b class="num" style="color:#A8392E" id="lt"></b> 件</p></div><span class="sp"></span><div class="vtabs" role="tablist"><button role="tab" aria-selected="true">期日順</button><button role="tab" aria-selected="false">案件ごと</button></div></div>
+        <div class="otabs" id="ot" role="tablist" aria-label="担当者で絞る"></div>
         <div class="add"><svg class="ic"><use href="#i-plus"/></svg><input id="ai" aria-label="ToDoの内容" placeholder="ToDoを追加（例：候補者に打診）"><select class="f" id="adeal" aria-label="案件"><option value="">案件なし</option></select><label class="f req dpk"><span id="adl">期日（必須）</span><input type="date" id="adue" min="2026-12-09" aria-label="期日（必須）"></label><button class="go" id="ago" disabled>追加</button></div>
         <div id="tlist"></div>
       </div>
@@ -911,7 +911,7 @@ let ow = '山';
 try { ow = new URLSearchParams(location.search).get('o') || '山'; } catch (e) {}
 function render() {
   const tabs = [['all','全員',null],...Object.entries(PP).map(([k,v]) => [k,v[0],v[1]])];
-  document.getElementById('ot').innerHTML = tabs.map(([k,l,c]) => `<button aria-selected="${ow===k}" data-k="${k}">${c?`<span class="avx" style="background:${c}">${k}</span>`:''}${l}<b>${T.filter(t=>!t[5]&&(k==='all'||t[3]===k)).length}</b></button>`).join('');
+  document.getElementById('ot').innerHTML = tabs.map(([k,l,c]) => `<button role="tab" aria-selected="${ow===k}" data-k="${k}">${c?`<span class="avx" style="background:${c}">${k}</span>`:''}${l}<b>${T.filter(t=>!t[5]&&(k==='all'||t[3]===k)).length}</b></button>`).join('');
   document.querySelectorAll('#ot button').forEach(b => b.onclick = () => { ow = b.dataset.k; render(); });
   const L = T.map((t,i)=>[t,i]).filter(([t]) => ow==='all' || t[3]===ow);
   document.getElementById('rem').textContent = L.filter(([t])=>!t[5]).length;

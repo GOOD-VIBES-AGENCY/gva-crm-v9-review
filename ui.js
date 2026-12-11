@@ -157,6 +157,41 @@ function setupMoney() {
   g.setAttribute('aria-label', `今月の受注金額 ${man(MONEY.sales)}、目標 ${man(MONEY.goal)}、達成 ${MONEY.rate}%（ダッシュボードを開く）`);
   g.innerHTML = `<span class="gl">今月の受注金額</span><span class="gv num">${MONEY.rate}<small>%</small></span><span class="gb"><b style="width:${Math.min(100, MONEY.rate)}%"></b></span><span class="gs num">${man(MONEY.sales)} / ${man(MONEY.goal)}</span>`;
 }
+/* P1-6 共通の状態表示：空（EmptyState）・エラー（ErrorState）・読み込み中（Skeleton）
+   見本では URL に ?state=empty / error / loading を付けると、各一覧でその状態を確かめられる */
+const stEmpty = (msg, btn) => `<div class="ui-st" role="status"><img src="tas/tas-done.png" alt=""><p>${msg}</p>${btn || ''}</div>`;
+const stError = (msg = '読み込めませんでした', again = 'もう一度読み込む') => `<div class="ui-st err" role="alert"><p>${msg}</p><button type="button" class="btn btn-line" data-st-retry>${again}</button></div>`;
+const stSkel = (kind = 'rows', n = 5) => `<div class="ui-sk ${kind}" aria-busy="true" aria-label="読み込み中">${Array.from({ length: n }, () => '<i></i>').join('')}</div>`;
+const ST_PAGES = {
+  'deals.html': ['#view', () => stEmpty('条件に合う案件はありません。条件を変えるか、新しい案件を作ってください', '<button type="button" class="btn btn-dark" onclick="GVA.openNewDeal()">新しい案件</button>'), 'rows'],
+  'clients.html': ['#list', () => stEmpty('まだクライアントがありません', '<button type="button" class="btn btn-dark" onclick="document.getElementById(\'add\').click()">クライアント追加</button>'), 'rows'],
+  'notice.html': ['#nlist', () => stEmpty('新しい知らせはありません'), 'rows'],
+  'billing.html': ['.tw', () => stEmpty('請求がまだ登録されていません'), 'cards'],
+};
+const ST_K = new URLSearchParams(location.search).get('state');   // ページ側が URL を書き換える前に読んでおく
+function setupStates() {
+  const k = ST_K, cf = ST_PAGES[location.pathname.split('/').pop() || 'home.html'];
+  if (!k || !cf) return; const el = $(cf[0]); if (!el) return;
+  el.innerHTML = k === 'empty' ? cf[1]() : k === 'error' ? stError() : k === 'loading' ? stSkel(cf[2], cf[2] === 'cards' ? 3 : 5) : el.innerHTML;
+  const r = $('[data-st-retry]', el); if (r) r.onclick = () => { const u = new URL(location.href); u.searchParams.delete('state'); location.href = u.href; };
+}
+/* P1-7 横に流れる表など：キーボードでも動かせるように、フォーカスできるようにして名前を付ける */
+function setupScrollers() {
+  const run = () => document.querySelectorAll('body *').forEach(el => {
+    if (el.hasAttribute('tabindex') || el.closest('.ui-dlg')) return;
+    const ox = getComputedStyle(el).overflowX; if (ox !== 'auto' && ox !== 'scroll') return;
+    if (el.scrollWidth <= el.clientWidth + 1 || el.querySelector('a[href],button,input,select,textarea,[tabindex]')) return;
+    const h = el.closest('section, .card, .nc, .rc')?.querySelector('h2, h3');
+    el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', `${h ? h.textContent.trim() + '：' : ''}横に動かして見る`);
+  });
+  run(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 200); });
+}
+/* P2-1 見本の基準日：右上に1つだけ出す（本番は端末の現在日なので出さない） */
+function setupSampleDate() {
+  const a = $('.top .acts'); if (!a || typeof MONEY === 'undefined' || $('.ui-sd')) return;
+  const [, m, d] = MONEY.today.split('-').map(Number);
+  a.insertAdjacentHTML('afterbegin', `<span class="ui-sd" title="見本の画面は、日付をこの日に固定しています（打刻だけは実際の日時）">見本<span class="ui-sdl">の日付：</span><b class="num">${m}/${d}</b></span>`);
+}
 /* ⓘ：マウスを乗せる・押す・フォーカスで定義を出す */
 function setupTips() {
   const tip = document.createElement('div'); tip.id = 'ui-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
@@ -216,7 +251,17 @@ function setupDialogs() {
   scan();
 }
 
-const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); setupCollapse(); setupDialogs(); };
+const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); setupCollapse(); setupDialogs(); setupSampleDate(); setTimeout(setupStates, 0); setTimeout(setupScrollers, 50); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-window.GVA = { toast, modal, close, openDateFix, openNewDeal, man };
+/* ---------- P1-15 CSVを出す：今の絞り込みの結果を UTF-8（BOM付き）で。ファイル名は gva_<名前>_YYYYMMDD.csv ---------- */
+function csv(name, head, rows) {
+  const q = v => { const t = String(v ?? ''); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const body = [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+  const day = (typeof MONEY !== 'undefined' ? MONEY.today : new Date().toISOString().slice(0, 10)).replace(/-/g, '');
+  const file = `gva_${name}_${day}.csv`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + body], { type: 'text/csv;charset=utf-8' })); a.download = file;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast(`${file} を出しました（${rows.length}行）`);
+}
+window.GVA = { toast, modal, close, openDateFix, openNewDeal, man, csv, empty: stEmpty, error: stError, skel: stSkel};
 })();

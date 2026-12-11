@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -790,6 +790,7 @@ body { background: #EEF0F5 !important; }
 .kt4 dt { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
 .kt4 dd { margin: 8px 0 0; font: 400 28px/1.15 var(--num); letter-spacing: -.02em; }
 .kt4 dd small { font-size: 13px; color: var(--ink-4); margin-left: 3px; letter-spacing: 0; }
+.kt4 dd.kx { margin: 0; font: inherit; letter-spacing: normal; }
 .kt4 .s { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
 .kt4 > div.r dd { color: #A8392E; } .kt4 > div.z dd { color: var(--ink-4); }
 .kt4 .bar { height: 6px; border-radius: 999px; background: #EEF1F7; margin-top: 10px; overflow: hidden; } .kt4 .bar b { display: block; height: 100%; border-radius: 999px; background: #92B5FF; }
@@ -971,7 +972,7 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 
 
 // ===== データ（site/js/data.js の attendanceData と USERS と同じ・架空）=====
-const TODAY = '2026-12-07';           // 見本の基準日（既存の CRM と同じ）
+const TODAY = '2026-12-09';           // 見本の基準日（ほかの画面の MONEY.today と同じ。P2-1）
 const ME = 'u1';                      // 今の担当者：山本さん（管理者）
 const USERS = [
   { id: 'u1', name: '山本さん' }, { id: 'u2', name: '社内の実務担当' }, { id: 'u3', name: '社内の営業担当' }, { id: 'u4', name: '何も無い担当者' },
@@ -1004,7 +1005,7 @@ function attendanceData() {
     u5: (i) => ({ clockIn: '10:00', clockOut: '19:00', breaks: [{ start: '13:00', end: '13:30' }] }),
   };
   let i = 0;
-  for (let d = '2026-11-01'; d <= '2026-12-04'; d = addDays(d, 1)) {
+  for (let d = '2026-11-01'; d <= '2026-12-08'; d = addDays(d, 1)) {
     const w = dow(d);
     if (w === 0 || w === 6 || d === '2026-11-03' || d === '2026-11-23') continue;
     i += 1;
@@ -1016,7 +1017,7 @@ function attendanceData() {
       records.push({ userId: uid, date: d, ...p, breaks: p.breaks.map((b) => ({ ...b })), clockOut: uid === 'u1' && d === '2026-12-04' ? null : p.clockOut });
     }
   }
-  records.push({ userId: 'u2', date: '2026-12-07', clockIn: '09:58', clockOut: null, breaks: [] });
+  records.push({ userId: 'u2', date: '2026-12-09', clockIn: '09:58', clockOut: null, breaks: [] });
   const requests = [
     { id: 'R1', userId: 'u1', type: 'leave', workDate: '2026-11-27', payload: null, reason: '私用（架空）', status: 'approved', reviewerId: 'u1', rejectReason: null },
     { id: 'R2', userId: 'u2', type: 'correction', workDate: '2026-12-03', payload: { clockIn: '09:30', clockOut: '19:00', breaks: [{ start: '12:30', end: '13:30' }] }, reason: '出勤の打刻を忘れた（架空）', status: 'pending', reviewerId: null, rejectReason: null },

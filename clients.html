@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -761,6 +761,7 @@ select.in { appearance: none; padding-right: 30px; background-image: url("data:i
 .kt4 dt { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
 .kt4 dd { margin: 8px 0 0; font: 400 28px/1.15 var(--num); letter-spacing: -.02em; }
 .kt4 dd small { font-size: 13px; color: var(--ink-4); margin-left: 3px; letter-spacing: 0; }
+.kt4 dd.kx { margin: 0; font: inherit; letter-spacing: normal; }
 .kt4 .s { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
 .kt4 > div.r dd { color: #A8392E; } .kt4 > div.z dd { color: var(--ink-4); }
 .kt4 .bar { height: 6px; border-radius: 999px; background: #EEF1F7; margin-top: 10px; overflow: hidden; } .kt4 .bar b { display: block; height: 100%; border-radius: 999px; background: #92B5FF; }
@@ -780,7 +781,7 @@ tr.soft td { color: var(--ink-4); }
 .sr label:focus-within { box-shadow: inset 0 0 0 1.5px #246BFF; background: #fff; }
 .sr label .ic { color: var(--ink-4); width: 15px; height: 15px; flex: none; }
 .sr input { border: 0; background: none; font: inherit; font-size: 13.5px; outline: 0; flex: 1; min-width: 0; }
-.ch2, .cr { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1.2fr) 120px minmax(0,1.5fr) 128px; gap: 14px; align-items: center; padding: 0 20px; }
+.ch2, .cr { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1.2fr) 92px 120px 110px 100px 156px; gap: 14px; align-items: center; padding: 0 20px; }
 .ch2 { height: 40px; font-size: 12px; color: var(--ink-4); border-bottom: 1px solid #EEF0F4; }
 .cr { min-height: 66px; border-bottom: 1px solid #F3F4F7; font-size: 13.5px; }
 .cr:last-child { border-bottom: 0; }
@@ -791,6 +792,13 @@ tr.soft td { color: var(--ink-4); }
 .cr .ml small { display: block; font: 400 12px var(--num); color: var(--ink-4); }
 .cr .ac { display: flex; gap: 6px; justify-content: flex-end; }
 .cr .lbm { display: none; }
+.cr { cursor: pointer; } .cr:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.cr .nm { display: flex; align-items: center; gap: 10px; min-width: 0; } .nmw { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; } .nmw b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.ch2 .r, .cr .r { text-align: right; justify-content: flex-end; } .cr .unp { color: #A8392E; font-weight: 500; }
+.arl { margin-left: 10px; font-size: 12.5px; color: #1D5AE6; font-weight: 500; min-height: 32px; }
+.cdt h4 { display: flex; justify-content: space-between; margin: 14px 0 6px; font-size: 13px; font-weight: 500; } .cdt h4:first-child { margin-top: 0; } .cdt h4 a { font-size: 12.5px; color: #1D5AE6; font-weight: 500; }
+.cdt ul { margin: 0; padding: 0; list-style: none; } .cdt li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid #F1F2F5; font-size: 13px; } .cdt li small { color: var(--ink-3); font-size: 12px; text-align: right; }
+.cdt li a { color: var(--ink); font-weight: 500; } .cdt .mt { color: var(--ink-3); font-size: 12.5px; margin: 0; }
 .sr { padding: 18px 20px !important; background: #FBFCFE; }
 .sr label { height: 44px !important; border-radius: 12px !important; background: #fff !important; box-shadow: inset 0 0 0 1px #E3E6EE, 0 1px 2px rgba(20,30,60,.04) !important; padding: 0 14px !important; }
 .sr label .ic { width: 17px !important; height: 17px !important; color: #1D5AE6 !important; }
@@ -805,19 +813,20 @@ tr.soft td { color: var(--ink-4); }
 .cr .ml .ic { width: 13px; height: 13px; color: var(--ink-4); flex: none; }
 .cr .ml .tel { font: 400 12px var(--num); color: var(--ink-3); }
 .cr { min-height: 72px !important; }
+.nmb { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; } .nmb:hover { text-decoration: underline; }
 .none2 { padding: 24px; text-align: center; color: var(--ink-4); font-size: 13px; }
 .ppl { grid-column: 1 / -1; border-radius: 14px; box-shadow: inset 0 0 0 1px #ECEEF3; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 14px; }
 .ppl .lg { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
 .ppl .bt { grid-column: 1 / -1; display: flex; gap: 6px; }
 .addp { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 860px) {
-  .bq.sm.dz { min-height: 44px; min-width: 56px; }
+  .bq.sm { min-height: 44px; min-width: 56px; }
   .ch2 { display: none; }
   .cr { grid-template-columns: minmax(0,1fr) auto; gap: 2px 10px; padding: 12px 16px; }
   .cr .nm { grid-column: 1; }
-  .cr .ps, .cr .ind, .cr .ml { grid-column: 1; font-size: 12.5px; }
+  .cr .ps, .cr .r { grid-column: 1; font-size: 12.5px; text-align: left; justify-content: flex-start; }
   .cr .lbm { display: inline; color: var(--ink-4); }
-  .cr .ac { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; }
+  .cr .ac { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; }
   .ppl { grid-template-columns: 1fr; }
 }
 
@@ -949,22 +958,41 @@ const indL = k => (IND.find(x => x[0] === k) || ['', 'その他'])[1];
 const C = [['c1','あおば代理店（架空）','beauty'],['c2','ほしぞら広告（架空）','fashion'],['c3','こもれび商事（架空）','food'],['c4','ゆうなぎ企画（架空）','lifestyle'],['c5','しらかば通商（架空）','tech']].map(([id, name, industry]) => { const n = id.slice(1);
   return { id, name, industry, phone: `000-0000-000${n}`, website: `https://example.com/client${n}`, zip: '000-000' + n, prefecture: '架空県', city: `見本市${n}丁目`, address: `架空ビル${n}階`, memo: '',
     people: [{ name: `窓口の担当${n}（架空）`, title: 'マーケティング担当', email: `contact${n}@example.com`, phone: `000-1111-000${n}`, isPrimary: true }, ...(n === '1' ? [{ name: '経理の担当（架空）', title: '経理', email: 'billing1@example.com', phone: '000-1111-0010', isPrimary: false }] : [])] }; });
+function detail(id) { const c = C.find(x => x.id === id), t = st(c);
+  const dl = t.deals.length ? t.deals.map(x => `<li><a href="deal.html">${esc(x[0])}</a><small>${esc(x[4])}</small></li>`).join('') : '<li class="mt">進行中の案件はありません</li>';
+  const il = t.inv.length ? t.inv.map(v => `<li><span>${esc(v.name)}</span><small>${v.issued ? `${man(v.amount)}・${v.paid >= v.amount ? '入金済み' : v.paid ? `一部入金（残り ${man(v.amount - v.paid)}）` : '未入金'}` : 'まだ請求していない'}</small></li>`).join('') : '<li class="mt">請求はまだありません</li>';
+  GVA.modal(esc(c.name), `${indL(c.industry)}・今年の受注金額 ${t.year}・最後の受注 ${t.last}`, `<div class="cdt">
+    <h4>進行中の案件（${t.open}件）</h4><ul>${dl}</ul>
+    <h4>請求（未入金 ${t.due ? man(t.due) : 'なし'}）<a href="billing.html">請求・入金へ</a></h4><ul>${il}</ul>
+    <h4>先方の担当者</h4><ul>${c.people.map(p => `<li><span>${esc(p.name)}${p.isPrimary ? '（主担当）' : ''}</span><small>${esc(p.title || '')}・${esc(p.email || '')}・${esc(p.phone || '')}</small></li>`).join('')}</ul>
+    <h4>メモ・NG条件</h4><p class="mt">${esc(c.memo || 'まだありません（編集から入れられます）')}</p></div>
+    <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="dt-e">編集する</button></div>`, ov => { ov.querySelector('#dt-e').onclick = () => { GVA.close(); open(id); }; }); }
 let q = '', edit = null, dr = null, err = {};
-const ITG = { beauty: '#FBEFF5:#B5517F', fashion: '#F1EEFD:#6E5BD0', food: '#E9F6EF:#2F7A50', lifestyle: '#E6F5F7:#2F8FA0', tech: '#EAF1FF:#2F59B8' };
+const ITG = { beauty: '#FBEFF5:#9A3D68', fashion: '#F1EEFD:#6E5BD0', food: '#E9F6EF:#2F7A50', lifestyle: '#E6F5F7:#1F6E7B', tech: '#EAF1FF:#2F59B8' };
 const itg = k => { const [bg, fg] = (ITG[k] || '#F1F2F5:#5D6372').split(':'); return `<span class="itg" style="background:${bg};color:${fg}">${esc(indL(k))}</span>`; };
+const YEAR = { 'あおば代理店（架空）': ['175万円', '11/5'], 'ゆうなぎ企画（架空）': ['166万円', '12/3'], 'こもれび商事（架空）': ['195万円', '12/1'], 'ほしぞら広告（架空）': ['100万円', '11/12'], 'しらかば通商（架空）': ['67万円', '11/16'] };
+const st = c => { const sh = c.name.replace(/（架空）/, ''), inv = MONEY.invoices.filter(v => v.client === c.name);
+  return { open: D.filter(x => x[1] === sh).length, deals: D.filter(x => x[1] === sh), inv, due: inv.filter(v => v.issued).reduce((t, v) => t + v.amount - v.paid, 0), year: (YEAR[c.name] || ['—'])[0], last: (YEAR[c.name] || ['', '—'])[1] }; };
+let showAr = false;
 const prim = c => c.people.find(p => p.isPrimary) || c.people[0];
 function render() {
-  const L = C.filter(c => !q || c.name.includes(q) || c.people.some(p => p.name.includes(q)));
-  document.getElementById('cnt').textContent = `${L.length}件`;
-  document.getElementById('list').innerHTML = L.length ? `<div class="ch2"><span>会社名</span><span>担当者</span><span>業界</span><span>メール／電話</span><span></span></div>` + L.map(c => { const p = prim(c);
-    return `<div class="cr"><span class="nm">${iniTile(c.name.replace(/（架空）/, ''), 38)}<b>${esc(c.name)}</b></span><span class="ps"><span class="lbm">担当者 </span><span class="pi"><svg class="ic"><use href="#i-team"/></svg></span><span class="pn">${esc(p?.name || '—')}</span></span><span class="ind ps"><span class="lbm">業界 </span>${itg(c.industry)}</span><span class="ml"><span><svg class="ic"><use href="#i-mail"/></svg>${esc(p?.email || '—')}</span><span class="tel"><svg class="ic"><use href="#i-phone"/></svg>${esc(c.phone || '')}</span></span><span class="ac"><button class="bq sm" data-e="${c.id}">編集</button><button class="bq sm dz" data-d="${c.id}">削除</button></span></div>`; }).join('') : '<p class="none2">ありません</p>';
+  const L = C.filter(c => !!c.archived === showAr && (!q || c.name.includes(q) || c.people.some(p => p.name.includes(q))));
+  const nAr = C.filter(c => c.archived).length;
+  document.getElementById('cnt').innerHTML = `${L.length}件${nAr || showAr ? `<button type="button" class="arl" id="arl">${showAr ? '使っているクライアントに戻る' : `アーカイブ済み ${nAr}件を見る`}</button>` : ''}`;
+  document.getElementById('cnt').insertAdjacentHTML('beforeend', `<button type="button" class="arl" id="ccsv">CSVを出す</button>`);
+  document.getElementById('ccsv').onclick = () => GVA.csv('クライアント', ['会社名', '業界', '主担当', 'メール', '電話', '進行中の案件', '今年の受注金額（税抜）', '未入金（税抜・円）', '最後の受注', '状態'], L.map(c => { const t = st(c), p = prim(c); return [c.name, indL(c.industry), p?.name || '', p?.email || '', c.phone || '', t.open, t.year, t.due, t.last, c.archived ? 'アーカイブ' : '使用中']; }));
+  const arl = document.getElementById('arl'); if (arl) arl.onclick = () => { showAr = !showAr; render(); };
+  document.getElementById('list').innerHTML = L.length ? `<div class="ch2"><span>会社名</span><span>担当者</span><span class="r">進行中の案件</span><span class="r">今年の受注金額</span><span class="r">未入金</span><span class="r">最後の受注</span><span></span></div>` + L.map(c => { const p = prim(c);
+    return `<div class="cr" data-open="${c.id}"><span class="nm">${iniTile(c.name.replace(/（架空）/, ''), 38)}<span class="nmw"><b><button type="button" class="nmb" title="詳細を開く">${esc(c.name)}</button></b>${itg(c.industry)}</span></span><span class="ps"><span class="lbm">担当者 </span><span class="pn">${esc(p?.name || '—')}</span></span><span class="r num"><span class="lbm">進行中 </span>${st(c).open}件</span><span class="r num"><span class="lbm">今年 </span>${st(c).year}</span><span class="r num ${st(c).due ? 'unp' : ''}"><span class="lbm">未入金 </span>${st(c).due ? man(st(c).due) : '—'}</span><span class="r num"><span class="lbm">最後の受注 </span>${st(c).last}</span><span class="ac">${c.archived ? `<button class="bq sm" data-ua="${c.id}">元に戻す</button>` : `<button class="bq sm" data-e="${c.id}">編集</button><button class="bq sm" data-ar="${c.id}">アーカイブ</button>`}</span></div>`; }).join('') : (C.length ? (showAr ? GVA.empty('アーカイブ済みのクライアントはありません') : GVA.empty('見つかりません。条件を変えてください')) : GVA.empty('まだクライアントがありません', '<button type="button" class="btn btn-dark" onclick="document.getElementById(\'add\').click()">クライアント追加</button>'));
   document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => open(b.dataset.e));
-  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = C.findIndex(c => c.id === b.dataset.d); const t = C[i];
-    /* Q-12：消す前に確かめる（消したあとの「元に戻す」も残す） */
-    GVA.modal('クライアントを削除しますか', esc(String(t.name || '').slice(0, 60)), `<p style="margin:0;font-size:13.5px;color:var(--ink-2)">削除すると一覧から消えます。すぐ後なら、下に出る「元に戻す」で戻せます。</p>
-      <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="del-ok" style="background:#C2362B">削除する</button></div>`, ov => {
-      ov.querySelector('#del-ok').onclick = () => { GVA.close(); const [c] = C.splice(i, 1); render();
-    toast('クライアントを削除しました', () => { C.splice(i, 0, c); render(); return 'クライアントを元に戻しました'; }); }; }); });
+  /* P1-16：完全な削除はしない。アーカイブ（確認つき）と元に戻すだけ */
+  document.querySelectorAll('[data-ar]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = C.find(x => x.id === b.dataset.ar);
+    GVA.modal('アーカイブしますか', esc(c.name), `<p style="margin:0;font-size:13.5px;color:var(--ink-2)">一覧から外れます。案件・請求の記録は残り、「アーカイブ済み」からいつでも元に戻せます。</p>
+      <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="ar-ok">アーカイブする</button></div>`, ov => {
+      ov.querySelector('#ar-ok').onclick = () => { GVA.close(); c.archived = true; render(); toast('アーカイブしました', () => { c.archived = false; render(); return 'クライアントを元に戻しました'; }); }; }); });
+  document.querySelectorAll('[data-ua]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = C.find(x => x.id === b.dataset.ua); c.archived = false; render(); toast('クライアントを元に戻しました'); });
+  document.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', e => e.stopPropagation()));
+  document.querySelectorAll('.cr[data-open]').forEach(r => { const go = () => detail(r.dataset.open); r.onclick = go; });   /* キーボードは会社名のボタンで開く（行の中にボタンを入れ子にしない） */
   formUI();
 }
 function open(id) { const c = C.find(x => x.id === id); edit = id; err = {};

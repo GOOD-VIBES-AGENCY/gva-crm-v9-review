@@ -750,6 +750,7 @@ tr.soft td { color: var(--ink-4); }
 .msw .mo { display: inline-flex; align-items: center; gap: 4px; }
 .msw .mo button { height: 30px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; color: var(--ink-3); box-shadow: 0 0 0 1px var(--line); background: #fff; }
 .msw .mo button:hover { color: var(--ink); }
+.msw .mo button:disabled { color: #6B6F77; background: #F7F8FA; cursor: not-allowed; box-shadow: 0 0 0 1px #ECEDF0; }
 .msw .mo b { font: 500 16px var(--num); padding: 0 10px; color: var(--ink); }
 .msw p { margin: 0; font-size: 13px; color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
 .pl3 { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
@@ -849,6 +850,7 @@ tr.soft td { color: var(--ink-4); }
   .who { white-space: nowrap; gap: 8px; } .who .ini, .co .ini { width: 24px !important; height: 24px !important; font-size: 12px !important; }
 }
 
+.csvb { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 500; color: #1D5AE6; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; white-space: nowrap; } .csvb:hover { background: #F1F5FF; } @media (max-width: 760px) { .csvb { min-height: 44px; } }
 .lead { margin: -4px 0 14px; font-size: 13px; color: var(--ink-3); max-width: 760px; }
 .bt3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 8px; }
 .bt { position: relative; background: #fff; border-radius: 20px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(20,30,60,.05); display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
@@ -966,7 +968,7 @@ tr.soft td { color: var(--ink-4); }
       <p class="chk" id="chk">請求の合計 <b class="num">160万円</b> − 入金の合計 <b class="num">75万円</b> ＝ 売掛金残高 <b class="num">85万円</b>（円単位で一致）<span>・請求の登録は 2026年10月31日 から（それより前の請求は含まれません）</span></p>
       <details class="miss"><summary><span class="kic r"><svg class="ic"><use href="#i-alert"/></svg></span>請求の入れ忘れ候補 <b class="num">6件</b><span>12月に計上する受注で、請求がまだのもの。月末に締めて登録します</span></summary>
         <ul><li><a href="deal.html">ブランドA 冬の保湿ケア</a><span class="num">80万円</span><button class="hb sm" data-from="ブランドA 冬の保湿ケア" data-amt="800000">請求を作る</button></li><li><a href="deal.html">ブランドB 新色リップ 10名起用</a><span class="num">100万円</span><button class="hb sm" data-from="ブランドB 新色リップ 10名起用" data-amt="1000000">請求を作る</button></li><li><a href="deal.html">ブランドC 冬のギフティング 10名</a><span class="num">45万円</span><button class="hb sm" data-from="ブランドC 冬のギフティング 10名" data-amt="450000">請求を作る</button></li><li><a href="deal.html">架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画</a><span class="num">70万円</span><button class="hb sm" data-from="架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画" data-amt="700000">請求を作る</button></li><li><a href="deal.html">ブランドK 年末の投稿企画</a><span class="num">36万円</span><button class="hb sm" data-from="ブランドK 年末の投稿企画" data-amt="360000">請求を作る</button></li><li><a href="deal.html">ブランドP 年末の店頭配布（担当が空）</a><span class="num">22万円</span><button class="hb sm" data-from="ブランドP 年末の店頭配布（担当が空）" data-amt="220000">請求を作る</button></li></ul></details>
-      <section class="cd"><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-sheet"/></svg></span><h2>請求の一覧</h2><div class="rt"><div class="vtabs" role="tablist" aria-label="状態で絞り込む" id="tabs"></div></div></div>
+      <section class="cd"><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-sheet"/></svg></span><h2>請求の一覧</h2><div class="rt"><div class="vtabs" role="tablist" aria-label="状態で絞り込む" id="tabs"></div><button type="button" class="csvb" id="csv">CSVを出す</button></div></div>
         <div class="tw"><table class="tb3 bl"><thead><tr><th>請求対象月</th><th>案件・クライアント</th><th>請求日</th><th>請求額</th><th>入金済み</th><th>残り</th><th>入金予定日</th><th>状態</th><th><span class="vh">操作</span></th></tr></thead><tbody id="rows"></tbody></table></div>
         <p class="nt" id="empty" hidden></p></section>
       <section class="cd"><div class="sh"><span class="kic g"><svg class="ic"><use href="#i-down"/></svg></span><h2>入金の記録</h2><div class="rt"><span class="nt" style="margin:0">記録・取り消しは管理者だけ。取り消しは消さずに印を付けて残します</span></div></div>
@@ -1013,16 +1015,19 @@ function drawCols(el) {
   for (let v = mn; v <= mx + 1e-9; v += st) g += `<line class="${v === 0 ? 'bl' : 'gl'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}${d.unit && v === mx ? '' : ''}</text>`;
   g += `<text x="${L - 8}" y="9" text-anchor="end" style="font-size:12px">${d.unit || ''}</text>`;
   d.cats.forEach((c, i) => { const x0 = L + i * cw; const em = i === d.em;
-    let bars = ''; d.series.forEach((s, k) => { const v = s.v[i]; if (!v) return; const x = x0 + cw / 2 - (ns * bw + (ns - 1) * 2) / 2 + k * (bw + 2); const y1 = y(Math.max(v, 0)), y2 = y(Math.min(v, 0));
-      const col = v < 0 && s.neg ? s.neg : s.c; const r = Math.min(4, bw / 2);
+    let bars = ''; const none = d.series.every(s => !s.v[i]);   // P2-5：全部0円の月は、棒を出さずに灰色の短い線だけ
+    if (none) bars = `<rect x="${x0 + cw / 2 - 6}" y="${y(0) - 1}" width="12" height="2" rx="1" fill="#C9CDD6"/>`;
+    if (!none) d.series.forEach((s, k) => { const v = s.v[i]; if (!v) return; const x = x0 + cw / 2 - (ns * bw + (ns - 1) * 2) / 2 + k * (bw + 2); const y1 = y(Math.max(v, 0)), y2 = y(Math.min(v, 0));
+      const col = v < 0 && s.neg ? s.neg : s.pat ? `url(#pt-${s.k})` : (em && s.now ? s.now : s.c); const r = Math.min(4, bw / 2);
       bars += v >= 0 ? `<path d="M${x},${y2}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y2}Z" fill="${col}"/>` : `<path d="M${x},${y1}V${y2 - r}Q${x},${y2} ${x + r},${y2}H${x + bw - r}Q${x + bw},${y2} ${x + bw},${y2 - r}V${y1}Z" fill="${col}"/>`; });
     const lab = (!sp || i % 2 === 1 || em) ? `<text x="${x0 + cw / 2}" y="${H - 8}" text-anchor="middle" class="${em ? 'em' : ''}">${d.lab[i]}</text>` : '';
     g += `<g class="cg ${em ? 'em' : ''}" data-i="${i}"><rect class="hl" x="${x0 + 2}" y="${T - 4}" width="${cw - 4}" height="${H - T - B + 8}" rx="8"/>${bars}${lab}<rect class="hit" x="${x0}" y="0" width="${cw}" height="${H}"/></g>`; });
   if (d.target != null) g += `<line class="tg" x1="${L}" x2="${W}" y1="${y(d.target)}" y2="${y(d.target)}"/>`;
-  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg><div class="tip"></div>`;
+  const defs = d.series.filter(s => s.pat).map(s => `<pattern id="pt-${s.k}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><rect width="2" height="4" fill="${s.c}"/></pattern>`).join('');
+  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${g}</svg><div class="tip"></div>`;
   const tip = el.querySelector('.tip');
   el.querySelectorAll('g.cg').forEach((gr) => { gr.onmousemove = (e) => { const i = +gr.dataset.i; const r = el.getBoundingClientRect();
-    tip.innerHTML = `<b>${d.cats[i]}</b>` + d.series.map((s) => `<div><i style="background:${s.v[i] < 0 && s.neg ? s.neg : s.c}"></i>${s.n}<span>${d.fmt[s.k][i]}</span></div>`).join('') + (d.target != null ? `<div><i style="background:#9AA3B5;height:2px"></i>目標<span>${d.tfmt}</span></div>` : '');
+    tip.innerHTML = `<b>${d.cats[i]}</b>` + d.series.map((s) => `<div><i style="background:${s.v[i] < 0 && s.neg ? s.neg : s.pat ? `repeating-linear-gradient(45deg, ${s.c} 0 2px, #fff 2px 4px)` : s.c}"></i>${s.n}<span>${d.fmt[s.k][i]}</span></div>`).join('') + (d.target != null ? `<div><i style="background:#9AA3B5;height:2px"></i>目標<span>${d.tfmt}</span></div>` : '');
     tip.style.display = 'block'; let lx = e.clientX - r.left + 14; if (lx + tip.offsetWidth > r.width) lx = e.clientX - r.left - tip.offsetWidth - 14; tip.style.left = lx + 'px'; tip.style.top = Math.max(0, e.clientY - r.top - 20) + 'px'; };
     gr.onmouseleave = () => { tip.style.display = 'none'; }; });
 }
@@ -1041,6 +1046,7 @@ function draw() {
   document.getElementById('tabs').innerHTML = TABS.map(([k, l, fn]) => `<button role="tab" aria-selected="${k === f}" data-f="${k}">${l}<b>${M.invoices.filter(fn).length}</b></button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { f = b.dataset.f; history.replaceState(null, '', f === 'all' ? 'billing.html' : `billing.html?f=${f}`); draw(); });
   const fn = TABS.find(t => t[0] === f)[2], list = M.invoices.filter(fn);
+  document.getElementById('csv').onclick = () => GVA.csv('請求', ['請求対象月', '件名', 'クライアント', '請求日', '請求額（税抜・円）', '入金済み（税抜・円）', '残り（税抜・円）', '入金予定日', '状態'], list.map(v => [v.billMonth, v.name, v.client, v.issued || '未請求', v.amount, v.paid, v.amount - v.paid, v.due, ST[v.status][0]]));
   document.getElementById('rows').innerHTML = list.map(v => { const [l, t] = ST[v.status];
     return `<tr class="${v.status === 'overdue' ? 'ov' : ''}"><td data-l="請求対象月">${+v.billMonth.slice(5)}月分</td><td class="nm"><a href="deal.html">${v.name}</a><small>${v.client}</small></td><td data-l="請求日">${md(v.issued)}</td><td data-l="請求額" class="num">${man(v.amount)}</td><td data-l="入金済み" class="num">${v.paid ? man(v.paid) : '—'}</td><td data-l="残り" class="num">${v.issued ? man(v.amount - v.paid) : '—'}</td><td data-l="入金予定日">${md(v.due)}</td><td><span class="pl3 ${t}">${l}</span></td><td class="op">${v.issued && v.paid < v.amount ? `<button class="hb sm" data-pay="${v.id}">入金を記録</button>` : !v.issued ? `<button class="hb sm" data-issue="${v.id}">発行した</button>` : ''}</td></tr>`; }).join('');
   const e = document.getElementById('empty'); e.hidden = !!list.length; e.textContent = M.invoices.length ? 'この条件の請求はありません。上のタブで条件を変えてください' : '請求がまだ登録されていません。「請求を登録」から登録します';

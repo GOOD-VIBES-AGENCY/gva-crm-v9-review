@@ -140,3 +140,27 @@ body.ui-lock { overflow: hidden; }
 .ui-dlg:not(.md) { position: fixed !important; }
 .ui-dlg > h2, .ui-dlg > h3 { padding-right: 40px; }
 body.ui-dlg-open { overflow: hidden; }
+
+/* P1-1 上に固定する見出し（sticky）を効かせる：外枠は clip で角を切る（スクロールの箱にしない） */
+.frame { overflow: clip !important; }
+
+/* P2-1 見本の日付ラベル */
+.ui-sd { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 10px; border-radius: 999px; background: #F1F2F4; color: #5C6068; font-size: 12px; white-space: nowrap; }
+.ui-sd b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) { .ui-sd { height: 24px; padding: 0 8px; font-size: 12px; gap: 4px; } .ui-sdl { display: none; } .top .search { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; } .top .acts { flex: none !important; } }
+
+/* P1-6 空・エラー・読み込み中 */
+.ui-st { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.ui-st img { width: 80px; height: auto; }
+.ui-st p { margin: 0; max-width: 34em; }
+.ui-st .btn { min-height: 44px; }
+.ui-st.err p { color: #A8392E; font-weight: 600; }
+.ui-sk { display: grid; gap: 10px; padding: 8px 0; }
+.ui-sk i { display: block; height: 52px; border-radius: 12px; background: linear-gradient(90deg, #EEF0F3 0%, #F6F7F9 40%, #EEF0F3 80%); background-size: 200% 100%; animation: ui-sk 1.2s linear infinite; }
+.ui-sk.cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.ui-sk.cards i { height: 120px; }
+@keyframes ui-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ui-sk i { animation: none; } }
+
+/* P1-7 文中のリンクは色だけでなく下線でも分かるように */
+.nb a, p a[href]:not(.btn):not(.bq) { text-decoration: underline; text-underline-offset: 2px; }

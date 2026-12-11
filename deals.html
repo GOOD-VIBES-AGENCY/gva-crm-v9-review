@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -855,10 +855,11 @@ function flt() {
   const c = el.querySelector('#cst'); c.oninput = () => { F.cast = c.value.trim(); renderList(); };
   const any = Object.values(F).some(Boolean) || fil !== 'all';
   document.getElementById('svf').innerHTML = (SAVED.length ? 'よく使う絞り込み：' + SAVED.map((v, i) => `<a class="sv" href="deals.html?${v.q}">${v.n}</a><button class="x" aria-label="${v.n}を消す" data-del="${i}">×</button>`).join('') : '')
-    + (any ? `<button class="lk" id="sv-save">この条件を保存</button><button class="lk" id="sv-url">URLをコピー</button><button class="lk" id="sv-clr">条件を外す</button>` : '');
+    + `<button class="lk" id="sv-csv">CSVを出す（${list().length}件）</button>` + (any ? `<button class="lk" id="sv-save">この条件を保存</button><button class="lk" id="sv-url">URLをコピー</button><button class="lk" id="sv-clr">条件を外す</button>` : '');
   const g = id => document.getElementById(id);
   if (g('sv-save')) g('sv-save').onclick = () => { const n = prompt('名前（例：あおば代理店の今月）', [F.client, F.month && `${+F.month.slice(5)}月`, F.owner && OWN.find(o => o[0] === F.owner)[1], fil === 'late' && '期限を過ぎた'].filter(Boolean).join('・') || '絞り込み'); if (!n) return; SAVED.push({ n, q: qsOf() }); try { localStorage.setItem('gva-deals-saved', JSON.stringify(SAVED)); } catch (e) {} flt(); GVA.toast(`「${n}」を保存しました`); };
   if (g('sv-url')) g('sv-url').onclick = () => { const u = location.href.split('?')[0] + '?' + qsOf(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => GVA.toast('URLをコピーしました'), () => prompt('このURLをコピーしてください', u)); };
+  g('sv-csv').onclick = () => GVA.csv('案件', ['案件名', 'クライアント', '種類', '工程', '次にやること', '期日まで（日）', '担当'], list().map(x => [x[0], x[1], x[2], ST[x[3]], x[4], x[5], x[6].map(k => (OWN.find(o => o[0] === k) || ['', k])[1]).join('・')]));
   if (g('sv-clr')) g('sv-clr').onclick = () => { Object.keys(F).forEach(k => F[k] = ''); fil = 'all'; render(); };
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { SAVED.splice(+b.dataset.del, 1); try { localStorage.setItem('gva-deals-saved', JSON.stringify(SAVED)); } catch (e) {} flt(); });
 }
@@ -900,7 +901,7 @@ function lst() {
   return `<div class="lt"><div class="lt-h"><span>案件</span><span>段階</span><span>次の工程</span><span>期日</span><span>進み</span><span>担当</span></div>${sorted().map(x => `<a href="deal.html" class="lt-r"><span class="t"><b>${x[0]}</b><span>${x[1]}・${x[2]}</span></span><span class="stp"><span class="stg-n" style="margin-right:6px">${x[3]+1}</span>${ST[x[3]]}</span><span class="stp">${x[4]}</span><span><span class="pill2 ${dc(x[5])}">${dl(x[5])}</span></span><span style="display:flex;align-items:center;gap:8px"><span class="pb" style="flex:1"><b style="width:${x[7]/x[8]*100}%"></b></span><span class="num" style="font-size:12px;color:var(--ink-3)">${x[7]}/${x[8]}</span></span>${av(x[6])}</a>`).join('')}</div>`;
 }
 function renderList() {
-  document.getElementById('view').innerHTML = !list().length ? '<div class="none2">条件に合う案件はありません。条件を変えるか、新しい案件を作ってください<br><button class="btn btn-dark" onclick="GVA.openNewDeal()"><svg class="ic"><use href="#i-plus"/></svg>新しい案件</button></div>' : view === 'tl' ? tl() : view === 'list' ? lst() : board();
+  document.getElementById('view').innerHTML = !list().length ? GVA.empty('条件に合う案件はありません。条件を変えるか、新しい案件を作ってください', '<button type="button" class="btn btn-dark" onclick="GVA.openNewDeal()">新しい案件</button>') : view === 'tl' ? tl() : view === 'list' ? lst() : board();
   document.querySelectorAll('.rb').forEach(b => b.onclick = () => { openCol[b.dataset.c] = !openCol[b.dataset.c]; render(); });
 }
 function render() {

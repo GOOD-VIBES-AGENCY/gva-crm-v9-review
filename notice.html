@@ -701,7 +701,7 @@ body { background: #EEF0F5 !important; }
 .kc2 .r2 { font-size: 12px; color: var(--ink-3); margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kc2 .r3 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-4); } .kc2 .pb { flex: 1; height: 4px; border-radius: 2px; background: #EEF1F7; overflow: hidden; } .kc2 .pb b { display: block; height: 100%; background: #8FA6EE; border-radius: 2px; }
 .kc2 .avs2 span { width: 20px !important; height: 20px !important; font-size: 12px !important; }
-.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
+.bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: #5C6068; } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
 .rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
@@ -863,7 +863,7 @@ body { background: #EEF0F5 !important; }
         <section class="nc"><h2>いま気にすること</h2><div class="sum"><div class="r"><small>期限を過ぎた案件</small><b id="nc-late"></b></div><div class="o"><small>日付を直す</small><b>4</b></div><div><small>返事待ち</small><b>5</b></div><div><small>今日の済み</small><b>2</b></div></div></section>
         <section class="nc" id="pc"><h2>今日の投稿確認</h2><p class="pc-s">今日・明日に投稿予定の起用者（全案件）。URLが入っていない人は赤</p><ul class="pcl" id="pcl"></ul></section>
         <section class="nc"><h2>知らせが届く決まり</h2><ol class="rl"><li>アサインのときは期日が必須</li><li>日付を直すときは理由が必須。案件の担当と依頼した人に届く</li><li>期限を過ぎたら、案件の担当と依頼した人に届く</li><li>実績の日付が入ったら、依頼した人に「済み」が届く</li></ol></section>
-        <section class="nc"><h2>受け取り方</h2><div class="tw">アプリ<button class="tg" role="switch" aria-checked="true"></button></div><div class="tw">メール<button class="tg" role="switch" aria-checked="false"></button></div><div class="tw">Slack<button class="tg" role="switch" aria-checked="true"></button></div></section>
+        <section class="nc"><h2>受け取り方</h2><div class="tw">アプリ<button class="tg" role="switch" aria-label="アプリで受け取る" aria-checked="true"></button></div><div class="tw">メール<button class="tg" role="switch" aria-label="メールで受け取る" aria-checked="false"></button></div><div class="tw">Slack<button class="tg" role="switch" aria-label="Slackで受け取る" aria-checked="true"></button></div></section>
       </aside>
     </div>
   </main>
@@ -928,7 +928,7 @@ function render() {
   document.getElementById('chips').innerHTML = F.map(([k,l,fn]) => `<button class="chip2" aria-pressed="${f===k}" data-f="${k}">${l}<b>${N.filter(fn).length}</b></button>`).join('');
   document.querySelectorAll('.chip2').forEach(b => b.onclick = () => { f = b.dataset.f; render(); });
   const L = N.map((n,i)=>[n,i]).filter(([n]) => F.find(x=>x[0]===f)[2](n));
-  if (!L.length) { document.getElementById('nlist').innerHTML = `<div class="nl empty2"><img src="tas/tas-done.png" alt="">新しい知らせはありません</div>`; return; }
+  if (!L.length) { document.getElementById('nlist').innerHTML = GVA.empty('新しい知らせはありません'); return; }
   document.getElementById('nlist').innerHTML = ['今日','昨日','今週'].map(g => { const it = L.filter(([n]) => n[0]===g); if (!it.length) return '';
     return `<div class="grpn"><h3>${g}</h3><div class="nl">${it.map(([n,i]) => `<div class="ni ${n[2]?'un':''}" data-i="${i}">
       <span class="ico ${n[1]}"><svg class="ic"><use href="#${IC[n[1]]}"/></svg></span>
