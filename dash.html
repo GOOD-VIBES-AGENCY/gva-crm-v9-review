@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -747,13 +747,21 @@ svg.cv g.col:hover .hl { fill: #F4F6FB; }
 .tb3 .mb { display: inline-block; width: 84px; height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; vertical-align: middle; margin-left: 10px; } .tb3 .mb b { display: block; height: 100%; border-radius: 999px; background: #92B5FF; }
 .tb3 tr:last-child td { border-bottom: 0; }
 .lnk2 { font-size: 12.5px; font-weight: 500; color: #246BFF; }
+a.kt { display: block; color: inherit; text-decoration: none; } a.kt:hover, .bsc:hover { box-shadow: 0 0 0 1px #C8DAFF, 0 6px 18px -10px rgba(36,107,255,.4); }
+.bs { margin-bottom: 14px; } .bs-h { display: flex; align-items: baseline; gap: 10px; margin: 4px 2px 8px; } .bs-h h2 { margin: 0; font-size: 15px; font-weight: 500; flex: 1; }
+.bs3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.bsc { position: relative; } .bsc .v { display: block; color: inherit; text-decoration: none; font-size: 26px; } .bsc.r .v { color: #A8392E; }
+.stretch::after { content: ''; position: absolute; inset: 0; border-radius: 20px; } .bsc .itip { z-index: 2; }
+.bs-n { margin: 8px 2px 0; font-size: 12px; color: #6B6F77; } .bs-e { grid-column: 1 / -1; margin: 0; padding: 18px 20px; border-radius: 20px; background: #fff; color: var(--ink-2); font-size: 13.5px; } .bs-e a { color: #1D5AE6; }
 @media (max-width: 1180px) { .kp { grid-template-columns: repeat(2, minmax(0,1fr)); } .g2 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .db { padding: 14px 14px 90px; } .db-h h1 { font-size: 24px; }
   .kp { gap: 10px; } .kt { padding: 14px; } .kt .v { font-size: 24px; }
   .ch { padding: 16px 14px 12px; }
   .tb3 .mb { display: none; } .tb3 .hm { display: none; }
+  .bs3 { grid-template-columns: 1fr; gap: 10px; } .bsc .v { font-size: 22px; }
 }
+@media (max-width: 760px) { .kt .v span { display: block; margin: 2px 0 0; } .kt .s { flex-wrap: wrap; } .tb3 td { white-space: nowrap; } .tb3 td:first-child { white-space: normal; } }
 
 </style>
 </head>
@@ -817,7 +825,7 @@ svg.cv g.col:hover .hl { fill: #F4F6FB; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>ダッシュボード</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -828,24 +836,28 @@ svg.cv g.col:hover .hl { fill: #F4F6FB; }
     <div class="db">
       <div class="db-h"><div><h1>ダッシュボード</h1><p>2026年12月・12/9 時点</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">今月</button><button>四半期</button><button>今年度</button></div><button class="fbtn"><svg class="ic"><use href="#i-team"/></svg>担当：全員</button></div>
       <div class="kp">
-        <div class="kt"><small><span class="kic b"><svg class="ic"><use href="#i-yen"/></svg></span>今月の売上</small><div class="v">¥10.3M<span>/ ¥16.7M</span></div><div class="gb2"><i style="left:62%;width:28.7%"></i><b style="width:62%"></b></div><div class="s" style="flex-wrap:wrap">達成 <b>62%</b><span>見込み込み <b>90%</b></span></div></div>
-        <div class="kt"><small><span class="kic g"><svg class="ic"><use href="#i-chart"/></svg></span>今月の粗利</small><div class="v">¥6.4M<span>粗利率 62%</span></div><div class="s">先月の同じ日まで比 <b class="up">+8%</b></div></div>
-        <div class="kt"><small><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>今月の着地予想</small><div class="v">¥15.1M</div><div class="s">目標まで <b>あと ¥1.6M</b></div></div>
-        <div class="kt r"><small><span class="kic r"><svg class="ic"><use href="#i-alert"/></svg></span>期限切れ</small><div class="v" id="kt-late"></div><div class="s">うち 7日以上の遅れ <b class="dn" id="kt-late7"></b></div></div>
+        <div class="kt"><small><span class="kic b"><svg class="ic"><use href="#i-yen"/></svg></span>今月の受注金額<button type="button" class="itip" aria-label="今月の受注金額の説明" data-tip="受注済みの案件の金額を、実施した月（月額は契約が有効な各月）で数えた合計です。請求日・入金日ではありません。">i</button></small><div class="v">368万円<span>/ 300万円</span></div><div class="gb2"><b style="width:100%"></b></div><div class="s" style="flex-wrap:wrap">達成 <b>123%</b><span>見込み込み <b>140%</b></span></div></div>
+        <div class="kt"><small><span class="kic g"><svg class="ic"><use href="#i-chart"/></svg></span>今月の粗利</small><div class="v">277万円<span>粗利率 75%</span></div><div class="s">受注金額から原価を引いた額</div></div>
+        <div class="kt"><small><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>今月の着地予想</small><div class="v">420万円</div><div class="s">目標を <b class=up>120万円</b> 上回る見込み</div></div>
+        <a class="kt r" href="deals.html?filter=late"><small><span class="kic r"><svg class="ic"><use href="#i-alert"/></svg></span>期限を過ぎた案件</small><div class="v" id="kt-late"></div><div class="s">うち 7日以上過ぎた <b class="dn" id="kt-late7"></b></div></a>
       </div>
+      <section class="bs" aria-labelledby="bs-h"><div class="bs-h"><h2 id="bs-h">お金の動き（入金ベース）</h2><a class="lnk2" href="billing.html">請求・入金 →</a></div>
+        <div class="bs3" id="bs3">
+          <div class="kt bsc"><small>売掛金残高<button type="button" class="itip" aria-label="売掛金残高の説明" data-tip="請求済みで、まだ入金されていない金額です（基準日：12月9日）。">i</button></small><a class="v stretch" href="billing.html?f=open">85万円</a><div class="s">請求済みで未入金</div></div>
+          <div class="kt bsc"><small>今月の入金<button type="button" class="itip" aria-label="今月の入金の説明" data-tip="今月に入金があった金額の合計です（入金日で数えます）。">i</button></small><a class="v stretch" href="billing.html?f=paid">60万円</a><div class="s">入金日が今月のもの</div></div>
+          <div class="kt bsc r"><small>期限を過ぎた未回収<button type="button" class="itip" aria-label="期限を過ぎた未回収の説明" data-tip="入金予定日を過ぎて、まだ入金されていない金額です。">i</button></small><a class="v stretch" href="billing.html?f=overdue">25万円<span>2件</span></a><div class="s">入金予定日を過ぎて未入金</div></div>
+        </div>
+        <p class="bs-n" id="bs-n">請求の登録は 2026年10月31日から（それより前の請求は含まれません）</p>
+      </section>
       <div class="g2">
-        <section class="ch" id="c1"><div class="ch-h"><div><h2>売上と見込み</h2><p>月ごと。斜線は見込み・点線は目標。触れると事業別の内訳</p></div><span class="sp"></span><a class="lnk2" href="#">損益 →</a></div><div class="lgd" id="l1"></div><svg class="cv" id="s1"></svg><div class="tip" id="t1"></div></section>
+        <section class="ch" id="c1"><div class="ch-h"><div><h2>受注金額と見込み</h2><p>月ごと（計上月）。斜線は見込み・点線は目標。触れると内訳</p></div><span class="sp"></span><a class="lnk2" href="pl.html">損益 →</a></div><div class="lgd" id="l1"></div><svg class="cv" id="s1"></svg><div class="tip" id="t1"></div></section>
         <section class="ch" id="c2"><div class="ch-h"><div><h2>日ごとの期限</h2><p>今日から2週間・種類別の件数</p></div><span class="sp"></span><a class="lnk2" href="cal.html">カレンダー →</a></div><div class="lgd" id="l2"></div><svg class="cv" id="s2"></svg><div class="tip" id="t2"></div></section>
       </div>
       <div class="g2">
-        <section class="ch"><div class="ch-h"><div><h2>事業別（今月）</h2><p>見込みを含まない実績</p></div></div>
-          <table class="tb3"><thead><tr><th>事業</th><th>売上</th><th>粗利</th><th>粗利率</th><th class="hm">目標比</th></tr></thead><tbody id="bt"></tbody></table></section>
-        <section class="ch"><div class="ch-h"><div><h2>担当別（今月）</h2><p>売上の実績</p></div></div>
-          <table class="tb3"><thead><tr><th>担当</th><th>売上</th><th>案件</th><th class="hm">遅れ</th></tr></thead><tbody>
-          <tr><td>山田</td><td>¥4.9M</td><td>8</td><td class="hm">1</td></tr>
-          <tr><td>実</td><td>¥3.2M</td><td>5</td><td class="hm" style="color:#A8392E">2</td></tr>
-          <tr><td>営業部</td><td>¥2.2M</td><td>4</td><td class="hm">0</td></tr>
-          </tbody></table></section>
+        <section class="ch"><div class="ch-h"><div><h2>種類別（今月）</h2><p>受注金額・見込みを含まない</p></div></div>
+          <table class="tb3"><thead><tr><th>種類</th><th>受注金額</th><th>粗利</th><th>粗利率</th><th class="hm">構成比</th></tr></thead><tbody id="bt"></tbody></table></section>
+        <section class="ch"><div class="ch-h"><div><h2>担当別（今月）</h2><p>受注金額。案件を獲得した担当で数えます（引き継ぎ後の担当ではありません）</p></div></div>
+          <table class="tb3"><thead><tr><th>担当</th><th>受注金額</th><th>案件</th><th class="hm">期限を過ぎた</th></tr></thead><tbody><tr><td>山本さん</td><td>276万円</td><td>5</td><td class="hm" data-late="山"></td></tr><tr><td>社内の営業担当</td><td>70万円</td><td>1</td><td class="hm" data-late="営"></td></tr><tr><td>（未設定）</td><td>22万円</td><td>1</td><td class="hm" data-late=""></td></tr></tbody></table></section>
       </div>
     </div>
   </main>
@@ -863,23 +875,23 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'dash' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'dash' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 
-const BZ = [['ブランド戦略・SNS運用','#92B5FF',.70],['クリエイターマーケ','#F0A54E',.60],['キャスティング','#9A86EE',.65],['タレントマネジメント','#55B58A',.20]];
+const BZ = [["A クライアント選考型・リスト提案", 238, 197], ["B ギフティング・UGC件数獲得型", 45, 25], ["C イベント・展示会・店舗オープン", 70, 46], ["F 運用代行", 15, 9]];
 const M = ['7月','8月','9月','10月','11月','12月','1月','2月','3月'];
-const A = [[4.1,6.2,2.0,1.8],[4.2,7.8,1.5,2.0],[4.3,8.9,2.4,1.6],[4.3,7.1,1.9,2.2],[4.5,9.6,2.6,1.9],[4.5,3.9,1.1,0.8],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
-const F = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,3.6,0.7,0.5],[4.6,6.0,1.4,1.5],[4.6,5.0,1.0,1.2],[4.6,4.2,0.8,1.0]];
-const GOAL = 16.7; const NS = 'http://www.w3.org/2000/svg';
-const yen = v => '¥' + v.toFixed(1) + 'M';
+const A = [[0], [0], [45], [85], [155], [368], [0], [0], [0]];
+const F = [[0], [0], [0], [0], [0], [52], [150], [80], [60]];
+const GOAL = 300; const NS = 'http://www.w3.org/2000/svg';
+const yen = v => Math.round(v).toLocaleString('ja-JP') + '万円';
 function legend(id, items) { document.getElementById(id).innerHTML = items.map(([l,c,cls]) => `<span><i class="${cls||''}" style="${c?'background:'+c:''}"></i>${l}</span>`).join(''); }
 function tipAt(t, sec, x, html) { t.innerHTML = html; t.style.display = 'block'; const w = sec.clientWidth, tw = t.offsetWidth; t.style.left = Math.min(Math.max(8, x - tw/2), w - tw - 8) + 'px'; t.style.top = '64px'; }
 function stacked(svgId, tipId, secId, labels, series, colors, opts) {
@@ -907,9 +919,9 @@ function draw() {
   const colors = BZ.map(b => b[1]);
   legend('l1', [['今月', '#92B5FF'], ['過去の実績', '#B9C9F5'], ['見込み', '', 'fc'], ['目標', '', 'tg3']]);
   const sum = r => [r.reduce((a,b)=>a+b,0)];
-  stacked('s1','t1','c1', M, [{vals:A.map(sum)},{vals:F.map(sum),fc:1}], ['#92B5FF'], { h: 260, max: 20, ticks: [0,5,10,15,20], fmt: v => v ? v + 'M' : '0', maxW: 22, goal: GOAL, em: 5, hl: 5, dim: '#B9C9F5',
+  stacked('s1','t1','c1', M, [{vals:A.map(sum)},{vals:F.map(sum),fc:1}], ['#92B5FF'], { h: 260, max: 500, ticks: [0,100,200,300,400,500], fmt: v => v ? v + '万' : '0', maxW: 22, goal: GOAL, em: 5, hl: 5, dim: '#B9C9F5',
     tip: i => { const a = A[i], f = F[i], at = a.reduce((x,y)=>x+y,0), ft = f.reduce((x,y)=>x+y,0);
-      return `<b>${M[i]}</b>` + BZ.map((b,k) => (a[k]||f[k]) ? `<div>${b[0]}<span>${yen(a[k]+f[k])}</span></div>` : '').join('') + `<div class="tot">${at?'実績 '+yen(at):''}${at&&ft?'・':''}${ft?'見込み '+yen(ft):''}<span>${Math.round((at+ft)/GOAL*100)}%</span></div>`; } });
+      return `<b>${M[i]}</b>` + (i === 5 ? BZ.map(b => `<div>${b[0]}<span>${yen(b[1])}</span></div>`).join('') : '') + `<div class="tot">${at?'実績 '+yen(at):''}${at&&ft?'・':''}${ft?'見込み '+yen(ft):''}<span>${Math.round((at+ft)/GOAL*100)}%</span></div>`; } });
   const TY = [['投稿予定',KIND.post.c],['発送',KIND.ship.c],['工程の期日',KIND.due.c]];
   const DW = ['水','木','金','土','日','月','火','水','木','金','土','日','月','火'];
   const DV = [[1,1,1],[1,1,2],[1,0,1],[0,0,0],[0,0,0],[1,0,1],[1,0,0],[1,0,0],[0,1,0],[1,0,1],[0,0,0],[0,0,0],[1,0,0],[1,0,0]];
@@ -917,12 +929,15 @@ function draw() {
   legend('l2', TY);
   stacked('s2','t2','c2', lb, [{vals:DV}], TY.map(t=>t[1]), { h: 260, max: 5, ticks: [0,1,2,3,4,5], fmt: v => String(v), maxW: 12, em: 0,
     tip: i => `<b>12/${9+i}（${DW[i]}）</b>` + TY.map((t,k) => `<div>${t[0]}<span>${DV[i][k]}件</span></div>`).join('') + `<div class="tot">合計<span>${DV[i].reduce((a,b)=>a+b,0)}件</span></div>` });
-  const cur = A[5];
-  document.getElementById('bt').innerHTML = BZ.map((b,k) => `<tr><td>${b[0]}</td><td>${yen(cur[k])}</td><td>${yen(cur[k]*b[2])}</td><td>${Math.round(b[2]*100)}%</td><td class="hm">${Math.round(cur[k]/[4.6,8.0,2.3,1.8][k]*100)}%<span class="mb"><b style="width:${Math.min(100,cur[k]/[4.6,8.0,2.3,1.8][k]*100)}%"></b></span></td></tr>`).join('');
+  const tot = BZ.reduce((a,b) => a + b[1], 0);
+  document.getElementById('bt').innerHTML = BZ.map(b => `<tr><td>${b[0]}</td><td>${yen(b[1])}</td><td>${yen(b[2])}</td><td>${Math.round(b[2]/b[1]*100)}%</td><td class="hm">${Math.round(b[1]/tot*100)}%<span class="mb"><b style="width:${b[1]/tot*100}%"></b></span></td></tr>`).join('');
 }
 draw(); addEventListener('resize', draw);
 document.getElementById('kt-late').innerHTML = D.filter(x => x[5] < 0).length + '<span>件</span>';
 document.getElementById('kt-late7').textContent = D.filter(x => x[5] <= -7).length + '件';
+document.querySelectorAll('[data-late]').forEach(td => { const n = td.dataset.late ? D.filter(x => x[5] < 0 && x[6].includes(td.dataset.late)).length : 0; td.textContent = n; if (n) td.style.color = '#A8392E'; });
+// 請求が0件のとき（?bs=empty で見本の表示を確かめられる）は、0円と出さずに案内を出す
+if (MONEY.invoices.filter(v => v.issued).length === 0 || /bs=empty/.test(location.search)) { document.getElementById('bs3').innerHTML = '<p class="bs-e">請求がまだ登録されていません。<a href="billing.html">請求・入金画面</a>で登録するとここに出ます</p>'; document.getElementById('bs-n').hidden = true; }
 
 </script>
 </body>

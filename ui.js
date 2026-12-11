@@ -7,7 +7,7 @@ const CLIENTS = ['ほしぞら広告','あおば代理店','こもれび商事',
 const OWNERS = [['山','山本'],['実','実務担当'],['営','営業担当']];
 const TYPES = ['A 選考型','B ギフティング','C イベント','D 著名人'];
 const STEPS = ['候補者リスト提出','起用者へ打診','住所の引き上げ','発送','構成案の提出・お戻し','初稿の提出・お戻し','投稿','投稿URLの回収','数値の取りまとめ','完了報告'];
-const REASONS = ['先方の確認待ち','起用者の都合','発送の遅れ','撮り直し'];
+const REASONS = ['先方の確認待ち','起用者の都合','発送の都合','撮り直し'];
 const deals = () => (typeof D !== 'undefined' ? D : []);
 const md = d => { const t = new Date(2026, 11, 9 + d); return `${t.getMonth() + 1}/${t.getDate()}`; };
 
@@ -137,7 +137,6 @@ function setupMore() {
 
 /* ---------- P0-5 / P1-7 行き先・名前 ---------- */
 function setupLinks() {
-  const g = $('.top .goal'); if (g) { g.href = 'dash.html'; g.setAttribute('aria-label', '今月の売上目標 62%（ダッシュボードを開く）'); }
   $$('.top .acts .btn').forEach(b => { const t = b.textContent.trim();
     if (t === '打刻') b.onclick = () => location.href = 'punch.html';
     if (t === '日付を直す') { b.onclick = openDateFix; b.setAttribute('aria-label', '日付を直す'); } });
@@ -147,8 +146,34 @@ function setupLinks() {
   $$('[role="tablist"] > button').forEach(b => { if (!b.getAttribute('role')) b.setAttribute('role', 'tab'); });
 }
 
+/* ---------- P0-6 上の帯：今月の受注金額（data.js の MONEY だけを見る） ---------- */
+const man = y => { const v = Math.abs(y) / 10000, s = y === 0 ? '0' : v < 1 ? String(+v.toFixed(1)) : Math.round(v).toLocaleString('ja-JP'); return (y < 0 ? '−' : '') + s + '万円'; };
+function setupMoney() {
+  const g = $('.top .goal'); if (!g || typeof MONEY === 'undefined') return;
+  g.href = 'dash.html'; g.title = '今月の受注金額（計上月ベース）と目標';
+  g.setAttribute('aria-label', `今月の受注金額 ${man(MONEY.sales)}、目標 ${man(MONEY.goal)}、達成 ${MONEY.rate}%（ダッシュボードを開く）`);
+  g.innerHTML = `<span class="gl">今月の受注金額</span><span class="gv num">${MONEY.rate}<small>%</small></span><span class="gb"><b style="width:${Math.min(100, MONEY.rate)}%"></b></span><span class="gs num">${man(MONEY.sales)} / ${man(MONEY.goal)}</span>`;
+}
+/* ⓘ：マウスを乗せる・押す・フォーカスで定義を出す */
+function setupTips() {
+  const tip = document.createElement('div'); tip.id = 'ui-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
+  let cur = null;
+  const show = b => { cur = b; tip.textContent = b.dataset.tip; tip.hidden = false; b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'ui-tip');
+    const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8) + 'px'; };
+  const hide = () => { if (!cur) return; cur.setAttribute('aria-expanded', 'false'); cur.removeAttribute('aria-describedby'); cur = null; tip.hidden = true; };
+  let pin = null;   // 押して開いたものは、もう一度押すか外を押すまで出したまま
+  document.addEventListener('click', e => { const b = e.target.closest('.itip'); if (b) { e.preventDefault(); e.stopPropagation(); if (pin === b) { pin = null; hide(); } else { pin = b; show(b); } } else { pin = null; hide(); } }, true);
+  document.addEventListener('mouseover', e => { const b = e.target.closest('.itip'); if (b && !pin) show(b); });
+  document.addEventListener('mouseout', e => { if (e.target.closest('.itip') && !pin) hide(); });
+  document.addEventListener('focusin', e => { const b = e.target.closest('.itip'); b ? show(b) : hide(); });
+  addEventListener('scroll', () => { pin = null; hide(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { pin = null; hide(); } });
+}
+
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-const init = () => { setupSearch(); setupMore(); setupLinks(); };
+const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-window.GVA = { toast, modal, close, openDateFix, openNewDeal };
+window.GVA = { toast, modal, close, openDateFix, openNewDeal, man };
 })();

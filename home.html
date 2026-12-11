@@ -433,7 +433,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -526,7 +526,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -665,7 +665,7 @@ body { background: #EEF0F5 !important; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>ホーム</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="dash.html" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -702,8 +702,8 @@ body { background: #EEF0F5 !important; }
           </div>
           <div class="sw-p" data-p="stage">
             <div class="sw-top"><div class="kn"><b class="num" id="stg-n"></b><span>件が進行中</span></div><p class="cap">進行中の案件が、いまどの工程にいるか（左から右へ進みます）</p></div>
-            <div class="al-lg" style="margin:0 0 8px"><span><i style="background:#E9768A"></i>期限切れ</span><span><i style="background:#92B5FF"></i>3日以内</span><span><i style="background:#DCE7FA"></i>それより先</span><span style="color:var(--ink-4)">1マス＝1案件</span></div><div class="sum3 sum5" id="flow"></div>
-            <div class="al-h">期日が近い案件<span>期限切れから、次の工程の期日が近い順</span></div>
+            <div class="al-lg" style="margin:0 0 8px"><span><i style="background:#E9768A"></i>期限を過ぎた</span><span><i style="background:#92B5FF"></i>3日以内</span><span><i style="background:#DCE7FA"></i>それより先</span><span style="color:var(--ink-4)">1マス＝1案件</span></div><div class="sum3 sum5" id="flow"></div>
+            <div class="al-h">期日が近い案件<span>期限を過ぎたものから、次の工程の期日が近い順</span></div>
             <div class="al-lg"><span><i style="background:#92B5FF"></i>済んだ工程</span><span><i style="background:#E6E9EF"></i>残りの工程</span></div>
             <div class="al" id="stk"></div>
             <a class="more" href="deals.html" id="stk-more"></a>
@@ -726,27 +726,27 @@ body { background: #EEF0F5 !important; }
           <li><span class="who" style="background:#EEE9FF;color:#5B3FD0">山</span><div class="t"><div><b>山本さん</b>が <b>ブランドK 年末の投稿企画</b> の「構成案提出」を 12/8 に変えました</div><span>5分前・理由：先方の都合</span></div><span class="st blue"><i></i>日付の変更</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
           <li><span class="who" style="background:#E6F4EE;color:#1A7F4F">実</span><div class="t"><div><b>実務担当</b>が <b>ブランドC 冬のギフティング</b> で 2人に発送しました</div><span>32分前・7/10人</span></div><span class="st green"><i></i>済み</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
           <li><span class="who" style="background:#FFF1E6;color:#B4540F">営</span><div class="t"><div><b>営業</b>が <b>ブランドN 新商品の候補者打診</b> の担当をあなたにしました</div><span>1時間前</span></div><span class="st gray"><i></i>割り当て</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
-          <li><span class="who" style="background:var(--red-soft);color:var(--red)">!</span><div class="t"><div><b>ブランドF 店頭サンプリング</b> の「見積提出」が期限を過ぎました</div><span>昨日・期限 12/3</span></div><span class="st red"><i></i>期限切れ</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
+          <li><span class="who" style="background:var(--red-soft);color:var(--red)">!</span><div class="t"><div><b>ブランドF 店頭サンプリング</b> の「見積提出」が期限を過ぎました</div><span>昨日・期限 12/3</span></div><span class="st red"><i></i>期限を過ぎた</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
         </ul></section>
       </div>
 
       <aside class="right">
         <section class="ai">
           <div class="ai-h"><img class="tas-ai" src="tas/tas-bot.png" alt="タスボット"><div><h3>今日のまとめ</h3><span class="by"><svg class="ic" style="width:13px;height:13px;color:var(--orange)"><use href="#i-spark"/></svg>タスボットより・8:30</span></div></div>
-          <p>期限切れが <b id="ai-late">3件</b>。いちばん古い <b>ブランドH 店頭イベント</b> は先方の返事を13日待っています。<b>春の新生活応援キャンペーン</b> は投稿日まで3日なのに、起用者があと1人決まっていません。今日はここを先に。</p>
+          <p>期限を過ぎた案件が <b id="ai-late">3件</b>。いちばん古い <b>ブランドH 店頭イベント</b> は先方の返事を13日待っています。<b>春の新生活応援キャンペーン</b> は投稿日まで3日なのに、起用者があと1人決まっていません。今日はここを先に。</p>
           <div class="pri-h">優先してやること</div>
           <ol class="pri">
             <li><a href="deal.html"><span class="pn">1</span><span class="pt"><b>春の新生活応援キャンペーン：起用者をあと1人決める</b><small>投稿日まで3日・確定日は今日</small></span></a></li>
             <li><a href="deal.html"><span class="pn">2</span><span class="pt"><b>ブランドH 店頭イベント：先方に提案の返事を確認</b><small>13日返事なし・案件で一番古い</small></span></a></li>
             <li><a href="deal.html"><span class="pn">3</span><span class="pt"><b>ブランドC 冬のギフティング：残り3人に発送</b><small>今日が期限・7/10人済み</small></span></a></li>
-            <li><a href="todo.html"><span class="pn">4</span><span class="pt"><b>月末の数字をまとめる</b><small>自分のToDo・3日遅れ</small></span></a></li>
+            <li><a href="todo.html"><span class="pn">4</span><span class="pt"><b>月末の数字をまとめる</b><small>自分のToDo・期限を3日過ぎた</small></span></a></li>
           </ol>
         </section>
 
         <section>
           <div class="side-h"><h3>あなたのToDo</h3><a href="todo.html">すべて</a></div>
           <div class="grp">
-            <a class="gi" href="todo.html"><span class="gic r"><svg class="ic"><use href="#i-alert"/></svg></span><span class="gt"><b>月末の数字をまとめる</b><span class="late">3日遅れ</span></span><svg class="ic chev"><use href="#i-arrow"/></svg></a>
+            <a class="gi" href="todo.html"><span class="gic r"><svg class="ic"><use href="#i-alert"/></svg></span><span class="gt"><b>月末の数字をまとめる</b><span class="late">期限を3日過ぎた</span></span><svg class="ic chev"><use href="#i-arrow"/></svg></a>
             <a class="gi" href="todo.html"><span class="gic"><svg class="ic"><use href="#i-box"/></svg></span><span class="gt"><b>住所引き上げ・発送</b><span>今日まで</span></span><svg class="ic chev"><use href="#i-arrow"/></svg></a>
             <a class="gi" href="todo.html"><span class="gic"><svg class="ic"><use href="#i-sheet"/></svg></span><span class="gt"><b>見積書の体裁を直す</b><span>今日まで</span></span><svg class="ic chev"><use href="#i-arrow"/></svg></a>
           </div>
@@ -775,14 +775,14 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'home' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'home' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 // ===== 見本のデータ（?n=100 で100件想定・既定は19件）=====
@@ -797,9 +797,9 @@ const lateBy = per.map(a => a[0]);
 const max = Math.max(...cnt);
 document.getElementById('stg-n').textContent = N;
 document.getElementById('t-stage').textContent = N + '件';
-document.getElementById('flow').innerHTML = cnt.map((c, i) => `<a href="deals.html" class="sb5"><span class="lb"><i>${i + 1}</i>${STAGES[i]}</span><span class="n"><b class="num">${c}</b>件</span><span class="sq">${['late', 'soon', 'ok'].map((k, j) => `<i class="${k}"></i>`.repeat(per[i][j])).join('')}</span><span class="pl">${per[i][0] ? `<span class="late">期限切れ<b>${per[i][0]}</b></span>` : ''}${per[i][1] ? `<span class="soon">3日以内<b>${per[i][1]}</b></span>` : ''}${!per[i][0] && !per[i][1] ? '<span class="none">急ぎなし</span>' : ''}</span></a>`).join('');
+document.getElementById('flow').innerHTML = cnt.map((c, i) => `<a href="deals.html" class="sb5"><span class="lb"><i>${i + 1}</i>${STAGES[i]}</span><span class="n"><b class="num">${c}</b>件</span><span class="sq">${['late', 'soon', 'ok'].map((k, j) => `<i class="${k}"></i>`.repeat(per[i][j])).join('')}</span><span class="pl">${per[i][0] ? `<span class="late">期限を過ぎた<b>${per[i][0]}</b></span>` : ''}${per[i][1] ? `<span class="soon">3日以内<b>${per[i][1]}</b></span>` : ''}${!per[i][0] && !per[i][1] ? '<span class="none">急ぎなし</span>' : ''}</span></a>`).join('');
 const STK = D.slice().sort((a, b) => a[5] - b[5]).map(x => [x[0], STAGES[x[3]], x[4], x[5], x[6][0], x[7], x[8], +x[9]]);
-const dl = d => d < 0 ? `${-d}日遅れ` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
+const dl = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
 const dc = d => d < 0 ? 'r' : d === 0 ? 't' : d <= 3 ? 'o' : 'b';
 document.getElementById('stk').innerHTML = STK.slice(0, 6).map(([n, st, step, d, w, p, t, a]) => `<a href="deal.html" class="ar"><span class="due ${dc(d)}">${dl(d)}</span><span class="nm">${n}<small>${st}・${step}</small></span><span class="pp"><span class="pb2"><b style="width:${p / t * 100}%"></b></span></span><span class="rest"><b class="num">${p}</b>/${t}工程</span><span class="mav2">${w}</span></a>`).join('');
 document.getElementById('stk-more').textContent = `案件ボードで見る（${N}件）`;
@@ -821,15 +821,15 @@ document.getElementById('as-rest').textContent = rest;
 document.getElementById('t-cast').textContent = 'あと' + rest + '人';
 document.querySelector('.sw-tabs .rdot').style.display = riskN ? '' : 'none';
 document.getElementById('as-sub').textContent = `起用者を決めている${nc}案件・必要 ${cases.reduce((t,c)=>t+c.need,0)}人`;
-// アサイン確定日まで（負は期限切れ）。見本では投稿日から逆算して作る
+// アサイン確定日まで（負は期限を過ぎた）。見本では投稿日から逆算して作る
 const SLOTS = [-3,-1,-1,0,0,1,1,1,2,2,3,3,4,4,4,7,7,8,9,9,10,10,11,14,16,18,21,25,30,35,40,45,50,55,60,60,60,60];
 cases.forEach((c, k) => { c.ad = N >= 50 ? SLOTS[k % SLOTS.length] : [-1, 2, 4, 20][k]; });
 const open = cases.filter(c => c.ok < c.need).sort((a,b) => a.ad - b.ad);
 const g1 = open.filter(c => c.ad < 0), g0 = open.filter(c => c.ad === 0), g2 = open.filter(c => c.ad >= 1 && c.ad <= 3), g3 = open.filter(c => c.ad > 3);
 const ppl = a => a.reduce((t,c) => t + c.need - c.ok, 0);
 const box = (cls, lb, g) => `<a href="deals.html?v=board" class="s3 g k-${cls}"><span class="lb">${lb}</span><span class="n"><b class="num">${g.length}</b>案件</span><span class="sb"></span><span class="p ${g.length ? 'on' : ''}">${g.length ? `● あと ${ppl(g)}人` : 'なし'}</span></a>`;
-document.getElementById('sum3').innerHTML = box('r', '期限切れ', g1) + box('t', '本日確定', g0) + box('o', '3日以内に確定', g2) + box('b', 'それより先', g3);
-const dueTxt = c => c.ad < 0 ? `${-c.ad}日遅れ` : c.ad === 0 ? '本日確定' : c.ad === 1 ? '明日' : `あと${c.ad}日`;
+document.getElementById('sum3').innerHTML = box('r', '期限を過ぎた', g1) + box('t', '本日確定', g0) + box('o', '3日以内に確定', g2) + box('b', 'それより先', g3);
+const dueTxt = c => c.ad < 0 ? `期限を${-c.ad}日過ぎた` : c.ad === 0 ? '本日確定' : c.ad === 1 ? '明日' : `あと${c.ad}日`;
 const dueCls = c => c.ad < 0 ? 'r' : c.ad === 0 ? 't' : c.ad <= 3 ? 'o' : 'b';
 const pips = c => `<span class="pb2"><b style="width:${c.ok / c.need * 100}%"></b><i style="width:${c.ing / c.need * 100}%"></i></span>`;
 document.getElementById('al').innerHTML = open.slice(0, 6).map(c => `<a href="deal.html" class="ar"><span class="due ${dueCls(c)}">${dueTxt(c)}</span><span class="nm">${c.name}<small><b class="num">${c.ok}</b> / ${c.need}人 決定${c.ing ? `・打診中 ${c.ing}人` : ''}</small></span><span class="pp">${pips(c)}</span><span class="rest ${dueCls(c)}">あと<b class="num">${c.need - c.ok}</b>人</span><span class="mav2" title="担当">${c.who}</span></a>`).join('');
@@ -860,7 +860,7 @@ const want = new URLSearchParams(location.search).get('tab');
 let saved = 'stage'; try { saved = localStorage.getItem('gva-home-tab') || 'stage'; } catch (e) {}
 show(want || saved);
 
-// 期限切れの数は1か所から：工程の枠の合計＝数字カード
+// 期限を過ぎたの数は1か所から：工程の枠の合計＝数字カード
 const LATE = lateBy.reduce((a,b) => a + b, 0);
 document.getElementById('k-late').innerHTML = `${LATE}<small>件</small>`;
 document.getElementById('k-late-d').textContent = '最長13日';

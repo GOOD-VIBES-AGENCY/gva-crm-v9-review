@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -904,7 +904,7 @@ body { background: #EEF0F5 !important; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>案件</b> <span>/</span> <b class="cr2">ブランドB 新色リップ 120名</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -935,7 +935,7 @@ body { background: #EEF0F5 !important; }
             <div class="pg" id="pg"></div>
           </section>
           <div class="fold">
-            <details><summary>お金<span class="s">売上 ¥1,200,000・粗利 60%</span></summary><div class="in"><div class="kv"><small>売上</small><b>¥1,200,000</b></div><div class="kv"><small>起用者への支払い</small><b>¥420,000</b></div><div class="kv"><small>その他の費用</small><b>¥60,000</b></div><div class="kv"><small>粗利</small><b>¥720,000</b></div></div></details>
+            <details><summary>お金<span class="s">受注金額 120万円・粗利 60%</span></summary><div class="in"><div class="kv"><small>受注金額（税抜）</small><b>120万円</b></div><div class="kv"><small>起用者への支払い</small><b>42万円</b></div><div class="kv"><small>その他の費用</small><b>6万円</b></div><div class="kv"><small>粗利</small><b>72万円</b></div></div></details>
             <details><summary>取引先と条件<span class="s">PR表記あり・二次利用 3か月</span></summary><div class="lg"><div><time>先方担当</time><span>ほしぞら広告 佐藤さま（メール・Slack）</span></div><div><time>投稿形式</time><span>Instagram リール1本＋ストーリーズ1本</span></div><div><time>二次利用</time><span>広告利用 3か月（2027/3/20 まで）</span></div><div><time>NG事項</time><span>他社リップとの同時掲載、比較表現</span></div></div></details>
             <details><summary>この案件の動き<span class="s">最新 12/08 山田</span></summary><div class="lg"><div><time>12/08 18:20</time><span>山田：初稿 6名分を先方へ提出</span></div><div><time>12/06 11:02</time><span>営業部：佐々木さんの投稿日を 12/12 → 12/14 に変更（理由：先方の確認待ち）</span></div><div><time>12/03 15:40</time><span>山田：120名分の発送が完了</span></div><div><time>11/18 10:00</time><span>営業部：起用者 10名が決定</span></div></div></details>
           </div>
@@ -961,7 +961,7 @@ body { background: #EEF0F5 !important; }
       <label>どの日付</label><select id="mk"><option>投稿予定日</option><option>初稿の提出日</option><option>発送日</option></select>
       <label>日付</label><div class="two"><input id="m0" disabled><span>→</span><input id="m1" type="date" value="2026-12-14"></div>
       <label>理由<em>必須</em></label>
-      <div class="chipsr" id="rs"><button>先方の確認待ち</button><button>起用者の都合</button><button>発送の遅れ</button><button>撮り直し</button></div>
+      <div class="chipsr" id="rs"><button>先方の確認待ち</button><button>起用者の都合</button><button>発送の都合</button><button>撮り直し</button></div>
       <textarea id="mr" placeholder="ひとこと（例：先方の確認が12/12になるため）" style="margin-top:8px"></textarea>
       <div class="ntf">知らせが届く人<span class="avs2"><span style="background:#6E56CF">山</span><span style="background:#C2410C">営</span></span>案件の担当・依頼した人</div>
       <div class="ft"><button class="q" onclick="closeFix()">やめる</button><button class="p" id="mok" disabled onclick="closeFix()">直して知らせる</button></div>
@@ -981,14 +981,14 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'deals' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'deals' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 
@@ -1005,7 +1005,7 @@ const C = [
   for (let k = 0; k < 110; k++) { const d = 6 + Math.floor(r() * 15); const done = d < TD && r() < .8 ? d : 0;
     C.push([FN[k % 20] + ' ' + GN[(k * 7) % 15], (10 + Math.floor(r() * 140)) + '.' + Math.floor(r() * 10) + 'K', CL[k % 10], 1, d < TD + 2 || r() < .6 ? 1 : 0, d, done]); } })();
 const stOf = r => r[6] ? 'done' : r[5] < TD ? 'late' : r[5] - TD <= 3 ? 'soon' : 'later';
-const STT = [['late','遅れ'],['soon','もうすぐ（3日以内）'],['later','それより先'],['done','投稿済み']];
+const STT = [['late','期限を過ぎた'],['soon','もうすぐ（3日以内）'],['later','それより先'],['done','投稿済み']];
 const SC = { late: '#E8A59D', soon: '#92B5FF', later: '#DDE0E6', done: '#8CCBA6' };
 let sg = '', cq = '', shown = 25; const picked = new Set();
 const ORD = { late: 0, soon: 1, later: 2, done: 3 };

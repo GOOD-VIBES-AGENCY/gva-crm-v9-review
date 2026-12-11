@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -823,7 +823,7 @@ body { background: #EEF0F5 !important; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>知らせ</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -838,7 +838,7 @@ body { background: #EEF0F5 !important; }
         <div id="nlist"></div>
       </div>
       <aside class="nside">
-        <section class="nc"><h2>いま気にすること</h2><div class="sum"><div class="r"><small>期限切れ（案件）</small><b id="nc-late"></b></div><div class="o"><small>日付の変更</small><b>4</b></div><div><small>返事待ち</small><b>5</b></div><div><small>今日の済み</small><b>2</b></div></div></section>
+        <section class="nc"><h2>いま気にすること</h2><div class="sum"><div class="r"><small>期限を過ぎた案件</small><b id="nc-late"></b></div><div class="o"><small>日付の変更</small><b>4</b></div><div><small>返事待ち</small><b>5</b></div><div><small>今日の済み</small><b>2</b></div></div></section>
         <section class="nc"><h2>知らせが届く決まり</h2><ol class="rl"><li>アサインのときは期日が必須</li><li>期日を動かすときは理由が必須。案件の担当と依頼した人に届く</li><li>期限を過ぎたら、案件の担当と依頼した人に届く</li><li>実績の日付が入ったら、依頼した人に「済み」が届く</li></ol></section>
         <section class="nc"><h2>受け取り方</h2><div class="tw">アプリ<button class="tg" role="switch" aria-checked="true"></button></div><div class="tw">メール<button class="tg" role="switch" aria-checked="false"></button></div><div class="tw">Slack<button class="tg" role="switch" aria-checked="true"></button></div></section>
       </aside>
@@ -858,24 +858,24 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'notice' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'notice' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 
 // [グループ, 種類, 未読, 自分あて, 本文, 理由, 案件, 時刻, ボタン]
 const N = [
- ['今日','lt',1,1,'<b>ブランドH 店頭イベント</b> の「提案・すり合わせ」が <b style="color:#A8392E">13日遅れ</b> です','先方からの返事がありません。催促が必要です','ブランドH 店頭イベント','9:00',['催促文をつくる','案件を見る']],
+ ['今日','lt',1,1,'<b>ブランドH 店頭イベント</b> の「提案・すり合わせ」が <b style="color:#A8392E">期限を13日過ぎて</b>います','先方からの返事がありません。催促が必要です','ブランドH 店頭イベント','9:00',['催促文をつくる','案件を見る']],
  ['今日','dt',1,1,'<b>営業部</b> が <b>佐々木 あや</b> の投稿日を変えました <span class="dd2"><s>12/12</s> → 12/14</span>','先方の確認待ち（確認が12/12になるため）','ブランドB 新色リップ 120名','8:42',['了解','案件を見る']],
  ['今日','ok',1,0,'<b>山田</b> が <b>松本 ひな</b> の投稿を「済み」にしました <span class="dd2">12/08</span>','','ブランドB 新色リップ 120名','8:15',['URLを見る']],
  ['今日','as',1,1,'<b>営業部</b> から <b>あなた</b> に依頼が来ました：起用者3名の打診 <span class="dd2">期日 12/11</span>','','ブランドS 春のボディケア','7:58',['受ける','案件を見る']],
- ['昨日','lt',1,1,'<b>春の新生活応援キャンペーン</b> の「打診」が <b style="color:#A8392E">1日遅れ</b> になりました','','春の新生活応援キャンペーン','18:00',['案件を見る']],
+ ['昨日','lt',1,1,'<b>春の新生活応援キャンペーン</b> の「打診」が <b style="color:#A8392E">期限を1日過ぎ</b>ました','','春の新生活応援キャンペーン','18:00',['案件を見る']],
  ['昨日','dt',0,0,'<b>実</b> が <b>ブランドF 店頭サンプリング</b> の見積提出日を変えました <span class="dd2"><s>12/03</s> → 12/05</span>','先方の予算確定待ち','ブランドF 店頭サンプリング','15:20',['案件を見る']],
  ['昨日','ms',0,1,'<b>山田</b> がメモであなたに触れました：「高木さんの初稿、明日まで待てますか？」','','ブランドB 新色リップ 120名','12:04',['返事する']],
  ['昨日','ok',0,0,'<b>山田</b> が <b>井上 あおい</b> の投稿を「済み」にしました <span class="dd2">12/07</span>','','ブランドB 新色リップ 120名','10:30',['URLを見る']],
@@ -883,7 +883,7 @@ const N = [
  ['今週','dt',0,0,'<b>実</b> が <b>ブランドN</b> の打診期日を変えました <span class="dd2"><s>12/04</s> → 12/11</span>','候補者の追加','ブランドN 新商品の候補者打診','12/04',['案件を見る']],
 ];
 const IC = { lt: 'i-alert', dt: 'i-cal', ok: 'i-todo', as: 'i-team', ms: 'i-chat' };
-const F = [['all','すべて',()=>true],['me','自分あて',n=>n[3]],['dt','日付の変更',n=>n[1]==='dt'],['lt','期限切れ',n=>n[1]==='lt'],['ok','済み',n=>n[1]==='ok']];
+const F = [['all','すべて',()=>true],['me','自分あて',n=>n[3]],['dt','日付の変更',n=>n[1]==='dt'],['lt','期限を過ぎた',n=>n[1]==='lt'],['ok','済み',n=>n[1]==='ok']];
 let f = 'all';
 function render() {
   document.getElementById('unc').textContent = N.filter(n=>n[2]).length;

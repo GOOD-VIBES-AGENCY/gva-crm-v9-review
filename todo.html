@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -747,7 +747,7 @@ body { background: #EEF0F5 !important; }
 .prg .bar { height: 6px; border-radius: 999px; background: #EEF1F7; margin-top: 10px; overflow: hidden; } .prg .bar b { display: block; height: 100%; background: #92B5FF; }
 .ask { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 9px 0; border-top: 1px solid #F3F4F7; font-size: 12.5px; align-items: center; }
 .ask b { display: block; font-weight: 500; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ask small { color: var(--ink-3); }
+.ask small { color: var(--ink-3); font-size: 12px; }
 @media (max-width: 1180px) { .td2 { grid-template-columns: 1fr; } .rs { position: static; } }
 @media (max-width: 760px) {
   .td2 { padding: 14px 14px 90px; } .td-h h1 { font-size: 24px; }
@@ -818,7 +818,7 @@ body { background: #EEF0F5 !important; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>ToDo</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -828,7 +828,7 @@ body { background: #EEF0F5 !important; }
 
     <div class="td2">
       <div>
-        <div class="td-h"><div><h1>ToDo</h1><p>残り <b class="num" id="rem"></b> 件・期限切れ <b class="num" style="color:#A8392E" id="lt"></b> 件</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">期日順</button><button>案件ごと</button></div></div>
+        <div class="td-h"><div><h1>ToDo</h1><p>残り <b class="num" id="rem"></b> 件・期限を過ぎた <b class="num" style="color:#A8392E" id="lt"></b> 件</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">期日順</button><button>案件ごと</button></div></div>
         <div class="otabs" id="ot"></div>
         <div class="add"><svg class="ic"><use href="#i-plus"/></svg><input id="ai" placeholder="ToDoを追加（例：ブランドS 候補者3名に打診）"><span class="f">案件</span><span class="f req" id="adue">期日（必須）</span><button class="go" id="ago" disabled>追加</button></div>
         <div id="tlist"></div>
@@ -838,7 +838,7 @@ body { background: #EEF0F5 !important; }
         <section class="rc"><h2>依頼したToDo</h2><div class="s">他の人にお願いしたもの。済むと知らせが届きます</div>
           <div class="ask"><div><b>ブランドC 発送の追跡番号を共有</b><small>実・12/09</small></div><span class="pill2 o">今日</span></div>
           <div class="ask"><div><b>ブランドN 候補者の裏どり</b><small>営業部・12/11</small></div><span class="pill2 b">あと2日</span></div>
-          <div class="ask"><div><b>ブランドF 見積の再提出</b><small>実・12/05</small></div><span class="pill2 r">4日遅れ</span></div>
+          <div class="ask"><div><b>ブランドF 見積の再提出</b><small>実・12/05</small></div><span class="pill2 r">期限を4日過ぎた</span></div>
           <div class="ask"><div><b>ブランドK 構成案のお戻し</b><small>営業部・12/05</small></div><span class="pill2 g">済み</span></div>
         </section>
       </aside>
@@ -858,14 +858,14 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'todo' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'todo' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 
@@ -887,8 +887,8 @@ const T = [
  ['POP連動の発送先を確認','ブランドL 冬の店頭POP連動',6,'山','実',0],
  ['完納報告の作成','ブランドP 年末の店頭配布',9,'営','',0],
 ];
-const G = [['期限切れ','#A8392E',d=>d<0],['今日','#246BFF',d=>d===0],['明日','#246BFF',d=>d===1],['今週','#9C9CA6',d=>d>1&&d<=5],['それより先','#9C9CA6',d=>d>5]];
-const dd = d => d < 0 ? `${-d}日遅れ` : d === 0 ? '今日' : d === 1 ? '明日' : `12/${9+d}`;
+const G = [['期限を過ぎた','#A8392E',d=>d<0],['今日','#246BFF',d=>d===0],['明日','#246BFF',d=>d===1],['今週','#9C9CA6',d=>d>1&&d<=5],['それより先','#9C9CA6',d=>d>5]];
+const dd = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `12/${9+d}`;
 let ow = '山';
 try { ow = new URLSearchParams(location.search).get('o') || '山'; } catch (e) {}
 function render() {

@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -760,7 +760,7 @@ body { background: #EEF0F5 !important; }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>案件</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -799,23 +799,23 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'deals' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'deals' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 const W = ['日','月','火','水','木','金','土'];
 const ST = ['受注前','キャスティング','制作・発送','投稿','報告・完了'];
 const sg5 = n => `<span class="sg5 ${n===4?'fin':''}" title="${ST[n]}（${n+1}/5）">${[0,1,2,3,4].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
-const dl = d => d < 0 ? `${-d}日遅れ` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
+const dl = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
 const dc = d => d < 0 ? 'r' : d <= 3 ? 'o' : 'b';
 const av = ws => `<span class="avs2" aria-label="担当 ${ws.length}人">${(ws.length > 2 ? ws.slice(0, 2) : ws).map(w => `<span style="background:${AV[w]}">${w}</span>`).join('')}${ws.length > 2 ? `<span class="more">+${ws.length - 2}</span>` : ''}</span>`; /* P1-4 3人以上は +N */
-const FIL = [['all','すべて',()=>true],['me','自分の案件',x=>x[6].includes('山')],['late','期限切れ',x=>x[5]<0],['soon','3日以内',x=>x[5]>=0&&x[5]<=3]];
+const FIL = [['all','すべて',()=>true],['me','自分の案件',x=>x[6].includes('山')],['late','期限を過ぎた',x=>x[5]<0],['soon','3日以内',x=>x[5]>=0&&x[5]<=3]];
 let fil = 'all', view = 'board';
 const qf = new URLSearchParams(location.search).get('filter'); if (qf && FIL.some(f => f[0] === qf)) fil = qf;
 try { view = localStorage.getItem('gva-deals-view') || 'board'; } catch (e) {}
@@ -839,7 +839,7 @@ const kr = x => `<a href="deal.html" class="kr"><span class="t">${x[0]}</span><s
 function board() {
   return `<div class="bd">${ST.map((st,i) => { const cs = list().filter(x => x[3]===i).sort((a,b)=>a[5]-b[5]); const lt = cs.filter(x=>x[5]<0).length, sn = cs.filter(x=>x[5]>=0&&x[5]<=3).length;
     const MX = 6, hot0 = cs.filter(x => x[5] <= 3), hot = hot0.slice(0, MX), rest = hot0.slice(MX).concat(cs.filter(x => x[5] > 3));
-    return `<section class="bc"><div class="bc-h"><span class="stg-n">${i+1}</span>${st}<span class="n">${cs.length}</span></div><div class="bc-s">${lt ? `<span>遅れ <b style="color:#A8392E">${lt}</b></span>` : ''}${sn ? `<span>もうすぐ <b style="color:#2F59B8">${sn}</b></span>` : ''}${!lt && !sn ? '<span>急ぎはありません</span>' : ''}</div><div class="bcs">${hot.map(kc).join('')}${rest.length ? `<div class="rest2"><button class="rb" data-c="${i}">${hot0.length > MX ? 'ほか' : 'それより先'} <b>${rest.length}</b>件<span>${openCol[i] ? '畳む' : '開く'}</span></button>${openCol[i] ? rest.map(kr).join('') : ''}</div>` : ''}${!cs.length ? '<div style="padding:18px;text-align:center;color:var(--ink-4);font-size:12.5px">ここにある案件はありません</div>' : ''}</div></section>`; }).join('')}</div>`;
+    return `<section class="bc"><div class="bc-h"><span class="stg-n">${i+1}</span>${st}<span class="n">${cs.length}</span></div><div class="bc-s">${lt ? `<span>期限を過ぎた <b style="color:#A8392E">${lt}</b></span>` : ''}${sn ? `<span>もうすぐ <b style="color:#2F59B8">${sn}</b></span>` : ''}${!lt && !sn ? '<span>急ぎはありません</span>' : ''}</div><div class="bcs">${hot.map(kc).join('')}${rest.length ? `<div class="rest2"><button class="rb" data-c="${i}">${hot0.length > MX ? 'ほか' : 'それより先'} <b>${rest.length}</b>件<span>${openCol[i] ? '畳む' : '開く'}</span></button>${openCol[i] ? rest.map(kr).join('') : ''}</div>` : ''}${!cs.length ? '<div style="padding:18px;text-align:center;color:var(--ink-4);font-size:12.5px">ここにある案件はありません</div>' : ''}</div></section>`; }).join('')}</div>`;
 }
 function tl() {
   const START = new Date(Date.UTC(2026,10,25)); const T0 = 14; const CW = 50;
@@ -860,7 +860,7 @@ function render() {
   document.querySelectorAll('.vtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === view));
   chips(); sortUI(); document.getElementById('view').innerHTML = view === 'tl' ? tl() : view === 'list' ? lst() : board();
   document.querySelectorAll('.rb').forEach(b => b.onclick = () => { openCol[b.dataset.c] = !openCol[b.dataset.c]; render(); });
-  document.getElementById('hsum').innerHTML = `進行中 <b class="num">${D.length}</b>件・<span style="color:#B03A30">遅れ <b class="num">${D.filter(x=>x[5]<0).length}</b>件</span>・もうすぐ <b class="num">${D.filter(x=>x[5]>=0&&x[5]<=3).length}</b>件`;
+  document.getElementById('hsum').innerHTML = `進行中 <b class="num">${D.length}</b>件・<span style="color:#B03A30">期限を過ぎた <b class="num">${D.filter(x=>x[5]<0).length}</b>件</span>・もうすぐ <b class="num">${D.filter(x=>x[5]>=0&&x[5]<=3).length}</b>件`;
   const s = document.getElementById('tls'); if (s) { const pin = () => s.querySelectorAll('.tb').forEach(b => { const pl = Math.max(12, s.scrollLeft - b.offsetLeft + 12); b.style.paddingLeft = pl + 'px'; b.classList.toggle('nar', b.offsetWidth - pl < 130); }); s.onscroll = pin; s.scrollLeft = 7*50; pin(); }
   try { localStorage.setItem('gva-deals-view', view); } catch (e) {}
 }

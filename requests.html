@@ -424,7 +424,7 @@ svg { display: block; }
 @media (max-width: 860px) { .sum3 { grid-template-columns: 1fr 1fr; gap: 6px; } .s3 { padding: 10px; } .s3 .n b { font-size: 22px; } .s3 .p { grid-column: 1 / -1; justify-self: start; }
   .ar { grid-template-columns: 1fr auto; } .ar .mav2 { display: none; } .ar .due { grid-row: 1; } .ar .nm { grid-column: 1 / -1; grid-row: 2; } .ar .pp { grid-column: 1; grid-row: 3; } .ar .rest { grid-row: 1; grid-column: 2; } }
 
-/* 進み具合：列を固定（件数・うち期限切れ）、期限切れは棒の左端に赤 */
+/* 進み具合：列を固定（件数・うち期限を過ぎた）、期限を過ぎたは棒の左端に赤 */
 .hr { grid-template-columns: 116px minmax(0,1fr) 64px 92px !important; }
 .hr.hh { margin-bottom: -6px; } .hr.hh span { font-size: 12px; color: var(--ink-4); font-weight: 400; }
 .hr .v small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
@@ -517,7 +517,7 @@ body { background: #F2F2F4; }
 .sum3 { border-color: #EEEFF2 !important; border-radius: 16px !important; }
 .ar { border-bottom-color: #F1F2F5 !important; }
 .al { border-top-color: #F1F2F5 !important; }
-/* 札は淡い地に色の文字（期限切れだけ少し濃く） */
+/* 札は淡い地に色の文字（期限を過ぎただけ少し濃く） */
 .ar .due { font-weight: 500 !important; padding: 0 10px !important; }
 .due.r { background: #FDECEB !important; color: #A8392E !important; }
 .due.t { background: #FFEDE0 !important; color: #B8430B !important; }
@@ -796,7 +796,7 @@ tr.soft td { color: var(--ink-4); }
 .rq-r { color: #A8392E; font-size: 12px; display: block; margin-top: 4px; white-space: normal; }
 .kt4.k4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .lv-bar { display: flex; height: 8px; border-radius: 999px; background: #EEF1F7; overflow: hidden; margin-top: 12px; gap: 2px; }
-.lv-bar b { display: block; height: 100%; } .lv-bar b.u { background: #92B5FF; } .lv-bar b.p { background: #92B5FF; } .lv-bar b.r { background: #CFE3D8; }
+.lv-bar b { display: block; height: 100%; } .lv-bar b.u { background: #2F59B8; } .lv-bar b.p { background: #5B8FF0; } .lv-bar b.r { background: #CFE3D8; }
 .lv-lg { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--ink-3); }
 .lv-lg span { display: inline-flex; align-items: center; gap: 5px; } .lv-lg i { width: 8px; height: 8px; border-radius: 2px; }
 .rqt { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
@@ -872,7 +872,7 @@ tr.soft td { color: var(--ink-4); }
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>申請</b></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
-      <a class="goal" href="#" title="今月の売上目標の達成率"><span class="gl">今月の売上</span><span class="gv num">62<small>%</small></span><span class="gb"><b style="width:62%"></b></span><span class="gs num">¥10.3M / ¥16.7M</span></a>
+      <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
         <button class="btn btn-line"><svg class="ic"><use href="#i-clock"/></svg>打刻</button>
@@ -896,14 +896,14 @@ const NAV = [
   ['h','営業・案件'], ['pipe','パイプライン','i-pipe','', '#246BFF'], ['deals','案件','i-deal','100', '#F2761D'], ['clients','クライアント','i-client','', '#7A5AF0'],
   ['h','活動'], ['cal','カレンダー','i-cal',''], ['todo','ToDo','i-todo','3'], ['log','活動ログ','i-log',''],
   ['h','勤怠'], ['punch','打刻','i-clock',''], ['sheet','出勤簿','i-sheet',''], ['req','申請','i-req','1'], ['att','勤怠管理','i-shield',''],
-  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
+  ['h','分析'], ['dash','ダッシュボード','i-dash',''], ['goal','目標進捗','i-goal',''], ['pl','損益・月額','i-yen',''], ['bill','請求・入金','i-sheet',''], ['sales','営業分析','i-chart',''], ['report','レポート','i-report',''], ['inc','インセンティブ','i-award',''],
   ['h','チーム'], ['members','担当者','i-team',''],
 ];
 document.getElementById('nav').innerHTML = NAV.map(x => {
   if (x[0] === 'h') return `<div class="nav-h">${x[1]}</div>`;
   const icon = x[4] ? `<span class="tile" style="background:${x[4]}"><svg class="ic"><use href="#${x[2]}"/></svg></span>` : `<svg class="ic"><use href="#${x[2]}"/></svg>`;
   const b = x[3] === 'dot' ? '<span class="rd"></span>' : x[3] ? `<span class="b">${x[3]}</span>` : '';
-  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'req' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
+  return `<a href="${({home:"home.html",notice:"notice.html",deals:"deals.html",cal:"cal.html",todo:"todo.html",dash:"dash.html",pipe:"pipeline.html",clients:"clients.html",log:"activities.html",punch:"punch.html",sheet:"sheet.html",req:"requests.html",att:"attadmin.html",goal:"goals.html",pl:"pl.html",sales:"sales.html",report:"reports.html",inc:"incentive.html",bill:"billing.html",members:"members.html"})[x[0]]||"#"}" class="${x[0] === 'req' ? 'on' : ''}">${icon}${x[1]}${b}</a>`;
 }).join('');
 
 
@@ -1150,7 +1150,7 @@ document.addEventListener('submit', (e) => {
 
 const INI = ['#EAF1FF:#2F59B8','#F1EEFD:#6E5BD0','#E6F5F7:#2F8FA0','#E9F6EF:#2D7048','#FBEFF5:#B5517F','#F1F2F5:#5D6372'];
 const iniTile = (name, size) => { const s = [...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0); const [bg, fg] = INI[s % INI.length].split(':');
-  const ch = String(name).replace(/^(株式会社|ブランド)/, '').trim()[0] || '?'; return `<span class="ini" style="background:${bg};color:${fg}${size ? `;width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px` : ''}">${ch}</span>`; };
+  const ch = String(name).replace(/^(株式会社|ブランド)/, '').trim()[0] || '?'; return `<span class="ini" style="background:${bg};color:${fg}${size ? `;width:${size}px;height:${size}px;font-size:${Math.max(12, Math.round(size*.42))}px` : ''}">${ch}</span>`; };
 const kic = (icon, tone = 'b') => `<span class="kic ${tone}"><svg class="ic"><use href="#${icon}"/></svg></span>`;
 
 // ===== 申請（legacy_att.js の renderRequests と同じ中身・同じ順番。見せ方だけ design-v9）=====
@@ -1175,7 +1175,7 @@ function render() {
       <div class="${z(b.pending)}"><dt>${kic('i-clock', 'b')}申請中</dt><dd>${b.pending}<small>日</small></dd></div>
       <div class="${b.remaining <= 0 ? 'r' : ''}"><dt>${kic('i-spark', 't')}残り</dt><dd>${b.remaining}<small>日</small></dd>
         <div class="lv-bar" aria-hidden="true"><b class="u" style="width:${b.used / G * 100}%"></b><b class="p" style="width:${b.pending / G * 100}%"></b><b class="r" style="width:${Math.max(0, b.remaining) / G * 100}%"></b></div>
-        <div class="lv-lg"><span><i style="background:#92B5FF"></i>取得</span><span><i style="background:#92B5FF"></i>申請中</span><span><i style="background:#CFE3D8"></i>残り</span></div></div>
+        <div class="lv-lg"><span><i style="background:#2F59B8"></i>取得</span><span><i style="background:#5B8FF0"></i>申請中</span><span><i style="background:#CFE3D8"></i>残り</span></div></div>
     </dl>
     <section class="ac"><div class="sh">${kic('i-req', 'b')}<h2>自分の申請</h2></div>${tbl}</section>`;
 }
