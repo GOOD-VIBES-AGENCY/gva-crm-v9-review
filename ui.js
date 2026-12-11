@@ -154,7 +154,7 @@ const man = y => { const v = Math.abs(y) / 10000, s = y === 0 ? '0' : v < 1 ? St
 function setupMoney() {
   const g = $('.top .goal'); if (!g || typeof MONEY === 'undefined') return;
   g.href = 'dash.html'; g.title = '今月の受注金額（計上月ベース）と目標';
-  g.setAttribute('aria-label', `今月の受注金額 ${man(MONEY.sales)}、目標 ${man(MONEY.goal)}、達成 ${MONEY.rate}%（ダッシュボードを開く）`);
+  g.removeAttribute('aria-label');   // P1-7：名前は表示の文字そのまま（label-content-name-mismatch を出さない）
   g.innerHTML = `<span class="gl">今月の受注金額</span><span class="gv num">${MONEY.rate}<small>%</small></span><span class="gb"><b style="width:${Math.min(100, MONEY.rate)}%"></b></span><span class="gs num">${man(MONEY.sales)} / ${man(MONEY.goal)}</span>`;
 }
 /* P1-6 共通の状態表示：空（EmptyState）・エラー（ErrorState）・読み込み中（Skeleton）
