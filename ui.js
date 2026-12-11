@@ -159,8 +159,8 @@ function setupMoney() {
 }
 /* P1-6 共通の状態表示：空（EmptyState）・エラー（ErrorState）・読み込み中（Skeleton）
    見本では URL に ?state=empty / error / loading を付けると、各一覧でその状態を確かめられる */
-const stEmpty = (msg, btn) => `<div class="ui-st" role="status"><img src="tas/tas-done.png" alt=""><p>${msg}</p>${btn || ''}</div>`;
-const stError = (msg = '読み込めませんでした', again = 'もう一度読み込む') => `<div class="ui-st err" role="alert"><img src="tas/tas-wait.png" alt=""><p>${msg}</p><button type="button" class="btn btn-line" data-st-retry>${again}</button></div>`;
+const stEmpty = (msg, btn) => `<div class="ui-st" role="status"><img src="tas/tas.png" alt=""><p>${msg}</p>${btn || ''}</div>`;
+const stError = (msg = '読み込めませんでした', again = 'もう一度読み込む') => `<div class="ui-st err" role="alert"><img src="tas/tas-late.png" alt=""><p>${msg}</p><button type="button" class="btn btn-line" data-st-retry>${again}</button></div>`;
 const stSkel = (kind = 'rows', n = 5) => `<div class="ui-skw"><p class="ui-skl"><img src="tas/tas.png" alt="">読み込み中…</p><div class="ui-sk ${kind}" aria-busy="true" aria-label="読み込み中">${Array.from({ length: n }, () => '<i></i>').join('')}</div></div>`;
 const ST_PAGES = {
   'deals.html': ['#view', () => stEmpty('条件に合う案件はありません。条件を変えるか、新しい案件を作ってください', '<button type="button" class="btn btn-dark" onclick="GVA.openNewDeal()">新しい案件</button>'), 'rows'],
@@ -185,6 +185,14 @@ function setupScrollers() {
     el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', `${h ? h.textContent.trim() + '：' : ''}横に動かして見る`);
   });
   run(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 200); });
+}
+/* タスは1画面に1体：空・エラー・読み込み中が出ているあいだは、ほかのタスを隠す（DESIGN.md「キャラクター」） */
+function setupOneTas() {
+  let q = 0;
+  const run = () => { q = 0; const st = document.querySelector('.ui-st img, .ui-skl img');
+    document.querySelectorAll('img[src*="tas/"]').forEach(i => { i.classList.toggle('tas-off', !!st && i !== st); }); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true });
+  run();
 }
 /* P2-1 見本の基準日：右上に1つだけ出す（本番は端末の現在日なので出さない） */
 function setupSampleDate() {
@@ -251,7 +259,7 @@ function setupDialogs() {
   scan();
 }
 
-const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); setupCollapse(); setupDialogs(); setupSampleDate(); setTimeout(setupStates, 0); setTimeout(setupScrollers, 50); };
+const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); setupCollapse(); setupDialogs(); setupSampleDate(); setTimeout(setupStates, 0); setTimeout(setupScrollers, 50); setupOneTas(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 /* ---------- P1-15 CSVを出す：今の絞り込みの結果を UTF-8（BOM付き）で。ファイル名は gva_<名前>_YYYYMMDD.csv ---------- */
 function csv(name, head, rows) {

@@ -69,7 +69,6 @@ svg { display: block; }
 .right { border-left: 1px solid var(--line); padding: 22px 20px; display: flex; flex-direction: column; gap: 18px; }
 
 .ph { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
-.tas-hi { width: 52px; height: 52px; object-fit: contain; vertical-align: -14px; margin: -14px 0 -10px 6px; filter: drop-shadow(0 6px 8px rgba(20,40,160,.16)); }
 .ph h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: .01em; }
 .ph p { margin: 2px 0 0; color: var(--ink-3); }
 .ph .sp { flex: 1; }
@@ -971,7 +970,7 @@ tr.soft td { color: var(--ink-4); }
         <div class="bt r"><span class="kic r"><svg class="ic"><use href="#i-alert"/></svg></span><small>期限を過ぎた未回収<button type="button" class="itip" aria-label="期限を過ぎた未回収の説明" data-tip="入金予定日を過ぎて、まだ入金されていない金額です。">i</button></small><a class="v stretch" href="billing.html?f=overdue">25万円<span>2件</span></a><div class="s">入金予定日を過ぎて未入金</div></div>
       </div>
       <p class="chk" id="chk">請求の合計 <b class="num">160万円</b> − 入金の合計 <b class="num">75万円</b> ＝ 売掛金残高 <b class="num">85万円</b>（円単位で一致）<span>・請求の登録は 2026年10月31日 から（それより前の請求は含まれません）</span></p>
-      <details class="miss"><summary><img class="tas-s" src="tas/tas-wait.png" alt="">請求の入れ忘れ候補 <b class="num">6件</b><span>12月に計上する受注で、請求がまだのもの。月末に締めて登録します</span></summary>
+      <details class="miss"><summary><img class="tas-s" src="tas/tas-late.png" alt="">請求の入れ忘れ候補 <b class="num">6件</b><span>12月に計上する受注で、請求がまだのもの。月末に締めて登録します</span></summary>
         <ul><li><a href="deal.html">ブランドA 冬の保湿ケア</a><span class="num">80万円</span><button class="hb sm" data-from="ブランドA 冬の保湿ケア" data-amt="800000">請求を作る</button></li><li><a href="deal.html">ブランドB 新色リップ 10名起用</a><span class="num">100万円</span><button class="hb sm" data-from="ブランドB 新色リップ 10名起用" data-amt="1000000">請求を作る</button></li><li><a href="deal.html">ブランドC 冬のギフティング 10名</a><span class="num">45万円</span><button class="hb sm" data-from="ブランドC 冬のギフティング 10名" data-amt="450000">請求を作る</button></li><li><a href="deal.html">架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画</a><span class="num">70万円</span><button class="hb sm" data-from="架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画" data-amt="700000">請求を作る</button></li><li><a href="deal.html">ブランドK 年末の投稿企画</a><span class="num">36万円</span><button class="hb sm" data-from="ブランドK 年末の投稿企画" data-amt="360000">請求を作る</button></li><li><a href="deal.html">ブランドP 年末の店頭配布（担当が空）</a><span class="num">22万円</span><button class="hb sm" data-from="ブランドP 年末の店頭配布（担当が空）" data-amt="220000">請求を作る</button></li></ul></details>
       <section class="cd"><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-sheet"/></svg></span><h2>請求の一覧</h2><div class="rt"><div class="chips" role="group" aria-label="状態で絞り込む" id="tabs"></div><button type="button" class="csvb" id="csv">CSVを出す</button></div></div>
         <div class="tw"><table class="tb3 bl"><thead><tr><th>請求対象月</th><th>案件・クライアント</th><th>請求日</th><th>請求額</th><th>入金済み</th><th>残り</th><th>入金予定日</th><th>状態</th><th><span class="vh">操作</span></th></tr></thead><tbody id="rows"></tbody></table></div>

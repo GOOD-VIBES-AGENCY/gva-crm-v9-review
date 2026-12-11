@@ -172,3 +172,5 @@ body.ui-dlg-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .ui-skl img { animation: none; } }
 .tas-h { width: 40px; height: auto; vertical-align: -8px; margin-left: 8px; }
 .tas-s { width: 28px; height: auto; vertical-align: -7px; margin-right: 6px; }
+
+img.tas-off { display: none !important; }
