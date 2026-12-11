@@ -109,3 +109,10 @@ body.ui-lock { overflow: hidden; }
 .top .goal .gs { white-space: nowrap; }
 .wn-s { margin: 6px 0 0; padding-left: 22px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
 .pk .od { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* P1-8（12/11 QC）：ホームの札が旧色のままだった分と、薄い灰色の文字。色はほかの画面の札とそろえる */
+:root { --ink-4: #6B6F77; --blue-text: #1D5AE6; }
+.st.blue { background: #EAF1FF; color: #1D5AE6; }
+.st.green { background: #E8F6EE; color: #2D7048; }
+.st.red { background: #FDECEB; color: #A8392E; }
+.st.gray { background: #F3F4F7; color: #5E616A; }

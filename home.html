@@ -375,7 +375,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -555,9 +555,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -579,8 +579,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -608,7 +608,7 @@ body { background: #EEF0F5 !important; }
 .sb5 .sq { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; width: 100%; margin-bottom: 10px; } .sb5 .sq i { aspect-ratio: 1; border-radius: 2px; }
 .sb5 .sq .late { background: #E9768A; } .sb5 .sq .soon { background: #92B5FF; } .sb5 .sq .ok { background: #DCE7FA; }
 .sb5 .pl { width: 100%; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--ink-4); } .sb5 .pl span { display: flex; align-items: center; gap: 5px; width: 100%; } .sb5 .pl b { font: 500 13px var(--num); margin-left: auto; }
-.sb5 .pl .late { color: #A8392E; } .sb5 .pl .soon { color: #246BFF; } .sb5 .pl span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sb5 .pl .late { color: #A8392E; } .sb5 .pl .soon { color: #1D5AE6; } .sb5 .pl span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .sb5 .pl .none { color: var(--ink-4); } .sb5 .pl .none::before { display: none; }
 @media (max-width: 860px) { .sb5 .n b { font-size: 24px; } }
 .acts-list .st i { display: none; }
@@ -664,7 +664,7 @@ body { background: #EEF0F5 !important; }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>ホーム</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -721,9 +721,9 @@ body { background: #EEF0F5 !important; }
         <div class="sec-h"><h2 id="tbl-h"></h2><span class="sp"></span><a class="lk2" href="deals.html?v=list" id="tbl-more"></a></div>
         <div class="tbl" id="tbl"></div>
 
-        <section class="card acts-card"><div class="sec-h ac-h"><h2>最近の動き</h2><span class="sp"></span><div class="tabs"><button class="on">すべて</button><button>自分あて</button><button>日付の変更</button></div></div>
+        <section class="card acts-card"><div class="sec-h ac-h"><h2>最近の動き</h2><span class="sp"></span><div class="tabs"><button class="on">すべて</button><button>自分あて</button><button>日付を直す</button></div></div>
         <ul class="acts-list">
-          <li><span class="who" style="background:#EEE9FF;color:#5B3FD0">山</span><div class="t"><div><b>山本さん</b>が <b>ブランドK 年末の投稿企画</b> の「構成案提出」を 12/8 に変えました</div><span>5分前・理由：先方の都合</span></div><span class="st blue"><i></i>日付の変更</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
+          <li><span class="who" style="background:#EEE9FF;color:#5B3FD0">山</span><div class="t"><div><b>山本さん</b>が <b>ブランドK 年末の投稿企画</b> の「構成案提出」を 12/8 に変えました</div><span>5分前・理由：先方の都合</span></div><span class="st blue"><i></i>日付を直す</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
           <li><span class="who" style="background:#E6F4EE;color:#1A7F4F">実</span><div class="t"><div><b>実務担当</b>が <b>ブランドC 冬のギフティング</b> で 2人に発送しました</div><span>32分前・7/10人</span></div><span class="st green"><i></i>済み</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
           <li><span class="who" style="background:#FFF1E6;color:#B4540F">営</span><div class="t"><div><b>営業</b>が <b>ブランドN 新商品の候補者打診</b> の担当をあなたにしました</div><span>1時間前</span></div><span class="st gray"><i></i>割り当て</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
           <li><span class="who" style="background:var(--red-soft);color:var(--red)">!</span><div class="t"><div><b>ブランドF 店頭サンプリング</b> の「見積提出」が期限を過ぎました</div><span>昨日・期限 12/3</span></div><span class="st red"><i></i>期限を過ぎた</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
@@ -788,7 +788,7 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 // ===== 見本のデータ（?n=100 で100件想定・既定は19件）=====
 const N = D.length;
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const STAGES = ['受注前','キャスティング','制作・発送','投稿','報告・完了'];
+const STAGES = ['受注前','キャスティング','制作・発送','投稿','完了報告'];
 const SCOL = { late: '#E9768A', soon: '#92B5FF', ok: '#92B5FF' };
 const stOf = d => d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok';
 const per = STAGES.map((_, i) => ['late', 'soon', 'ok'].map(k => D.filter(x => x[3] === i && stOf(x[5]) === k).length));
@@ -864,7 +864,7 @@ show(want || saved);
 const LATE = lateBy.reduce((a,b) => a + b, 0);
 document.getElementById('k-late').innerHTML = `${LATE}<small>件</small>`;
 document.getElementById('k-late-d').textContent = '最長13日';
-// 全員／自分：管理者は全員、メンバーは自分を初期表示（?role=member で確かめる）
+// 全員／自分：管理者は全員、担当者は自分を初期表示（?role=member で確かめる）
 const ROLE = new URLSearchParams(location.search).get('role') || 'admin';
 let who = ROLE === 'admin' ? 'all' : 'me';
 function setWho(w) { who = w; document.querySelectorAll('.who-sw button').forEach(b => b.classList.toggle('on', b.dataset.w === w)); document.querySelector('.sw').dataset.who = w; }

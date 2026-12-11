@@ -366,7 +366,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -546,9 +546,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -570,8 +570,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -600,7 +600,7 @@ body { background: #EEF0F5 !important; }
 .dp-h .sp, .dp-f .sp { flex: 1; }
 .vtabs { display: inline-flex; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .vtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #246BFF; }
+.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #1D5AE6; }
 .dp-f { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip2 { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 400; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -608,6 +608,17 @@ body { background: #EEF0F5 !important; }
 .chip2[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; } .chip2[aria-pressed="true"] b { color: rgba(255,255,255,.7); }
 .fbtn { height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .fbtn .ic { width: 14px; height: 14px; }
+.flt { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flt .dd { position: relative; } .flt .fbtn[data-on="1"] { box-shadow: 0 0 0 1.5px #246BFF; color: #1D5AE6; font-weight: 500; }
+.flt .mn { position: absolute; left: 0; top: 38px; z-index: 30; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 200px; }
+.flt .mn button { display: flex; width: 100%; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.flt .mn button:hover { background: #F4F6FA; } .flt .mn button[aria-checked="true"] { color: #2F59B8; font-weight: 500; } .flt .mn button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.flt .cst { height: 32px; width: 150px; border: 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 0 10px; font: inherit; font-size: 13px; background: #fff; }
+.svf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; font-size: 12.5px; color: var(--ink-3); } .svf:empty { display: none; }
+.svf .sv { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #EAF1FF; color: #1D5AE6; font-weight: 500; font-size: 12.5px; }
+.svf .lk { height: 32px; padding: 0 10px; border-radius: 9px; color: #1D5AE6; font-size: 12.5px; font-weight: 500; } .svf .lk:hover { background: #F1F5FF; }
+.svf .x { width: 28px; height: 32px; color: var(--ink-3); }
+.none2 { padding: 28px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; } .none2 .btn { margin-top: 12px; height: 44px; }
 .srt { position: relative; }
 .srt .mn { position: absolute; right: 0; top: 38px; z-index: 20; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 190px; }
 .srt .mn button { display: flex; width: 100%; align-items: center; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
@@ -674,7 +685,7 @@ body { background: #EEF0F5 !important; }
 .lt-r .t b { display: block; font-weight: 500; } .lt-r .t span { font-size: 12px; color: var(--ink-3); }
 .lt-r .pb { height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; } .lt-r .pb b { display: block; height: 100%; background: #92B5FF; }
 .lt-r .stp { font-size: 12.5px; color: var(--ink-2); }
-@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { display: none; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f .fbtn { display: none; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
+@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { order: 2; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f { flex-wrap: wrap; } .flt { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; } .flt .dd, .flt .cst { flex: none; } .flt .fbtn, .srt .fbtn { flex: none; height: 44px; white-space: nowrap; } .flt .cst { height: 44px; } .flt .mn { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); max-height: 60vh; overflow: auto; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
   .lt-h { display: none; } .lt-r { grid-template-columns: 1fr auto; padding: 12px 14px; } .lt-r > :nth-child(n+3):not(:last-child) { display: none; } }
 </style>
 
@@ -693,7 +704,7 @@ body { background: #EEF0F5 !important; }
 .bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
-.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #246BFF; font-size: 12px; }
+.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
 .kr { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid #F1F2F5; font-size: 12.5px; color: var(--ink); text-decoration: none; } .kr:hover { background: #F7F8FA; }
 .kr .t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .tb, .tb.late { background: color-mix(in srgb, var(--c) 9%, #fff) !important; box-shadow: inset 3px 0 0 var(--c) !important; border-radius: 9px !important; } .tb.late small { color: #A8392E !important; font-weight: 400 !important; }
@@ -703,7 +714,7 @@ body { background: #EEF0F5 !important; }
 
 /* アイコンの丸（ダッシュボードと同じ） */
 .kic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex: none; } .kic .ic { width: 14px; height: 14px; }
-.kic.b { background: #EAF1FF; color: #246BFF; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
+.kic.b { background: #EAF1FF; color: #1D5AE6; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
 .kic.r { background: #FCEFED; color: #A8392E; } .kic.t { background: #E6F5F7; color: #1D5AE6; } .kic.n { background: #F1F2F5; color: #6B7080; }
 /* 数字のタイル（アイコン＋大きな数字＋添え） */
 .kt4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
@@ -899,7 +910,7 @@ tr.soft td { color: var(--ink-4); }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>目標進捗</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -910,14 +921,14 @@ tr.soft td { color: var(--ink-4); }
 
     <div class="an">
       <div class="an-h"><h1>目標進捗</h1><span class="sp"></span><button class="hb" data-open="f-goals" >目標の設定</button></div>
-      <section class="cd fm" id="f-goals"><h2>目標の設定</h2><div class="fg"><label>年間の受注金額目標（円）<input type="number" value="36000000"></label><label>年度の起算月（1〜12）<input type="number" value="4"></label><label>平均単価（円）<input type="number" value="500000"></label><label>集計開始月<input type="month" value="2026-04"></label></div><div class="ft"><button class="hb" data-close="f-goals">キャンセル</button><button class="hb pr" data-close="f-goals">保存</button></div></section>
+      <section class="cd fm" id="f-goals"><h2>目標の設定</h2><div class="fg"><label>年間の受注金額目標（円）<input type="number" value="36000000"></label><label>年度の起算月（1〜12）<input type="number" value="4"></label><label>平均単価（円）<input type="number" value="500000"></label><label>集計開始月<input type="month" value="2026-04"></label></div><div class="ft"><button class="hb" data-close="f-goals">閉じる</button><button class="hb pr" data-close="f-goals">保存する</button></div></section>
       <section class="cd"><div class="msw"><span class="mo"><button>‹ 前の月</button><b>2026年12月</b><button>次の月 ›</button></span><p>営業日 <b class="num" style="color:var(--ink)">20日</b>（経過 5・残り 15）<span class="pl3 b">今月</span></p></div></section>
       <dl class="kt4 k3 "><div class=""><dt><span class="kic b"><svg class="ic"><use href="#i-yen"/></svg></span>受注金額<button type="button" class="itip" aria-label="受注金額の説明" data-tip="受注済みの案件の金額を、実施した月（月額は契約が有効な各月）で数えた合計です。請求日・入金日ではありません。">i</button></dt><dd class="num">368万円</dd></div><div class=""><dt><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>目標</dt><dd class="num">300万円</dd></div><div class=""><dt><span class="kic g"><svg class="ic"><use href="#i-pct"/></svg></span>達成率</dt><dd class="num">123%</dd><div class="bar"><b class="g" style="width:100%"></b></div></div><div class=""><dt><span class="kic g"><svg class="ic"><use href="#i-up"/></svg></span>理想のペースとの差</dt><dd class="num">+293万円</dd><div class="s">ペース 75万円</div></div><div class=""><dt><span class="kic t"><svg class="ic"><use href="#i-spark"/></svg></span>月末の着地見込み</dt><dd class="num">420万円</dd><div class="s">パイプラインの確度で重みづけ</div></div><div class="z"><dt><span class="kic n"><svg class="ic"><use href="#i-cal"/></svg></span>達成に必要な1日あたり</dt><dd class="num">0円</dd><div class="s">目標に達しています</div></div></dl>
       <section class="cd "><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-chart"/></svg></span><h2>進み具合</h2><div class="rt"><div class="lgd"><span><i style="background:#92B5FF"></i>受注金額</span><span><i style="background:#1D1E22"></i>理想のペース</span></div></div></div><div class="big"><b>368万円</b><span>／ 300万円</span><em>123%</em></div><div class="trk"><b style="width:100%"></b><u style="left:25%" title="理想のペース 75万円"></u></div><div class="trk-l"><span class="r0" style="left:0">0</span><span style="left:25%">ペース 75万円</span><span class="r1" style="left:100%">300万円</span></div><p class="nt">理想のペース 75万円（営業日で按分）。受注金額は実施月（月額は契約が有効な各月）で数えます</p></section>
-      <section class="cd "><div class="sh"><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span><h2>KPI（今月）</h2></div><dl class="kt4 k3 in"><div class=""><dt><span class="kic g"><svg class="ic"><use href="#i-pct"/></svg></span>成約率</dt><dd class="num">100%</dd><div class="s">受注 3 ／ 失注 0</div></div><div class="z"><dt><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>残りの目標</dt><dd class="num">0円</dd><div class="s">目標に達しています</div></div><div class="z"><dt><span class="kic b"><svg class="ic"><use href="#i-deal"/></svg></span>必要な成約</dt><dd class="num">0件</dd><div class="s">平均単価 50万円</div></div></dl></section>
+      <section class="cd "><div class="sh"><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span><h2>KPI（今月）</h2></div><dl class="kt4 k3 in"><div class=""><dt><span class="kic g"><svg class="ic"><use href="#i-pct"/></svg></span>受注率</dt><dd class="num">100%</dd><div class="s">受注 3 ／ 失注 0</div></div><div class="z"><dt><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>残りの目標</dt><dd class="num">0円</dd><div class="s">目標に達しています</div></div><div class="z"><dt><span class="kic b"><svg class="ic"><use href="#i-deal"/></svg></span>必要な受注金額</dt><dd class="num">0件</dd><div class="s">平均単価 50万円</div></div></dl></section>
       <section class="cd "><div class="sh"><span class="kic t"><svg class="ic"><use href="#i-award"/></svg></span><h2>年間目標</h2></div><p class="tx">年度の受注金額の累計 <b class="num">653万円</b> ／ 3,600万円（18%）</p><div class="trk"><b style="width:18%"></b></div><div class="trk-l"><span class="r0" style="left:0">0</span><span class="r1" style="left:100%">3,600万円</span></div></section>
       <div class="g2">
-      <section class="cd "><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-team"/></svg></span><h2>メンバー別（案件を獲得した担当で数える）</h2></div><div class="tw"><table class="tb3"><thead><tr><th>担当</th><th>受注金額</th><th>個人目標</th><th>達成</th></tr></thead><tbody><tr><td><span class="who"><span class="ini" style="background:#6E56CF;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">山</span>山本さん</span></td><td>276万円</td><td>150万円</td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>184%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#C2410C;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">営</span>社内の営業担当</span></td><td>70万円</td><td>50万円</td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>140%</span></span></td></tr></tbody></table></div></section>
+      <section class="cd "><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-team"/></svg></span><h2>担当者別（案件を獲得した担当で数える）</h2></div><div class="tw"><table class="tb3"><thead><tr><th>担当</th><th>受注金額</th><th>個人目標</th><th>達成</th></tr></thead><tbody><tr><td><span class="who"><span class="ini" style="background:#6E56CF;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">山</span>山本さん</span></td><td>276万円</td><td>150万円</td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>184%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#C2410C;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">営</span>社内の営業担当</span></td><td>70万円</td><td>50万円</td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>140%</span></span></td></tr></tbody></table></div></section>
       <section class="cd "><div class="sh"><span class="kic p"><svg class="ic"><use href="#i-funnel"/></svg></span><h2>今月の案件の動き</h2></div><div class="tw"><table class="tb3"><thead><tr><th>ステージ</th><th>件数</th></tr></thead><tbody><tr><td>リード</td><td><span class="hbar"><div class="pg"><b class="" style="width:0%"></b></div><span><span class="z">0件</span></span></span></td></tr><tr><td>初回接触</td><td><span class="hbar"><div class="pg"><b class="" style="width:0%"></b></div><span><span class="z">0件</span></span></span></td></tr><tr><td>ヒアリング</td><td><span class="hbar"><div class="pg"><b class="" style="width:0%"></b></div><span><span class="z">0件</span></span></span></td></tr><tr><td>提案準備</td><td><span class="hbar"><div class="pg"><b class="" style="width:0%"></b></div><span><span class="z">0件</span></span></span></td></tr><tr><td>提案済み</td><td><span class="hbar"><div class="pg"><b class="" style="width:9.090909090909092%"></b></div><span>1件</span></span></td></tr><tr><td>見積提出</td><td><span class="hbar"><div class="pg"><b class="" style="width:9.090909090909092%"></b></div><span>1件</span></span></td></tr><tr><td>交渉中</td><td><span class="hbar"><div class="pg"><b class="" style="width:9.090909090909092%"></b></div><span>1件</span></span></td></tr><tr><td>受注</td><td><span class="hbar"><div class="pg"><b class="g" style="width:100%"></b></div><span>11件</span></span></td></tr></tbody></table></div></section>
       </div>
       <section class="cd "><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-chart"/></svg></span><h2>12か月の推移</h2><div class="rt"><div class="lgd"><span><i style="background:#92B5FF"></i>受注金額</span><span><i class="ln"></i>目標 300万円</span></div></div></div><div class="cc" data-c='{"cats": ["2026年1月", "2026年2月", "2026年3月", "2026年4月", "2026年5月", "2026年6月", "2026年7月", "2026年8月", "2026年9月", "2026年10月", "2026年11月", "2026年12月"], "lab": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], "series": [{"n": "受注金額", "k": "a", "c": "#92B5FF", "v": [0, 0, 0, 0, 0, 0, 0, 0, 45, 85, 155, 368]}], "fmt": {"a": ["0万円", "0万円", "0万円", "0万円", "0万円", "0万円", "0万円", "0万円", "45万円", "85万円", "155万円", "368万円"]}, "target": 300, "tfmt": "300万円", "em": 11, "unit": "万円"}'></div><div class="tw"><table class="tb3"><thead><tr><th>月</th><th>受注金額</th><th>目標</th><th>達成率</th></tr></thead><tbody><tr><td>2026年1月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年2月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年3月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年4月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年5月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年6月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年7月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年8月</td><td><span class="z">0万円</span></td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr><tr><td>2026年9月</td><td>45万円</td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:15%"></b></div><span>15%</span></span></td></tr><tr><td>2026年10月</td><td>85万円</td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:28%"></b></div><span>28%</span></span></td></tr><tr><td>2026年11月</td><td>155万円</td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="" style="width:52%"></b></div><span>52%</span></span></td></tr><tr class=em><td>2026年12月</td><td>368万円</td><td>300万円</td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>123%</span></span></td></tr></tbody></table></div></section>

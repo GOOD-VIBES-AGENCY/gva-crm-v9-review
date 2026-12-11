@@ -46,7 +46,7 @@ function openDateFix() {
     <label class="ui-l" for="df-r">理由<em>必須</em></label>
     <div class="ui-chips" role="group" aria-label="よくある理由">${REASONS.map(r => `<button type="button" aria-pressed="false">${r}</button>`).join('')}</div>
     <textarea id="df-r" rows="2" placeholder="ひとこと（例：先方の確認が12/12になるため）"></textarea>
-    <div class="ui-ft"><span class="ui-need" id="df-need">案件・工程・新しい日付・理由を入れると保存できます</span><button type="button" class="ui-q" data-close>やめる</button><button type="button" class="ui-p" id="df-ok" disabled>保存する</button></div>`, ov => {
+    <div class="ui-ft"><span class="ui-need" id="df-need">案件・工程・新しい日付・理由を入れると保存できます</span><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="df-ok" disabled>保存する</button></div>`, ov => {
     const d = $('#df-d', ov), s = $('#df-s', ov), n = $('#df-n', ov), r = $('#df-r', ov), ok = $('#df-ok', ov);
     const check = () => { const go = d.value !== '' && !s.disabled && n.value && r.value.trim(); ok.disabled = !go; $('#df-need', ov).style.visibility = go ? 'hidden' : 'visible'; };
     d.onchange = () => { const x = ds[d.value]; s.disabled = !x;
@@ -78,7 +78,7 @@ function openNewDeal() {
       <div><label class="ui-l" for="nd-s">投稿期間</label><div class="ui-two"><input id="nd-s" type="date" aria-label="投稿の始まり"><span>〜</span><input id="nd-e" type="date" aria-label="投稿の終わり"></div></div>
       <div><label class="ui-l" for="nd-k">起用者数</label><div class="ui-unit"><input id="nd-k" inputmode="numeric" placeholder="10"><span>人</span></div></div>
     </div>
-    <div class="ui-ft"><span class="ui-need" id="nd-need">案件名・クライアント・担当・種類を入れると保存できます</span><button type="button" class="ui-q" data-close>やめる</button><button type="button" class="ui-p" id="nd-ok" disabled>保存して案件を開く</button></div>`, ov => {
+    <div class="ui-ft"><span class="ui-need" id="nd-need">案件名・クライアント・担当・種類を入れると保存できます</span><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="nd-ok" disabled>保存して案件を開く</button></div>`, ov => {
     let typ = '';
     const ok = $('#nd-ok', ov), check = () => { const go = $('#nd-n', ov).value.trim() && $('#nd-c', ov).value && $('#nd-o', ov).value && typ; ok.disabled = !go; $('#nd-need', ov).style.visibility = go ? 'hidden' : 'visible'; };
     $$('.ui-seg button', ov).forEach(b => b.onclick = () => { typ = b.dataset.t; $$('.ui-seg button', ov).forEach(o => o.setAttribute('aria-checked', o === b)); check(); });
@@ -88,10 +88,10 @@ function openNewDeal() {
   });
 }
 
-/* ---------- P0-1 検索（⌘K / Ctrl+K）：案件・起用者・取引先 ---------- */
+/* ---------- P0-1 検索（⌘K / Ctrl+K）：案件・起用者・クライアント ---------- */
 function setupSearch() {
   const box = $('.top .search'); if (!box) return;
-  box.innerHTML = `<svg class="ic"><use href="#i-search"/></svg><input type="search" id="ui-q" autocomplete="off" aria-label="案件・起用者・取引先を探す" aria-controls="ui-sr" aria-expanded="false" placeholder="${matchMedia('(max-width:760px)').matches ? '探す' : '案件・起用者・取引先を探す'}"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd><div class="ui-sr" id="ui-sr" role="listbox" hidden></div>`;
+  box.innerHTML = `<svg class="ic"><use href="#i-search"/></svg><input type="search" id="ui-q" autocomplete="off" aria-label="案件・起用者・クライアントを探す" aria-controls="ui-sr" aria-expanded="false" placeholder="${matchMedia('(max-width:760px)').matches ? '探す' : '案件・起用者・クライアントを探す'}"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd><div class="ui-sr" id="ui-sr" role="listbox" hidden></div>`;
   const q = $('#ui-q'), sr = $('#ui-sr'); let cur = -1;
   const hit = (s, w) => s.toLowerCase().includes(w);
   const draw = () => { const w = q.value.trim().toLowerCase(); cur = -1;
@@ -101,7 +101,7 @@ function setupSearch() {
     else {
       const g = [['案件', deals().filter(x => hit(x[0], w) || hit(x[1], w)).slice(0, 5).map(x => [x[0], `${x[1]}・${x[4]}`, 'deal.html', 'i-deal'])],
                  ['起用者', CASTERS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, '起用者', 'deal.html', 'i-team'])],
-                 ['取引先', CLIENTS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, `案件 ${deals().filter(x => x[1] === c).length}件`, 'clients.html', 'i-client'])]].filter(x => x[1].length);
+                 ['クライアント', CLIENTS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, `案件 ${deals().filter(x => x[1] === c).length}件`, 'clients.html', 'i-client'])]].filter(x => x[1].length);
       html = g.length ? g.map(([h, it]) => `<div class="ui-sg">${h}</div>${it.map(([t, s, u, ic]) => `<a role="option" href="${u}"><svg class="ic"><use href="#${ic}"/></svg><span><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join('')}`).join('')
         : '<p class="ui-sm">見つかりません。条件を変えてください</p>';
     }

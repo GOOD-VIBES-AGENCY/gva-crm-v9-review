@@ -366,7 +366,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -546,9 +546,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -570,8 +570,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -600,7 +600,7 @@ body { background: #EEF0F5 !important; }
 .dp-h .sp, .dp-f .sp { flex: 1; }
 .vtabs { display: inline-flex; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .vtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #246BFF; }
+.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #1D5AE6; }
 .dp-f { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip2 { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 400; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -608,6 +608,17 @@ body { background: #EEF0F5 !important; }
 .chip2[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; } .chip2[aria-pressed="true"] b { color: rgba(255,255,255,.7); }
 .fbtn { height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .fbtn .ic { width: 14px; height: 14px; }
+.flt { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flt .dd { position: relative; } .flt .fbtn[data-on="1"] { box-shadow: 0 0 0 1.5px #246BFF; color: #1D5AE6; font-weight: 500; }
+.flt .mn { position: absolute; left: 0; top: 38px; z-index: 30; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 200px; }
+.flt .mn button { display: flex; width: 100%; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.flt .mn button:hover { background: #F4F6FA; } .flt .mn button[aria-checked="true"] { color: #2F59B8; font-weight: 500; } .flt .mn button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.flt .cst { height: 32px; width: 150px; border: 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 0 10px; font: inherit; font-size: 13px; background: #fff; }
+.svf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; font-size: 12.5px; color: var(--ink-3); } .svf:empty { display: none; }
+.svf .sv { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #EAF1FF; color: #1D5AE6; font-weight: 500; font-size: 12.5px; }
+.svf .lk { height: 32px; padding: 0 10px; border-radius: 9px; color: #1D5AE6; font-size: 12.5px; font-weight: 500; } .svf .lk:hover { background: #F1F5FF; }
+.svf .x { width: 28px; height: 32px; color: var(--ink-3); }
+.none2 { padding: 28px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; } .none2 .btn { margin-top: 12px; height: 44px; }
 .srt { position: relative; }
 .srt .mn { position: absolute; right: 0; top: 38px; z-index: 20; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 190px; }
 .srt .mn button { display: flex; width: 100%; align-items: center; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
@@ -674,7 +685,7 @@ body { background: #EEF0F5 !important; }
 .lt-r .t b { display: block; font-weight: 500; } .lt-r .t span { font-size: 12px; color: var(--ink-3); }
 .lt-r .pb { height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; } .lt-r .pb b { display: block; height: 100%; background: #92B5FF; }
 .lt-r .stp { font-size: 12.5px; color: var(--ink-2); }
-@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { display: none; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f .fbtn { display: none; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
+@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { order: 2; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f { flex-wrap: wrap; } .flt { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; } .flt .dd, .flt .cst { flex: none; } .flt .fbtn, .srt .fbtn { flex: none; height: 44px; white-space: nowrap; } .flt .cst { height: 44px; } .flt .mn { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); max-height: 60vh; overflow: auto; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
   .lt-h { display: none; } .lt-r { grid-template-columns: 1fr auto; padding: 12px 14px; } .lt-r > :nth-child(n+3):not(:last-child) { display: none; } }
 </style>
 
@@ -693,7 +704,7 @@ body { background: #EEF0F5 !important; }
 .bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
-.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #246BFF; font-size: 12px; }
+.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
 .kr { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid #F1F2F5; font-size: 12.5px; color: var(--ink); text-decoration: none; } .kr:hover { background: #F7F8FA; }
 .kr .t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .tb, .tb.late { background: color-mix(in srgb, var(--c) 9%, #fff) !important; box-shadow: inset 3px 0 0 var(--c) !important; border-radius: 9px !important; } .tb.late small { color: #A8392E !important; font-weight: 400 !important; }
@@ -703,7 +714,7 @@ body { background: #EEF0F5 !important; }
 
 /* アイコンの丸（ダッシュボードと同じ） */
 .kic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex: none; } .kic .ic { width: 14px; height: 14px; }
-.kic.b { background: #EAF1FF; color: #246BFF; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
+.kic.b { background: #EAF1FF; color: #1D5AE6; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
 .kic.r { background: #FCEFED; color: #A8392E; } .kic.t { background: #E6F5F7; color: #1D5AE6; } .kic.n { background: #F1F2F5; color: #6B7080; }
 /* 数字のタイル（アイコン＋大きな数字＋添え） */
 .kt4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
@@ -915,7 +926,7 @@ tr.soft td { color: var(--ink-4); }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>レポート</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -930,7 +941,7 @@ tr.soft td { color: var(--ink-4); }
       <dl class="kt4 k4 k4"><div class=""><dt><span class="kic b"><svg class="ic"><use href="#i-deal"/></svg></span>総案件数</dt><dd class="num">19件</dd></div><div class=""><dt><span class="kic g"><svg class="ic"><use href="#i-yen"/></svg></span>受注金額の累計<button type="button" class="itip" aria-label="受注金額の累計の説明" data-tip="受注済みの案件の金額を、全期間で足した合計です。">i</button></dt><dd class="num">653万円</dd></div><div class=""><dt><span class="kic p"><svg class="ic"><use href="#i-layers"/></svg></span>加重パイプライン</dt><dd class="num">150万円</dd></div><div class=""><dt><span class="kic t"><svg class="ic"><use href="#i-pct"/></svg></span>勝率（受注÷決着）</dt><dd class="num">94%</dd></div></dl>
       <section class="cd "><div class="sh"><span class="kic p"><svg class="ic"><use href="#i-layers"/></svg></span><h2>種別別パイプライン</h2></div><ul class="hbs"><li class=""><span class="lb">A クライアント選考型・リスト提案</span><span class="pg"><b style="width:100.0%"></b></span><span class="vv num">418万円</span></li><li class=""><span class="lb">B ギフティング・UGC件数獲得型</span><span class="pg"><b style="width:10.8%"></b></span><span class="vv num">45万円</span></li><li class=""><span class="lb">E その他</span><span class="pg"><b style="width:2.4%"></b></span><span class="vv num">10万円</span></li><li class="pre"><span class="lb">受注前</span><span class="pg"><b style="width:38.3%"></b></span><span class="vv num">160万円</span></li><li class=""><span class="lb">C イベント・展示会・店舗オープン</span><span class="pg"><b style="width:47.8%"></b></span><span class="vv num">200万円</span></li><li class=""><span class="lb">F 運用代行</span><span class="pg"><b style="width:21.5%"></b></span><span class="vv num">90万円</span></li></ul></section>
       <section class="cd "><div class="sh"><span class="kic b"><svg class="ic"><use href="#i-funnel"/></svg></span><h2>ステージファネル</h2><div class="rt"><div class="lgd"><span><i style="background:#92B5FF"></i>進行中</span><span><i style="background:#5DB487"></i>受注</span><span><i style="background:#C9CFDB"></i>保留</span></div></div></div><ul class="fnl"><li class="z0"><span class="lb">リード</span><span class="tr2"><b style="width:0.3%"></b></span><span class="vv num"><span class="z">0件</span></span></li><li class="z0"><span class="lb">初回接触</span><span class="tr2"><b style="width:0.3%"></b></span><span class="vv num"><span class="z">0件</span></span></li><li class="z0"><span class="lb">ヒアリング</span><span class="tr2"><b style="width:0.3%"></b></span><span class="vv num"><span class="z">0件</span></span></li><li class="z0"><span class="lb">提案準備</span><span class="tr2"><b style="width:0.3%"></b></span><span class="vv num"><span class="z">0件</span></span></li><li class=""><span class="lb">提案済み</span><span class="tr2"><b style="width:7.1%"></b></span><span class="vv num">1件</span></li><li class=""><span class="lb">見積提出</span><span class="tr2"><b style="width:7.1%"></b></span><span class="vv num">1件</span></li><li class=""><span class="lb">交渉中</span><span class="tr2"><b style="width:7.1%"></b></span><span class="vv num">1件</span></li><li class="won"><span class="lb">受注</span><span class="tr2"><b style="width:100.0%"></b></span><span class="vv num">14件</span></li><li class="hold"><span class="lb">保留</span><span class="tr2"><b style="width:7.1%"></b></span><span class="vv num">1件</span></li></ul></section>
-      <section class="cd "><div class="sh"><span class="kic t"><svg class="ic"><use href="#i-team"/></svg></span><h2>担当者別パフォーマンス</h2></div><div class="tw"><table class="tb3"><thead><tr><th>担当者</th><th>担当案件数</th><th>受注件数</th><th>受注金額（累計）</th><th>勝率</th></tr></thead><tbody><tr><td><span class="who"><span class="ini" style="background:#6E56CF;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">山</span>山本さん</span></td><td>12件</td><td>9件</td><td><span class="hbar"><div class="pg"><b class="" style="width:100%"></b></div><span>456万円</span></span></td><td><span class="ib2"><div class="pg"><b class="" style="width:90%"></b></div><span>90%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#2F7D6D;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">実</span>社内の実務担当</span></td><td>5件</td><td>4件</td><td><span class="hbar"><div class="pg"><b class="" style="width:38.377192982456144%"></b></div><span>175万円</span></span></td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>100%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#C2410C;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">営</span>社内の営業担当</span></td><td>1件</td><td>1件</td><td><span class="hbar"><div class="pg"><b class="" style="width:10.964912280701753%"></b></div><span>50万円</span></span></td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>100%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#8A90A0;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">何</span>何も無い利用者</span></td><td><span class="z">0件</span></td><td><span class="z">0件</span></td><td><span class="z">0円</span></td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr></tbody></table></div></section>
+      <section class="cd "><div class="sh"><span class="kic t"><svg class="ic"><use href="#i-team"/></svg></span><h2>担当者別パフォーマンス</h2></div><div class="tw"><table class="tb3"><thead><tr><th>担当者</th><th>担当案件数</th><th>受注件数</th><th>受注金額（累計）</th><th>勝率</th></tr></thead><tbody><tr><td><span class="who"><span class="ini" style="background:#6E56CF;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">山</span>山本さん</span></td><td>12件</td><td>9件</td><td><span class="hbar"><div class="pg"><b class="" style="width:100%"></b></div><span>456万円</span></span></td><td><span class="ib2"><div class="pg"><b class="" style="width:90%"></b></div><span>90%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#2F7D6D;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">実</span>社内の実務担当</span></td><td>5件</td><td>4件</td><td><span class="hbar"><div class="pg"><b class="" style="width:38.377192982456144%"></b></div><span>175万円</span></span></td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>100%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#C2410C;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">営</span>社内の営業担当</span></td><td>1件</td><td>1件</td><td><span class="hbar"><div class="pg"><b class="" style="width:10.964912280701753%"></b></div><span>50万円</span></span></td><td><span class="ib2"><div class="pg"><b class="g" style="width:100%"></b></div><span>100%</span></span></td></tr><tr><td><span class="who"><span class="ini" style="background:#8A90A0;color:#fff;width:28px;height:28px;font-size:12px;border-radius:50%">何</span>何も無い担当者</span></td><td><span class="z">0件</span></td><td><span class="z">0件</span></td><td><span class="z">0円</span></td><td><span class="ib2"><div class="pg"><b class="" style="width:0%"></b></div><span>0%</span></span></td></tr></tbody></table></div></section>
     </div>
   </main>
 </div>
@@ -991,7 +1002,7 @@ const drawAll = () => document.querySelectorAll('.cc[data-c]').forEach(drawCols)
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const f = document.getElementById(b.dataset.open); f.classList.toggle('on'); if (f.classList.contains('on')) f.scrollIntoView({ block: 'nearest' }); });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).classList.remove('on'));
 document.querySelectorAll('.sgm').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
-const CSV = "案件名,クライアント,種別,ステージ,金額,確度,担当者,クロージング日\nブランドA 冬の保湿ケア施策,あおば代理店（架空）,A クライアント選考型・リスト提案,受注,800000,100,山本さん,\nブランドB 新色リップ 10名起用,ほしぞら広告（架空）,A クライアント選考型・リスト提案,受注,1000000,100,山本さん,\nブランドC 冬のギフティング 10名,こもれび商事（架空）,B ギフティング・UGC件数獲得型,受注,450000,100,山本さん,\nブランドD 2名起用（別日程）,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,300000,100,社内の実務担当,\nブランドR 春の撮影投稿 5名（組2つ）,こもれび商事（架空）,A クライアント選考型・リスト提案,受注,500000,100,山本さん,\nブランドS 春のボディケア起用 1名,こもれび商事（架空）,E その他,受注,100000,100,山本さん,\nブランドE 春の新作お披露目,ほしぞら広告（架空）,受注前,提案済み,400000,50,山本さん,2026-12-18\nブランドF 店頭サンプリング,しらかば通商（架空）,C イベント・展示会・店舗オープン,見積提出,600000,60,社内の実務担当,2027-01-15\nブランドG 年明けキャンペーン,ほしぞら広告（架空）,受注前,交渉中,1200000,70,山本さん,2026-12-25\nブランドH 店頭イベント,ゆうなぎ企画（架空）,C イベント・展示会・店舗オープン,保留,500000,20,社内の実務担当,\nブランドI 新店舗のPR,こもれび商事（架空）,受注前,失注,300000,0,山本さん,2026-12-10\n架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画,あおば代理店（架空）,C イベント・展示会・店舗オープン,受注,700000,100,社内の実務担当,\nブランドK 年末の投稿企画,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,360000,100,山本さん,\nブランドL 冬の店頭POP連動,しらかば通商（架空）,A クライアント選考型・リスト提案,受注,250000,100,山本さん,\nブランドA 秋のキャンペーン,あおば代理店（架空）,A クライアント選考型・リスト提案,受注,250000,100,社内の実務担当,\nブランドM SNS運用代行,こもれび商事（架空）,F 運用代行,受注,900000,100,山本さん,\nブランドN 新商品の候補者打診,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,500000,100,社内の営業担当,\nブランドP 年末の店頭配布（担当が空）,しらかば通商（架空）,A クライアント選考型・リスト提案,受注,220000,100,（未設定）,\nブランドO 店頭デモ,しらかば通商（架空）,C イベント・展示会・店舗オープン,受注,200000,100,山本さん,";
+const CSV = "案件名,クライアント,種別,ステージ,金額,確度,担当者,クロージング日\nブランドA 冬の保湿ケア,あおば代理店（架空）,A クライアント選考型・リスト提案,受注,800000,100,山本さん,\nブランドB 新色リップ 10名起用,ほしぞら広告（架空）,A クライアント選考型・リスト提案,受注,1000000,100,山本さん,\nブランドC 冬のギフティング 10名,こもれび商事（架空）,B ギフティング・UGC件数獲得型,受注,450000,100,山本さん,\nブランドD 2名起用（別日程）,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,300000,100,社内の実務担当,\nブランドR 春の撮影投稿 5名（組2つ）,こもれび商事（架空）,A クライアント選考型・リスト提案,受注,500000,100,山本さん,\nブランドS 春のボディケア起用 1名,こもれび商事（架空）,E その他,受注,100000,100,山本さん,\nブランドE 春の新作お披露目,ほしぞら広告（架空）,受注前,提案済み,400000,50,山本さん,2026-12-18\nブランドF 店頭サンプリング,しらかば通商（架空）,C イベント・展示会・店舗オープン,見積提出,600000,60,社内の実務担当,2027-01-15\nブランドG 年明けキャンペーン,ほしぞら広告（架空）,受注前,交渉中,1200000,70,山本さん,2026-12-25\nブランドH 店頭イベント,ゆうなぎ企画（架空）,C イベント・展示会・店舗オープン,保留,500000,20,社内の実務担当,\nブランドI 新店舗のPR,こもれび商事（架空）,受注前,失注,300000,0,山本さん,2026-12-10\n架空ブランド春の新生活応援キャンペーン新店舗オープン記念企画,あおば代理店（架空）,C イベント・展示会・店舗オープン,受注,700000,100,社内の実務担当,\nブランドK 年末の投稿企画,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,360000,100,山本さん,\nブランドL 冬の店頭POP連動,しらかば通商（架空）,A クライアント選考型・リスト提案,受注,250000,100,山本さん,\nブランドA 秋のキャンペーン,あおば代理店（架空）,A クライアント選考型・リスト提案,受注,250000,100,社内の実務担当,\nブランドM SNS運用代行,こもれび商事（架空）,F 運用代行,受注,900000,100,山本さん,\nブランドN 新商品の候補者打診,ゆうなぎ企画（架空）,A クライアント選考型・リスト提案,受注,500000,100,社内の営業担当,\nブランドP 年末の店頭配布（担当が空）,しらかば通商（架空）,A クライアント選考型・リスト提案,受注,220000,100,（未設定）,\nブランドO 店頭デモ,しらかば通商（架空）,C イベント・展示会・店舗オープン,受注,200000,100,山本さん,";
 document.querySelectorAll('[data-out]').forEach(b => b.onclick = () => { const o = document.getElementById('ob'); o.querySelector('textarea').value = b.dataset.out === 'csv' ? CSV : CSV.replace(/,/g, '｜'); o.classList.add('on'); });
 
 </script>

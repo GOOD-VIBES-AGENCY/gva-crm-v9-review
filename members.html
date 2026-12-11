@@ -366,7 +366,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -546,9 +546,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -570,8 +570,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -600,7 +600,7 @@ body { background: #EEF0F5 !important; }
 .dp-h .sp, .dp-f .sp { flex: 1; }
 .vtabs { display: inline-flex; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .vtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #246BFF; }
+.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #1D5AE6; }
 .dp-f { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip2 { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 400; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -608,6 +608,17 @@ body { background: #EEF0F5 !important; }
 .chip2[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; } .chip2[aria-pressed="true"] b { color: rgba(255,255,255,.7); }
 .fbtn { height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .fbtn .ic { width: 14px; height: 14px; }
+.flt { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flt .dd { position: relative; } .flt .fbtn[data-on="1"] { box-shadow: 0 0 0 1.5px #246BFF; color: #1D5AE6; font-weight: 500; }
+.flt .mn { position: absolute; left: 0; top: 38px; z-index: 30; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 200px; }
+.flt .mn button { display: flex; width: 100%; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.flt .mn button:hover { background: #F4F6FA; } .flt .mn button[aria-checked="true"] { color: #2F59B8; font-weight: 500; } .flt .mn button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.flt .cst { height: 32px; width: 150px; border: 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 0 10px; font: inherit; font-size: 13px; background: #fff; }
+.svf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; font-size: 12.5px; color: var(--ink-3); } .svf:empty { display: none; }
+.svf .sv { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #EAF1FF; color: #1D5AE6; font-weight: 500; font-size: 12.5px; }
+.svf .lk { height: 32px; padding: 0 10px; border-radius: 9px; color: #1D5AE6; font-size: 12.5px; font-weight: 500; } .svf .lk:hover { background: #F1F5FF; }
+.svf .x { width: 28px; height: 32px; color: var(--ink-3); }
+.none2 { padding: 28px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; } .none2 .btn { margin-top: 12px; height: 44px; }
 .srt { position: relative; }
 .srt .mn { position: absolute; right: 0; top: 38px; z-index: 20; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 190px; }
 .srt .mn button { display: flex; width: 100%; align-items: center; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
@@ -674,7 +685,7 @@ body { background: #EEF0F5 !important; }
 .lt-r .t b { display: block; font-weight: 500; } .lt-r .t span { font-size: 12px; color: var(--ink-3); }
 .lt-r .pb { height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; } .lt-r .pb b { display: block; height: 100%; background: #92B5FF; }
 .lt-r .stp { font-size: 12.5px; color: var(--ink-2); }
-@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { display: none; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f .fbtn { display: none; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
+@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { order: 2; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f { flex-wrap: wrap; } .flt { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; } .flt .dd, .flt .cst { flex: none; } .flt .fbtn, .srt .fbtn { flex: none; height: 44px; white-space: nowrap; } .flt .cst { height: 44px; } .flt .mn { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); max-height: 60vh; overflow: auto; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
   .lt-h { display: none; } .lt-r { grid-template-columns: 1fr auto; padding: 12px 14px; } .lt-r > :nth-child(n+3):not(:last-child) { display: none; } }
 </style>
 
@@ -693,7 +704,7 @@ body { background: #EEF0F5 !important; }
 .bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
-.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #246BFF; font-size: 12px; }
+.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
 .kr { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid #F1F2F5; font-size: 12.5px; color: var(--ink); text-decoration: none; } .kr:hover { background: #F7F8FA; }
 .kr .t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .tb, .tb.late { background: color-mix(in srgb, var(--c) 9%, #fff) !important; box-shadow: inset 3px 0 0 var(--c) !important; border-radius: 9px !important; } .tb.late small { color: #A8392E !important; font-weight: 400 !important; }
@@ -742,7 +753,7 @@ select.in { appearance: none; padding-right: 30px; background-image: url("data:i
 
 /* アイコンの丸（ダッシュボードと同じ） */
 .kic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex: none; } .kic .ic { width: 14px; height: 14px; }
-.kic.b { background: #EAF1FF; color: #246BFF; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
+.kic.b { background: #EAF1FF; color: #1D5AE6; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
 .kic.r { background: #FCEFED; color: #A8392E; } .kic.t { background: #E6F5F7; color: #1D5AE6; } .kic.n { background: #F1F2F5; color: #6B7080; }
 /* 数字のタイル（アイコン＋大きな数字＋添え） */
 .kt4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
@@ -876,7 +887,7 @@ tr.soft td { color: var(--ink-4); }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>担当者</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -889,7 +900,7 @@ tr.soft td { color: var(--ink-4); }
       <div class="dp-h"><div><h1>担当者</h1></div></div>
       <dl class="kt4" id="kp" style="grid-template-columns:repeat(4,minmax(0,1fr))"></dl>
       <div id="teams"></div>
-      <p class="rmv">解除した利用者（前の実務担当（解除済み）・解除日 11/30（月））は数えません。</p>
+      <p class="rmv">解除した担当者（前の実務担当（解除済み）・解除日 11/30（月））は数えません。</p>
     </div>
   </main>
 </div>
@@ -936,15 +947,15 @@ const iniTile = (name, size) => { const s = [...String(name)].reduce((a, c) => a
   const ch = String(name).replace(/^(株式会社|ブランド)/, '').trim()[0] || '?'; return `<span class="ini" style="background:${bg};color:${fg}${size ? `;width:${size}px;height:${size}px;font-size:${Math.max(12, Math.round(size*.42))}px` : ''}">${ch}</span>`; };
 const kic = (icon, tone = 'b') => `<span class="kic ${tone}"><svg class="ic"><use href="#${icon}"/></svg></span>`;
 
-// [名前, メール, 役割, 今月の成約, 目標, 進行案件, 成約率, パイプライン, 今月の活動, 架電, MTG, 期限を過ぎた, 今週の完了率, 今週の活動]
+// [名前, メール, 役割, 今月の受注金額, 目標, 進行案件, 受注率, パイプライン, 今月の活動, 架電, MTG, 期限を過ぎた, 今週の済みの割合, 今週の活動]
 const M = { // 最後の true/false は「営業」の役割（受注金額とインセンティブの対象）
   t1: { name: '営業チーム（架空）', leader: '山本さん', list: [
     ['山本さん','yamamoto@example.com','管理者',2760000,1500000,2,90,1600000,2,0,1,1,0,0,'#6E56CF','山',true],
-    ['社内の実務担当','staff@example.com','メンバー',0,0,2,100,1100000,2,1,0,0,0,0,'#2F7D6D','実',false],
-    ['社内の営業担当','sales@example.com','メンバー',700000,500000,0,100,0,1,1,0,0,0,0,'#C2410C','営',true],
+    ['社内の実務担当','staff@example.com','担当者',0,0,2,100,1100000,2,1,0,0,0,0,'#2F7D6D','実',false],
+    ['社内の営業担当','sales@example.com','担当者',700000,500000,0,100,0,1,1,0,0,0,0,'#C2410C','営',true],
   ] },
   t2: { name: '運用チーム（架空）', leader: '', list: [
-    ['何も無い利用者','empty@example.com','メンバー',0,0,0,0,0,0,0,0,0,0,0,'#8592A6','何',false],
+    ['何も無い担当者','empty@example.com','担当者',0,0,0,0,0,0,0,0,0,0,0,'#8592A6','何',false],
   ] },
 };
 const all = Object.values(M).flatMap(t => t.list);
@@ -958,13 +969,13 @@ document.getElementById('teams').innerHTML = Object.values(M).map(t => `<section
   <ul class="mg">${t.list.map(u => { const rate = u[4] ? Math.round(u[3] / u[4] * 100) : 0;
     return `<li class="mc"><div class="mc-h"><span class="av" style="background:${u[14]}">${u[15]}</span><div><b>${esc(u[0])}</b><small>${esc(u[1])}・${u[2]}</small><span class="roles">${u[16] ? '<span class="pl3 b">営業</span>' : '<span class="pl3 n">営業なし</span>'}<button type="button" class="rb" data-role="${esc(u[0])}" data-s="${u[16] ? 1 : 0}">役割を変える</button></span></div>${u[16] ? ring(rate) : ''}</div>
     ${u[16] ? `<div class="won">今月の受注金額 <b>${man(u[3])}</b>（目標達成率 ${rate}%）</div><div class="bar"><b style="width:${Math.min(100, rate)}%"></b></div>` : '<div class="won nr">営業の役割がないので、受注金額とインセンティブは数えません</div>'}
-    <dl class="kv2">${k2('i-deal','進行案件',`${u[5]}件`,!u[5])}${k2('i-chart','成約率',`${u[6]}%`,!u[6])}${k2('i-pipe','パイプライン',man(u[7]),!u[7])}
-    ${k2('i-log','今月の活動',`${u[8]}件<small>架電 ${u[9]}・MTG ${u[10]}</small>`,!u[8])}${k2('i-alert','期限を過ぎた',`${u[11]}件`,!u[11],u[11]?'r':'')}${k2('i-todo','今週の完了率',`${u[12]}%`,!u[12])}</dl></li>`; }).join('')}</ul></section>`).join('');
+    <dl class="kv2">${k2('i-deal','進行案件',`${u[5]}件`,!u[5])}${k2('i-chart','受注率',`${u[6]}%`,!u[6])}${k2('i-pipe','パイプライン',man(u[7]),!u[7])}
+    ${k2('i-log','今月の活動',`${u[8]}件<small>架電 ${u[9]}・MTG ${u[10]}</small>`,!u[8])}${k2('i-alert','期限を過ぎた',`${u[11]}件`,!u[11],u[11]?'r':'')}${k2('i-todo','今週の済みの割合',`${u[12]}%`,!u[12])}</dl></li>`; }).join('')}</ul></section>`).join('');
 document.querySelectorAll('.rb').forEach(b => b.onclick = () => GVA.modal('役割を変える', `${esc(b.dataset.role)}・管理者だけが変えられます`, `
   <span class="ui-l">役割</span><label class="rl"><input type="checkbox" id="rl-s" ${b.dataset.s === '1' ? 'checked' : ''}> 営業（受注金額・インセンティブの対象。案件を獲得した人で数えます）</label>
   <label class="rl"><input type="checkbox" checked disabled> 実務（案件の担当になれます）</label>
   <p class="ui-sm">引き継いだ案件は、引き継いだ人の受注金額には入りません。</p>
-  <div class="ui-ft"><button type="button" class="ui-q" data-close>やめる</button><button type="button" class="ui-p" id="rl-ok">保存</button></div>`, ov => { ov.querySelector('#rl-ok').onclick = () => { GVA.close(); GVA.toast('役割を変えました（見本のため保存はしません）'); }; }));
+  <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="rl-ok">保存する</button></div>`, ov => { ov.querySelector('#rl-ok').onclick = () => { GVA.close(); GVA.toast('役割を変えました（見本のため保存はしません）'); }; }));
 
 </script>
 </body>

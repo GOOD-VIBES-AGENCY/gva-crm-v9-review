@@ -366,7 +366,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -546,9 +546,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -570,8 +570,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -600,7 +600,7 @@ body { background: #EEF0F5 !important; }
 .dp-h .sp, .dp-f .sp { flex: 1; }
 .vtabs { display: inline-flex; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .vtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #246BFF; }
+.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #1D5AE6; }
 .dp-f { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip2 { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 400; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -608,6 +608,17 @@ body { background: #EEF0F5 !important; }
 .chip2[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; } .chip2[aria-pressed="true"] b { color: rgba(255,255,255,.7); }
 .fbtn { height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .fbtn .ic { width: 14px; height: 14px; }
+.flt { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flt .dd { position: relative; } .flt .fbtn[data-on="1"] { box-shadow: 0 0 0 1.5px #246BFF; color: #1D5AE6; font-weight: 500; }
+.flt .mn { position: absolute; left: 0; top: 38px; z-index: 30; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 200px; }
+.flt .mn button { display: flex; width: 100%; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.flt .mn button:hover { background: #F4F6FA; } .flt .mn button[aria-checked="true"] { color: #2F59B8; font-weight: 500; } .flt .mn button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.flt .cst { height: 32px; width: 150px; border: 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 0 10px; font: inherit; font-size: 13px; background: #fff; }
+.svf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; font-size: 12.5px; color: var(--ink-3); } .svf:empty { display: none; }
+.svf .sv { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #EAF1FF; color: #1D5AE6; font-weight: 500; font-size: 12.5px; }
+.svf .lk { height: 32px; padding: 0 10px; border-radius: 9px; color: #1D5AE6; font-size: 12.5px; font-weight: 500; } .svf .lk:hover { background: #F1F5FF; }
+.svf .x { width: 28px; height: 32px; color: var(--ink-3); }
+.none2 { padding: 28px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; } .none2 .btn { margin-top: 12px; height: 44px; }
 .srt { position: relative; }
 .srt .mn { position: absolute; right: 0; top: 38px; z-index: 20; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 190px; }
 .srt .mn button { display: flex; width: 100%; align-items: center; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
@@ -674,7 +685,7 @@ body { background: #EEF0F5 !important; }
 .lt-r .t b { display: block; font-weight: 500; } .lt-r .t span { font-size: 12px; color: var(--ink-3); }
 .lt-r .pb { height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; } .lt-r .pb b { display: block; height: 100%; background: #92B5FF; }
 .lt-r .stp { font-size: 12.5px; color: var(--ink-2); }
-@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { display: none; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f .fbtn { display: none; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
+@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { order: 2; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f { flex-wrap: wrap; } .flt { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; } .flt .dd, .flt .cst { flex: none; } .flt .fbtn, .srt .fbtn { flex: none; height: 44px; white-space: nowrap; } .flt .cst { height: 44px; } .flt .mn { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); max-height: 60vh; overflow: auto; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
   .lt-h { display: none; } .lt-r { grid-template-columns: 1fr auto; padding: 12px 14px; } .lt-r > :nth-child(n+3):not(:last-child) { display: none; } }
 </style>
 
@@ -693,7 +704,7 @@ body { background: #EEF0F5 !important; }
 .bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
-.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #246BFF; font-size: 12px; }
+.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
 .kr { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid #F1F2F5; font-size: 12.5px; color: var(--ink); text-decoration: none; } .kr:hover { background: #F7F8FA; }
 .kr .t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .tb, .tb.late { background: color-mix(in srgb, var(--c) 9%, #fff) !important; box-shadow: inset 3px 0 0 var(--c) !important; border-radius: 9px !important; } .tb.late small { color: #A8392E !important; font-weight: 400 !important; }
@@ -771,7 +782,7 @@ body { background: #EEF0F5 !important; }
 
 /* アイコンの丸（ダッシュボードと同じ） */
 .kic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex: none; } .kic .ic { width: 14px; height: 14px; }
-.kic.b { background: #EAF1FF; color: #246BFF; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
+.kic.b { background: #EAF1FF; color: #1D5AE6; } .kic.g { background: #E9F6EF; color: #2D7048; } .kic.p { background: #F1EEFD; color: #1D5AE6; }
 .kic.r { background: #FCEFED; color: #A8392E; } .kic.t { background: #E6F5F7; color: #1D5AE6; } .kic.n { background: #F1F2F5; color: #6B7080; }
 /* 数字のタイル（アイコン＋大きな数字＋添え） */
 .kt4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
@@ -923,7 +934,7 @@ form.ac h3 { margin-top: 18px; }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>勤怠管理</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -961,9 +972,9 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 
 // ===== データ（site/js/data.js の attendanceData と USERS と同じ・架空）=====
 const TODAY = '2026-12-07';           // 見本の基準日（既存の CRM と同じ）
-const ME = 'u1';                      // 今の利用者：山本さん（管理者）
+const ME = 'u1';                      // 今の担当者：山本さん（管理者）
 const USERS = [
-  { id: 'u1', name: '山本さん' }, { id: 'u2', name: '社内の実務担当' }, { id: 'u3', name: '社内の営業担当' }, { id: 'u4', name: '何も無い利用者' },
+  { id: 'u1', name: '山本さん' }, { id: 'u2', name: '社内の実務担当' }, { id: 'u3', name: '社内の営業担当' }, { id: 'u4', name: '何も無い担当者' },
 ];
 const HOLIDAYS = {
   '2026-01-01':'元日','2026-01-12':'成人の日','2026-02-11':'建国記念の日','2026-02-23':'天皇誕生日','2026-03-20':'春分の日','2026-04-29':'昭和の日','2026-05-03':'憲法記念日','2026-05-04':'みどりの日','2026-05-05':'こどもの日','2026-05-06':'振替休日','2026-07-20':'海の日','2026-08-11':'山の日','2026-09-21':'敬老の日','2026-09-22':'国民の休日','2026-09-23':'秋分の日','2026-10-12':'スポーツの日','2026-11-03':'文化の日','2026-11-23':'勤労感謝の日',
@@ -1129,7 +1140,7 @@ function field(f, name, label, { type = 'text', req = false, hint = '', options 
   return `<div class="fld"><label for="${id}">${esc(label)}${req ? '<span class="req">必須</span>' : ''}</label>${ctl}${hint ? `<p class="hint">${esc(hint)}</p>` : ''}${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}</div>`;
 }
 function draft(key, defaults) { if (!FORMS[key]) FORMS[key] = { key, ...JSON.parse(JSON.stringify(defaults)), errors: {} }; return FORMS[key]; }
-function form(key, op, body, { submit = '保存', cancel = null, data = {} } = {}) {
+function form(key, op, body, { submit = '保存する', cancel = null, data = {} } = {}) {
   const f = FORMS[key]; const n = Object.keys(f?.errors || {}).length;
   return `<form class="ac" data-form="${esc(op)}" data-key="${esc(key)}"${Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')} novalidate>${n ? `<div class="ferr" role="alert">入力を確かめてください（${n}件）</div>` : ''}${body}<div class="fbtns"><button type="submit" class="ab p">${esc(submit)}</button>${cancel ? btn(cancel, '閉じる', {}, 'ab') : ''}</div></form>`;
 }
@@ -1230,8 +1241,8 @@ Object.assign(OPS, {
   'summary-csv': (ds) => {
     const period = currentPeriod();
     V.summaryOut = toCsv(ds.value === 'daily'
-      ? [['スタッフ', '日付', '出勤', '退勤', '実働', '状況'], ...staff().flatMap((u) => monthSheet(ATT, u.id, period, TODAY).days.map((d) => [u.name, d.date, d.rec?.clockIn || '', d.rec?.clockOut || '', hm(d.workMin), d.status]))]
-      : [['スタッフ', '実働', '残業', '深夜', '出勤日数', '欠勤', '有給'], ...staff().map((u) => { const t = monthSheet(ATT, u.id, period, TODAY).totals; return [u.name, hm(t.workMin), hm(t.overtimeMin), hm(t.nightMin), t.attendDays, t.absentDays, t.paidLeaveDays]; })]);
+      ? [['担当者', '日付', '出勤', '退勤', '実働', '状況'], ...staff().flatMap((u) => monthSheet(ATT, u.id, period, TODAY).days.map((d) => [u.name, d.date, d.rec?.clockIn || '', d.rec?.clockOut || '', hm(d.workMin), d.status]))]
+      : [['担当者', '実働', '残業', '深夜', '出勤日数', '欠勤', '有給'], ...staff().map((u) => { const t = monthSheet(ATT, u.id, period, TODAY).totals; return [u.name, hm(t.workMin), hm(t.overtimeMin), hm(t.nightMin), t.attendDays, t.absentDays, t.paidLeaveDays]; })]);
     return 'CSVを画面に出しました';
   },
   'holiday-year': (ds) => { V.holidayYear = Number(ds.value); },
@@ -1254,7 +1265,7 @@ Object.assign(SAVE, {
   },
   'grant-add': (f) => {
     const e = {}; const days = Number(f.days ?? 10);
-    if (!USERS.some((u) => u.id === f.userId)) e.userId = 'スタッフを選んでください';
+    if (!USERS.some((u) => u.id === f.userId)) e.userId = '担当者を選んでください';
     if (!Number.isFinite(days) || days <= 0) e.days = '日数は1以上で入れてください';
     if (!f.grantedOn) e.grantedOn = '付与日を入れてください'; else if (!validDate(f.grantedOn)) e.grantedOn = '付与日は日付の形で入れてください（例：2026-12-15）';
     if (fail(f, e)) return null;
@@ -1307,7 +1318,7 @@ function adminSummary() {
       ${closed ? `${pill('締め済み', 'gray')}${btn('period-close', '締めを解除', { value: '0' }, 'ab')}` : btn('period-close', 'この月度を締める', { value: '1' }, 'ab p')}
       ${btn('summary-csv', '日次CSV（全員）', { value: 'daily' }, 'ab')}${btn('summary-csv', '月次CSV', { value: 'monthly' }, 'ab')}</div></section>
     ${outputBox('CSV', V.summaryOut)}
-    <section class="ac">${tableX(['スタッフ', '実働', '残業', '深夜', '休日労働', '所定不足', '出勤', '休出', '欠勤', '有給', '遅早退', '休憩不足', '退勤漏れ', ''], rows, { num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cls: SUMCLS })}</section>`;
+    <section class="ac">${tableX(['担当者', '実働', '残業', '深夜', '休日労働', '所定不足', '出勤', '休出', '欠勤', '有給', '遅早退', '休憩不足', '退勤漏れ', ''], rows, { num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cls: SUMCLS })}</section>`;
 }
 function adminAnalytics() {
   const s = ATT.settings; const period = currentPeriod();
@@ -1333,9 +1344,9 @@ function adminAnalytics() {
   });
   const ck = (n) => `<span class="cnt2 ${n ? 'r' : 'z'}">${n}件</span>`;
   const checks = staff().map((u) => { const t = monthSheet(ATT, u.id, period, TODAY).totals; CCK.push(t.forgotten || t.breakShortDays ? 'warn' : ''); return [who(u), ck(t.forgotten), ck(t.breakShortDays)]; });
-  return `<section class="ac"><div class="sh">${kic('i-clock', 'b')}<h2>36協定（${esc(periodLabel(period))}）</h2></div>${tableX(['スタッフ', '今月度の時間外', '月末の着地見込み', `年度累計（${s.fiscalStartMonth}月〜）`], rows36, { cls: C36 })}</section>
-    <section class="ac"><div class="sh">${kic('i-cup', 'g')}<h2>有給の年5日取得義務</h2></div>${tableX(['スタッフ', '付与日（日数）', '期限', '取得', '判定'], leaveRows, { cls: CLV })}</section>
-    <section class="ac"><div class="sh">${kic('i-shield', 'r')}<h2>労務チェック</h2></div>${tableX(['スタッフ', '退勤漏れ', '休憩不足'], checks, { num: [1, 2], cls: CCK })}</section>`;
+  return `<section class="ac"><div class="sh">${kic('i-clock', 'b')}<h2>36協定（${esc(periodLabel(period))}）</h2></div>${tableX(['担当者', '今月度の時間外', '月末の着地見込み', `年度累計（${s.fiscalStartMonth}月〜）`], rows36, { cls: C36 })}</section>
+    <section class="ac"><div class="sh">${kic('i-cup', 'g')}<h2>有給の年5日取得義務</h2></div>${tableX(['担当者', '付与日（日数）', '期限', '取得', '判定'], leaveRows, { cls: CLV })}</section>
+    <section class="ac"><div class="sh">${kic('i-shield', 'r')}<h2>労務チェック</h2></div>${tableX(['担当者', '退勤漏れ', '休憩不足'], checks, { num: [1, 2], cls: CCK })}</section>`;
 }
 function adminHolidays() {
   const year = V.holidayYear || Number(TODAY.slice(0, 4));
@@ -1354,9 +1365,9 @@ function adminGrants() {
   const bal = staff().map((u) => { const b = leaveBalance(ATT, u.id); const G = Math.max(1, b.granted);
     return [who(u), `${b.granted}日`, `${b.used}日`, `${b.pending}日`, b.granted ? `${b.remaining}日<span class="lvb" aria-hidden="true"><b class="u" style="width:${b.used / G * 100}%"></b><b class="p" style="width:${b.pending / G * 100}%"></b><b class="r" style="width:${Math.max(0, b.remaining) / G * 100}%"></b></span>` : `${b.remaining}日`]; });
   const hist = [...ATT.leaveGrants].sort((a, b) => b.grantedOn.localeCompare(a.grantedOn)).map((g) => [esc(md(g.grantedOn)), who({ id: g.userId, name: userName(g.userId) }), `${g.days}日`, esc(g.note), btn('grant-delete', '削除', { id: g.id })]);
-  return `${form('grant-new', 'grant-add', `<h2>有給を付与</h2><div class="frow">${field(f, 'userId', 'スタッフ', { type: 'select', options: staff().map((u) => [u.id, u.name]) })}${field(f, 'days', '日数', { type: 'number' })}</div><div class="frow">${field(f, 'grantedOn', '付与日', { type: 'date' })}${field(f, 'note', 'メモ')}</div>`, { submit: '付与する' })}
-    <section class="ac"><div class="sh">${kic('i-cup', 'g')}<h2>残日数</h2><span class="sp"></span><span class="lv-lg2" style="display:flex;gap:10px;font-size:12px;color:var(--ink-3)"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#92B5FF;margin-right:5px"></i>取得</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#92B5FF;margin-right:5px"></i>申請中</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#CFE3D8;margin-right:5px"></i>残り</span></span></div>${tableX(['スタッフ', '付与', '取得', '申請中', '残り'], bal, { num: [1, 2, 3, 4] })}</section>
-    <section class="ac"><div class="sh">${kic('i-log', 'n')}<h2>付与の履歴</h2></div>${tableX(['付与日', 'スタッフ', '日数', 'メモ', ''], hist)}</section>`;
+  return `${form('grant-new', 'grant-add', `<h2>有給を付与</h2><div class="frow">${field(f, 'userId', '担当者', { type: 'select', options: staff().map((u) => [u.id, u.name]) })}${field(f, 'days', '日数', { type: 'number' })}</div><div class="frow">${field(f, 'grantedOn', '付与日', { type: 'date' })}${field(f, 'note', 'メモ')}</div>`, { submit: '付与する' })}
+    <section class="ac"><div class="sh">${kic('i-cup', 'g')}<h2>残日数</h2><span class="sp"></span><span class="lv-lg2" style="display:flex;gap:10px;font-size:12px;color:var(--ink-3)"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#92B5FF;margin-right:5px"></i>取得</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#92B5FF;margin-right:5px"></i>申請中</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#CFE3D8;margin-right:5px"></i>残り</span></span></div>${tableX(['担当者', '付与', '取得', '申請中', '残り'], bal, { num: [1, 2, 3, 4] })}</section>
+    <section class="ac"><div class="sh">${kic('i-log', 'n')}<h2>付与の履歴</h2></div>${tableX(['付与日', '担当者', '日数', 'メモ', ''], hist)}</section>`;
 }
 function adminSettings() {
   const s = ATT.settings;

@@ -366,7 +366,7 @@ svg { display: block; }
 .bk-n { text-align: right; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .bk-n b { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 2px; }
 .bk-r.hot .bk-n b { color: var(--red); }
-.bk-n .okt { color: #246BFF; font-weight: 500; }
+.bk-n .okt { color: #1D5AE6; font-weight: 500; }
 .bk-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .bk-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
 .bk-note i.c-ok { background: #246BFF; } .bk-note i.c-mid { background: #DCE6FF; } .bk-note i.c-risk { background: var(--red); }
@@ -546,9 +546,9 @@ body { background: #EEF0F5 !important; }
 .content { background: #F7F8FB; }
 /* 左メニュー：白、選択は青い文字と左の細い線 */
 .side { background: #fff !important; }
-.nav a.on { background: #F1F5FF !important; color: #246BFF !important; position: relative; font-weight: 500; }
-.nav a.on .ic { color: #246BFF !important; }
-.nav a.on .b { color: #246BFF !important; }
+.nav a.on { background: #F1F5FF !important; color: #1D5AE6 !important; position: relative; font-weight: 500; }
+.nav a.on .ic { color: #1D5AE6 !important; }
+.nav a.on .b { color: #1D5AE6 !important; }
 .nav a.on::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: #246BFF; }
 /* カード：白、枠線なし、影もごく淡く（地の色の差で浮かせる） */
 :root { --sh: 0 1px 2px rgba(20,30,60,.04) !important; }
@@ -570,8 +570,8 @@ body { background: #EEF0F5 !important; }
 .gt b { font-weight: 400; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt span { font-size: 12px; color: var(--ink-3); white-space: nowrap; } .gt span.late { color: var(--red); font-weight: 500; }
 .chev { width: 14px; height: 14px; color: var(--ink-3); flex: none; display: block !important; }
-.add2 .gt b { color: #246BFF; }
-.add2 .gic { color: #246BFF; }
+.add2 .gt b { color: #1D5AE6; }
+.add2 .gic { color: #1D5AE6; }
 
 /* 今日のまとめ：優先してやること */
 .pri-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
@@ -600,7 +600,7 @@ body { background: #EEF0F5 !important; }
 .dp-h .sp, .dp-f .sp { flex: 1; }
 .vtabs { display: inline-flex; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .vtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #246BFF; }
+.vtabs button[aria-selected="true"] { background: #F1F5FF; color: #1D5AE6; }
 .dp-f { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip2 { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 400; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -608,6 +608,17 @@ body { background: #EEF0F5 !important; }
 .chip2[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; } .chip2[aria-pressed="true"] b { color: rgba(255,255,255,.7); }
 .fbtn { height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .fbtn .ic { width: 14px; height: 14px; }
+.flt { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flt .dd { position: relative; } .flt .fbtn[data-on="1"] { box-shadow: 0 0 0 1.5px #246BFF; color: #1D5AE6; font-weight: 500; }
+.flt .mn { position: absolute; left: 0; top: 38px; z-index: 30; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 200px; }
+.flt .mn button { display: flex; width: 100%; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.flt .mn button:hover { background: #F4F6FA; } .flt .mn button[aria-checked="true"] { color: #2F59B8; font-weight: 500; } .flt .mn button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.flt .cst { height: 32px; width: 150px; border: 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 0 10px; font: inherit; font-size: 13px; background: #fff; }
+.svf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; font-size: 12.5px; color: var(--ink-3); } .svf:empty { display: none; }
+.svf .sv { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #EAF1FF; color: #1D5AE6; font-weight: 500; font-size: 12.5px; }
+.svf .lk { height: 32px; padding: 0 10px; border-radius: 9px; color: #1D5AE6; font-size: 12.5px; font-weight: 500; } .svf .lk:hover { background: #F1F5FF; }
+.svf .x { width: 28px; height: 32px; color: var(--ink-3); }
+.none2 { padding: 28px 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-2); font-size: 14px; } .none2 .btn { margin-top: 12px; height: 44px; }
 .srt { position: relative; }
 .srt .mn { position: absolute; right: 0; top: 38px; z-index: 20; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(20,30,60,.25); padding: 6px; min-width: 190px; }
 .srt .mn button { display: flex; width: 100%; align-items: center; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: var(--ink-2); text-align: left; }
@@ -674,7 +685,7 @@ body { background: #EEF0F5 !important; }
 .lt-r .t b { display: block; font-weight: 500; } .lt-r .t span { font-size: 12px; color: var(--ink-3); }
 .lt-r .pb { height: 6px; border-radius: 999px; background: #EEF1F7; overflow: hidden; } .lt-r .pb b { display: block; height: 100%; background: #92B5FF; }
 .lt-r .stp { font-size: 12.5px; color: var(--ink-2); }
-@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { display: none; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f .fbtn { display: none; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
+@media (max-width: 860px) { .dp { padding: 18px 14px 96px; } .dp-h { flex-wrap: wrap; } .dp-h .btn { order: 2; } .vtabs { width: 100%; } .vtabs button { flex: 1; } .bd { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .bc { scroll-snap-align: start; } .dp-f { flex-wrap: wrap; } .flt { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; } .flt .dd, .flt .cst { flex: none; } .flt .fbtn, .srt .fbtn { flex: none; height: 44px; white-space: nowrap; } .flt .cst { height: 44px; } .flt .mn { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); max-height: 60vh; overflow: auto; } .chips { flex-wrap: nowrap; overflow-x: auto; } .chip2 { flex: none; }
   .lt-h { display: none; } .lt-r { grid-template-columns: 1fr auto; padding: 12px 14px; } .lt-r > :nth-child(n+3):not(:last-child) { display: none; } }
 </style>
 
@@ -693,7 +704,7 @@ body { background: #EEF0F5 !important; }
 .bc-s { display: flex; gap: 12px; padding: 0 6px 8px; font-size: 12px; color: var(--ink-4); } .bc-s b { font: 500 12px var(--num); }
 .rest2 { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,30,60,.05); overflow: hidden; }
 .rb { width: 100%; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; font-size: 12.5px; color: var(--ink-2); background: none !important; border: 0 !important; box-shadow: none !important; }
-.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #246BFF; font-size: 12px; }
+.rb b { font: 500 12.5px var(--num); } .rb span { margin-left: auto; color: #1D5AE6; font-size: 12px; }
 .kr { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid #F1F2F5; font-size: 12.5px; color: var(--ink); text-decoration: none; } .kr:hover { background: #F7F8FA; }
 .kr .t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .tb, .tb.late { background: color-mix(in srgb, var(--c) 9%, #fff) !important; box-shadow: inset 3px 0 0 var(--c) !important; border-radius: 9px !important; } .tb.late small { color: #A8392E !important; font-weight: 400 !important; }
@@ -759,7 +770,7 @@ body { background: #EEF0F5 !important; }
   <main class="main">
     <div class="top">
       <div class="crumb">GVA CRM <span>/</span> <b>案件</b></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・取引先を探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="ph-l">案件・起用者・クライアントを探す</span><span class="ph-s">探す</span><kbd>⌘K</kbd></div>
       <a class="goal" href="dash.html" title="今月の受注金額（計上月ベース）と目標"><span class="gl">今月の受注金額</span><span class="gv num">123<small>%</small></span><span class="gb"><b style="width:100%"></b></span><span class="gs num">368万円 / 300万円</span></a>
       <div class="acts">
         <button class="icbtn bell" aria-label="知らせ"><svg class="ic"><use href="#i-bell"/></svg><span class="pip"></span></button>
@@ -779,9 +790,9 @@ body { background: #EEF0F5 !important; }
         <div class="chips" id="chips"></div>
         <span class="sp"></span>
         <span class="srt" id="srt"></span>
-        <button class="fbtn"><svg class="ic"><use href="#i-team"/></svg>担当：全員</button>
-        <button class="fbtn"><svg class="ic"><use href="#i-sheet"/></svg>種類：すべて</button>
+        <span class="flt" id="flt"></span>
       </div>
+      <div class="svf" id="svf"></div>
       <div id="view"></div>
     </div>
   </main>
@@ -810,7 +821,7 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 }).join('');
 
 const W = ['日','月','火','水','木','金','土'];
-const ST = ['受注前','キャスティング','制作・発送','投稿','報告・完了'];
+const ST = ['受注前','キャスティング','制作・発送','投稿','完了報告'];
 const sg5 = n => `<span class="sg5 ${n===4?'fin':''}" title="${ST[n]}（${n+1}/5）">${[0,1,2,3,4].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
 const dl = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
 const dc = d => d < 0 ? 'r' : d <= 3 ? 'o' : 'b';
@@ -820,9 +831,41 @@ let fil = 'all', view = 'board';
 const qf = new URLSearchParams(location.search).get('filter'); if (qf && FIL.some(f => f[0] === qf)) fil = qf;
 try { view = localStorage.getItem('gva-deals-view') || 'board'; } catch (e) {}
 const q = new URLSearchParams(location.search).get('v'); if (q) view = q;
-const list = () => D.filter(FIL.find(f=>f[0]===fil)[2]);
+// P1-5 絞り込み：担当・種類・クライアント・月・起用者名。URLに載せて共有、よく使う絞り込みとして保存
+const OWN = [['','全員'],['山','山本'],['実','実務担当'],['営','営業担当']], TYP = ['A 選考型','B ギフティング','C イベント','D 著名人'], CLI = [...new Set(D.map(x => x[1]))];
+const CAST = ['佐々木 あや','中村 りん','高木 ゆい','森 さくら','小川 みお','藤井 なつ','石田 かな','岡本 れい','松本 ひな','井上 あおい'];
+const castOf = x => { const i = D.indexOf(x); return [CAST[i % 10], CAST[(i * 3 + 1) % 10], CAST[(i * 7 + 4) % 10]]; };
+const mon = x => { const t = new Date(2026, 11, 9 + x[5]); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`; };
+const MONS = [...new Set(D.map(mon))].sort();
+const P = new URLSearchParams(location.search);
+const F = { owner: P.get('owner') || '', type: P.get('type') || '', client: P.get('client') || '', month: P.get('month') || '', cast: P.get('cast') || '' };
+if (P.get('due') === 'overdue') fil = 'late';
+const match = x => (!F.owner || x[6].includes(F.owner)) && (!F.type || x[2] === F.type) && (!F.client || x[1] === F.client) && (!F.month || mon(x) === F.month) && (!F.cast || castOf(x).some(c => c.includes(F.cast)));
+const list = () => D.filter(FIL.find(f=>f[0]===fil)[2]).filter(match);
+const qsOf = () => { const u = new URLSearchParams(); Object.entries(F).forEach(([k, v]) => v && u.set(k, v)); if (fil === 'late') u.set('due', 'overdue'); else if (fil !== 'all') u.set('filter', fil); if (view !== 'board') u.set('v', view); return u.toString(); };
+let menu = '';
+const MENUS = { owner: ['担当', OWN.map(([v, l]) => [v, l])], type: ['種類', [['', 'すべて'], ...TYP.map(t => [t, t])]], client: ['クライアント', [['', 'すべて'], ...CLI.map(c => [c, c])]], month: ['月', [['', 'すべて'], ...MONS.map(m => [m, `${+m.slice(5)}月`])]] };
+let SAVED = []; try { SAVED = JSON.parse(localStorage.getItem('gva-deals-saved') || '[]'); } catch (e) {}
+function flt() {
+  const el = document.getElementById('flt');
+  el.innerHTML = Object.entries(MENUS).map(([k, [lab, ops]]) => `<span class="dd"><button class="fbtn" aria-haspopup="menu" aria-expanded="${menu === k}" data-m="${k}" data-on="${F[k] ? 1 : 0}"><svg class="ic"><use href="#${k === 'owner' ? 'i-team' : k === 'type' ? 'i-sheet' : k === 'client' ? 'i-client' : 'i-cal'}"/></svg>${lab}：${(ops.find(o => o[0] === F[k]) || ops[0])[1]}</button>${menu === k ? `<div class="mn" role="menu" aria-label="${lab}">${ops.map(([v, l]) => `<button role="menuitemradio" aria-checked="${F[k] === v}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>` : ''}</span>`).join('')
+    + `<input class="cst" type="search" id="cst" placeholder="起用者名" aria-label="起用者名で絞り込む" value="${F.cast}">`;
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); menu = menu === b.dataset.m ? '' : b.dataset.m; flt(); const f = el.querySelector('.mn button[aria-checked="true"]'); if (f) f.focus(); });
+  el.querySelectorAll('.mn button').forEach(b => b.onclick = () => { F[b.dataset.k] = b.dataset.v; menu = ''; render(); });
+  const c = el.querySelector('#cst'); c.oninput = () => { F.cast = c.value.trim(); renderList(); };
+  const any = Object.values(F).some(Boolean) || fil !== 'all';
+  document.getElementById('svf').innerHTML = (SAVED.length ? 'よく使う絞り込み：' + SAVED.map((v, i) => `<a class="sv" href="deals.html?${v.q}">${v.n}</a><button class="x" aria-label="${v.n}を消す" data-del="${i}">×</button>`).join('') : '')
+    + (any ? `<button class="lk" id="sv-save">この条件を保存</button><button class="lk" id="sv-url">URLをコピー</button><button class="lk" id="sv-clr">条件を外す</button>` : '');
+  const g = id => document.getElementById(id);
+  if (g('sv-save')) g('sv-save').onclick = () => { const n = prompt('名前（例：あおば代理店の今月）', [F.client, F.month && `${+F.month.slice(5)}月`, F.owner && OWN.find(o => o[0] === F.owner)[1], fil === 'late' && '期限を過ぎた'].filter(Boolean).join('・') || '絞り込み'); if (!n) return; SAVED.push({ n, q: qsOf() }); try { localStorage.setItem('gva-deals-saved', JSON.stringify(SAVED)); } catch (e) {} flt(); GVA.toast(`「${n}」を保存しました`); };
+  if (g('sv-url')) g('sv-url').onclick = () => { const u = location.href.split('?')[0] + '?' + qsOf(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => GVA.toast('URLをコピーしました'), () => prompt('このURLをコピーしてください', u)); };
+  if (g('sv-clr')) g('sv-clr').onclick = () => { Object.keys(F).forEach(k => F[k] = ''); fil = 'all'; render(); };
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { SAVED.splice(+b.dataset.del, 1); try { localStorage.setItem('gva-deals-saved', JSON.stringify(SAVED)); } catch (e) {} flt(); });
+}
+document.addEventListener('click', e => { if (menu && !e.target.closest('.flt .dd')) { menu = ''; flt(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu) { menu = ''; flt(); } });
 const jp = (a,b) => a.localeCompare(b,'ja');
-const SRT = [['due','期限が近い順',(a,b)=>a[5]-b[5]],['start','始まりが早い順',(a,b)=>a[9]-b[9]||a[5]-b[5]],['stage','段階順',(a,b)=>a[3]-b[3]||a[5]-b[5]],['prog','進みが遅い順',(a,b)=>a[7]/a[8]-b[7]/b[8]||a[5]-b[5]],['client','取引先順',(a,b)=>jp(a[1],b[1])||a[5]-b[5]],['owner','担当者順',(a,b)=>jp(a[6][0],b[6][0])||a[5]-b[5]],['name','案件名順',(a,b)=>jp(a[0],b[0])]];
+const SRT = [['due','期限が近い順',(a,b)=>a[5]-b[5]],['start','始まりが早い順',(a,b)=>a[9]-b[9]||a[5]-b[5]],['stage','段階順',(a,b)=>a[3]-b[3]||a[5]-b[5]],['prog','進みが遅い順',(a,b)=>a[7]/a[8]-b[7]/b[8]||a[5]-b[5]],['client','クライアント順',(a,b)=>jp(a[1],b[1])||a[5]-b[5]],['owner','担当者順',(a,b)=>jp(a[6][0],b[6][0])||a[5]-b[5]],['name','案件名順',(a,b)=>jp(a[0],b[0])]];
 let srt = 'due', srtOpen = false;
 try { srt = localStorage.getItem('gva-deals-sort') || 'due'; } catch (e) {}
 const qs = new URLSearchParams(location.search).get('s'); if (qs) srt = qs;
@@ -832,7 +875,7 @@ function sortUI() { const el = document.getElementById('srt'); if (view === 'boa
   el.querySelector('.fbtn').onclick = e => { e.stopPropagation(); srtOpen = !srtOpen; sortUI(); };
   el.querySelectorAll('.mn button').forEach(b => b.onclick = () => { srt = b.dataset.s; srtOpen = false; try { localStorage.setItem('gva-deals-sort', srt); } catch (e) {} render(); }); }
 document.addEventListener('click', () => { if (srtOpen) { srtOpen = false; sortUI(); } });
-function chips() { document.getElementById('chips').innerHTML = FIL.map(([k,l,f]) => `<button class="chip2" aria-pressed="${fil===k}" data-f="${k}">${l}<b>${D.filter(f).length}</b></button>`).join(''); document.querySelectorAll('.chip2').forEach(b => b.onclick = () => { fil = b.dataset.f; render(); }); }
+function chips() { document.getElementById('chips').innerHTML = FIL.map(([k,l,f]) => `<button class="chip2" aria-pressed="${fil===k}" data-f="${k}">${l}<b>${D.filter(f).filter(match).length}</b></button>`).join(''); document.querySelectorAll('.chip2').forEach(b => b.onclick = () => { fil = b.dataset.f; render(); }); }
 const openCol = {};
 const kc = x => `<a href="deal.html" class="kc2"><div class="r1"><b>${x[0]}</b><span class="pill2 ${dc(x[5])}">${dl(x[5])}</span></div><div class="r2">${x[1]}・${x[4]}</div><div class="r3"><span class="pb"><b style="width:${x[7]/x[8]*100}%"></b></span><span class="num">${x[7]}/${x[8]}</span>${av(x[6])}</div></a>`;
 const kr = x => `<a href="deal.html" class="kr"><span class="t">${x[0]}</span><span class="pill2 ${dc(x[5])}">${dl(x[5])}</span></a>`;
@@ -856,10 +899,14 @@ function tl() {
 function lst() {
   return `<div class="lt"><div class="lt-h"><span>案件</span><span>段階</span><span>次の工程</span><span>期日</span><span>進み</span><span>担当</span></div>${sorted().map(x => `<a href="deal.html" class="lt-r"><span class="t"><b>${x[0]}</b><span>${x[1]}・${x[2]}</span></span><span class="stp"><span class="stg-n" style="margin-right:6px">${x[3]+1}</span>${ST[x[3]]}</span><span class="stp">${x[4]}</span><span><span class="pill2 ${dc(x[5])}">${dl(x[5])}</span></span><span style="display:flex;align-items:center;gap:8px"><span class="pb" style="flex:1"><b style="width:${x[7]/x[8]*100}%"></b></span><span class="num" style="font-size:12px;color:var(--ink-3)">${x[7]}/${x[8]}</span></span>${av(x[6])}</a>`).join('')}</div>`;
 }
+function renderList() {
+  document.getElementById('view').innerHTML = !list().length ? '<div class="none2">条件に合う案件はありません。条件を変えるか、新しい案件を作ってください<br><button class="btn btn-dark" onclick="GVA.openNewDeal()"><svg class="ic"><use href="#i-plus"/></svg>新しい案件</button></div>' : view === 'tl' ? tl() : view === 'list' ? lst() : board();
+  document.querySelectorAll('.rb').forEach(b => b.onclick = () => { openCol[b.dataset.c] = !openCol[b.dataset.c]; render(); });
+}
 function render() {
   document.querySelectorAll('.vtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === view));
-  chips(); sortUI(); document.getElementById('view').innerHTML = view === 'tl' ? tl() : view === 'list' ? lst() : board();
-  document.querySelectorAll('.rb').forEach(b => b.onclick = () => { openCol[b.dataset.c] = !openCol[b.dataset.c]; render(); });
+  chips(); sortUI(); flt(); renderList();
+  history.replaceState(null, '', 'deals.html' + (qsOf() ? '?' + qsOf() : ''));
   document.getElementById('hsum').innerHTML = `進行中 <b class="num">${D.length}</b>件・<span style="color:#B03A30">期限を過ぎた <b class="num">${D.filter(x=>x[5]<0).length}</b>件</span>・もうすぐ <b class="num">${D.filter(x=>x[5]>=0&&x[5]<=3).length}</b>件`;
   const s = document.getElementById('tls'); if (s) { const pin = () => s.querySelectorAll('.tb').forEach(b => { const pl = Math.max(12, s.scrollLeft - b.offsetLeft + 12); b.style.paddingLeft = pl + 'px'; b.classList.toggle('nar', b.offsetWidth - pl < 130); }); s.onscroll = pin; s.scrollLeft = 7*50; pin(); }
   try { localStorage.setItem('gva-deals-view', view); } catch (e) {}
