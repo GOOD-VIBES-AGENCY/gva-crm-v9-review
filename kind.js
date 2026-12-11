@@ -16,7 +16,7 @@ const kSvg = p => `<svg class="ei" viewBox="0 0 16 16" fill="none" stroke="curre
 const kIco = (k, big) => `<span class="k-ico${big ? ' big' : ''}" style="--c:${KIND[k].c}">${kSvg(KIND[k].i)}</span>`;
 // 状態ピル：days<0 遅れ / 0〜3 もうすぐ / それ以上 先 / done 済み
 const stPill = (days, done) => done ? `<span class="st st-done">${kSvg(STI.done)}済み</span>`
-  : days < 0 ? `<span class="st st-late">${kSvg(STI.late)}${-days}日遅れ</span>`
+  : days < 0 ? `<span class="st st-late">${kSvg(STI.late)}期限を${-days}日過ぎた</span>`
   : days === 0 ? `<span class="st st-soon">${kSvg(STI.soon)}今日</span>`
   : days === 1 ? `<span class="st st-soon">${kSvg(STI.soon)}明日</span>`
   : days <= 3 ? `<span class="st st-soon">${kSvg(STI.soon)}あと${days}日</span>`

@@ -720,6 +720,7 @@ body { background: #EEF0F5 !important; }
 .otabs button { height: 38px; padding: 0 12px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .otabs button b { font: 500 12px var(--num); color: var(--ink-4); background: #EEF0F5; border-radius: 999px; padding: 0 7px; }
 .otabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #246BFF; }
+@media (max-width: 760px) { .otabs { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 28px; scroll-snap-type: x proximity; } .otabs button { min-height: 44px; } }
 .otabs .avx { width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 500 12px var(--font); display: grid; place-items: center; }
 .add { display: grid; grid-template-columns: 20px minmax(0,1fr) auto auto auto; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 2px rgba(20,30,60,.05); margin-bottom: 16px; }
 .add .ic { color: var(--ink-4); }
@@ -728,6 +729,12 @@ body { background: #EEF0F5 !important; }
 .add .f.req { background: #F1F2F4; color: var(--ink); font-weight: 500; }
 .add .go { height: 32px; padding: 0 14px; border-radius: 9px; background: #246BFF; color: #fff; font-weight: 500; font-size: 13px; }
 .add .go:disabled { opacity: .35; }
+.add select.f { border: 0; font: inherit; font-size: 12.5px; max-width: 200px; cursor: pointer; }
+.add .dpk { position: relative; cursor: pointer; }
+.add .dpk.on { background: #EAF1FF; color: #1D5AE6; }
+.add .dpk input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.add .dpk:focus-within { outline: 2px solid #246BFF; outline-offset: 2px; }
+.tr.nw { animation: nw 1.6s ease; } @keyframes nw { from { background: #EAF1FF; } to { background: transparent; } }
 .tg2 { margin-bottom: 16px; }
 .tg2 h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px 4px; font-size: 13px; font-weight: 500; }
 .tg2 h3 b { font: 500 12px var(--num); color: var(--ink-4); }
@@ -762,7 +769,7 @@ body { background: #EEF0F5 !important; }
 @media (max-width: 1180px) { .td2 { grid-template-columns: 1fr; } .rs { position: static; } }
 @media (max-width: 760px) {
   .td2 { padding: 14px 14px 90px; } .td-h h1 { font-size: 24px; }
-  .add { grid-template-columns: 20px minmax(0,1fr) auto auto; gap: 6px; padding-left: 12px; } .add .f:not(.req) { display: none; } .add .f.req, .add .go { padding: 0 8px; font-size: 12px; }
+  .add { grid-template-columns: 20px minmax(0,1fr) auto; gap: 8px 6px; padding-left: 12px; } .add input#ai { grid-column: 2 / 4; } .add select.f { grid-column: 1 / 3; max-width: none; height: 40px; } .add .dpk { height: 40px; } .add .go { grid-column: 1 / 4; height: 44px; } .add .f.req { padding: 0 10px; font-size: 12.5px; }
   .td-h .vtabs { display: none; }
   .tr { grid-template-columns: 22px minmax(0,1fr) auto; padding: 12px 14px; } .tr .avs2 { display: none; } .tr > :nth-child(3) { display: none; }
 }
@@ -841,7 +848,7 @@ body { background: #EEF0F5 !important; }
       <div>
         <div class="td-h"><div><h1>ToDo</h1><p>残り <b class="num" id="rem"></b> 件・期限を過ぎた <b class="num" style="color:#A8392E" id="lt"></b> 件</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">期日順</button><button>案件ごと</button></div></div>
         <div class="otabs" id="ot"></div>
-        <div class="add"><svg class="ic"><use href="#i-plus"/></svg><input id="ai" placeholder="ToDoを追加（例：ブランドS 候補者3名に打診）"><span class="f">案件</span><span class="f req" id="adue">期日（必須）</span><button class="go" id="ago" disabled>追加</button></div>
+        <div class="add"><svg class="ic"><use href="#i-plus"/></svg><input id="ai" aria-label="ToDoの内容" placeholder="ToDoを追加（例：候補者に打診）"><select class="f" id="adeal" aria-label="案件"><option value="">案件なし</option></select><label class="f req dpk"><span id="adl">期日（必須）</span><input type="date" id="adue" min="2026-12-09" aria-label="期日（必須）"></label><button class="go" id="ago" disabled>追加</button></div>
         <div id="tlist"></div>
       </div>
       <aside class="rs">
@@ -916,10 +923,20 @@ function render() {
     return `<div class="tg2"><h3><i style="background:${c}"></i>${g}<b>${it.filter(([t])=>!t[5]).length}</b></h3><div class="tl2">${it.map(([t,i]) => `<div class="tr ${t[5]?'dn':''}"><button class="cb" data-i="${i}" aria-label="済みにする"></button><div class="tt"><b>${t[0]}</b><small><a href="deal.html">${t[1]}</a>${t[4]?`<span class="by">依頼：${t[4]}</span>`:''}</small></div><span></span><span class="dt2 ${t[5]?'':t[2]<0?'r':t[2]<=1?'o':''}">${t[5]?'済み':dd(t[2])}</span><span class="avs2"><span style="background:${PP[t[3]][1]}">${t[3]}</span></span></div>`).join('')}</div></div>`; }).join('');
   document.querySelectorAll('.cb').forEach(b => b.onclick = () => { T[b.dataset.i][5] ^= 1; render(); });
 }
-const ai = document.getElementById('ai'), due = document.getElementById('adue'); let picked = false;
-due.onclick = () => { picked = true; due.textContent = '期日 12/11'; due.classList.remove('req'); chk(); };
-const chk = () => document.getElementById('ago').disabled = !(ai.value.trim() && picked);
+/* Q-4：期日を選び（必須）、案件を選んで、追加すると一覧に入る */
+const ai = document.getElementById('ai'), due = document.getElementById('adue'), dl = document.getElementById('adl'), sel = document.getElementById('adeal'), go = document.getElementById('ago');
+sel.innerHTML += [...new Set(D.map(x => x[0]))].map(n => `<option>${n}</option>`).join('');
+const chk = () => go.disabled = !(ai.value.trim() && due.value);
+const diff = () => Math.round((new Date(due.value) - new Date('2026-12-09')) / 864e5);
+due.onchange = () => { const v = due.value; dl.textContent = v ? `期日 ${+v.slice(5, 7)}/${+v.slice(8)}` : '期日（必須）'; due.parentNode.classList.toggle('on', !!v); chk(); };
 ai.oninput = chk;
+ai.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+go.onclick = () => {
+  T.unshift([ai.value.trim(), sel.value || '（案件なし）', diff(), ow === 'all' ? '山' : ow, '', 0]);
+  const t = ai.value.trim(); ai.value = ''; sel.value = ''; due.value = ''; due.onchange(); render();
+  const r = document.querySelector('.cb[data-i="0"]'); if (r) r.closest('.tr').classList.add('nw');
+  GVA.toast(`「${t}」をToDoに入れました`); ai.focus();
+};
 render();
 
 </script>

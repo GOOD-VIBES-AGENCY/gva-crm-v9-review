@@ -3,6 +3,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CASTERS = ['佐々木 あや','中村 りん','高木 ゆい','森 さくら','小川 みお','藤井 なつ','石田 かな','岡本 れい','松本 ひな','井上 あおい'];
+// Q-15 担当者も探せるように：[名前, 案件の担当の頭文字, 肩書]
+const STAFF = [['山本さん','山','営業'],['実務担当','実','実務'],['営業部','営','営業'],['高橋徹','','管理者']];
 const CLIENTS = ['ほしぞら広告','あおば代理店','こもれび商事','ゆうなぎ企画','しらかば通商'];
 const OWNERS = [['山','山本'],['実','実務担当'],['営','営業担当']];
 const TYPES = ['A 選考型','B ギフティング','C イベント','D 著名人'];
@@ -91,7 +93,7 @@ function openNewDeal() {
 /* ---------- P0-1 検索（⌘K / Ctrl+K）：案件・起用者・クライアント ---------- */
 function setupSearch() {
   const box = $('.top .search'); if (!box) return;
-  box.innerHTML = `<svg class="ic"><use href="#i-search"/></svg><input type="search" id="ui-q" autocomplete="off" aria-label="案件・起用者・クライアントを探す" aria-controls="ui-sr" aria-expanded="false" placeholder="${matchMedia('(max-width:760px)').matches ? '探す' : '案件・起用者・クライアントを探す'}"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd><div class="ui-sr" id="ui-sr" role="listbox" hidden></div>`;
+  box.innerHTML = `<svg class="ic"><use href="#i-search"/></svg><input type="search" id="ui-q" role="combobox" aria-autocomplete="list" autocomplete="off" aria-label="案件・起用者・クライアント・担当者を探す" aria-controls="ui-sr" aria-expanded="false" placeholder="${matchMedia('(max-width:760px)').matches ? '探す' : '案件・起用者・クライアント・担当者を探す'}"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd><div class="ui-sr" id="ui-sr" role="listbox" hidden></div>`;
   const q = $('#ui-q'), sr = $('#ui-sr'); let cur = -1;
   const hit = (s, w) => s.toLowerCase().includes(w);
   const draw = () => { const w = q.value.trim().toLowerCase(); cur = -1;
@@ -101,7 +103,8 @@ function setupSearch() {
     else {
       const g = [['案件', deals().filter(x => hit(x[0], w) || hit(x[1], w)).slice(0, 5).map(x => [x[0], `${x[1]}・${x[4]}`, 'deal.html', 'i-deal'])],
                  ['起用者', CASTERS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, '起用者', 'deal.html', 'i-team'])],
-                 ['クライアント', CLIENTS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, `案件 ${deals().filter(x => x[1] === c).length}件`, 'clients.html', 'i-client'])]].filter(x => x[1].length);
+                 ['クライアント', CLIENTS.filter(c => hit(c, w)).slice(0, 5).map(c => [c, `案件 ${deals().filter(x => x[1] === c).length}件`, 'clients.html', 'i-client'])],
+                 ['担当者', STAFF.filter(m => hit(m[0], w) || hit(m[2], w)).map(([n, k, r]) => [n, k ? `${r}・担当の案件 ${deals().filter(x => x[6].includes(k)).length}件` : r, k ? `deals.html?owner=${encodeURIComponent(k)}` : 'members.html', 'i-team'])]].filter(x => x[1].length);
       html = g.length ? g.map(([h, it]) => `<div class="ui-sg">${h}</div>${it.map(([t, s, u, ic]) => `<a role="option" href="${u}"><svg class="ic"><use href="#${ic}"/></svg><span><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join('')}`).join('')
         : '<p class="ui-sm">見つかりません。条件を変えてください</p>';
     }
@@ -173,7 +176,47 @@ function setupTips() {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); };
+/* ---------- Q-10 左メニューを畳む（アイコンだけにする。次に開いたときも覚えておく） ---------- */
+function setupCollapse() {
+  const b = $('.side .collapse'); if (!b) return;
+  $$('#nav a').forEach(a => { const t = a.textContent.trim(); if (t) { a.title = t; a.setAttribute('aria-label', t); } });
+  const set = on => { document.body.classList.toggle('nav-mini', on); b.setAttribute('aria-expanded', String(!on)); b.setAttribute('aria-label', on ? '左メニューを広げる' : '左メニューを畳む'); };
+  let on = false; try { on = localStorage.getItem('gva-nav-mini') === '1'; } catch (e) {}
+  set(on);
+  b.onclick = () => { on = !on; set(on); try { localStorage.setItem('gva-nav-mini', on ? '1' : '0'); } catch (e) {} };
+}
+
+/* ---------- Q-11 画面の中で開くフォームも、共通のモーダルと同じ閉じ方にする ----------
+   Esc・背景を押す・右上の × の3通りで閉じる。閉じるときは各画面の「閉じる」ボタンを押したのと同じにする。
+   閉じたら、開く前に触っていたボタンへフォーカスを戻す。 */
+const DLG = '.fm, form.ac[data-form="req-leave"], form.ac[data-form="req-correction"], .ov.show > .md';
+function setupDialogs() {
+  let opener = null, cur = null, openerText = '';
+  document.addEventListener('focusin', e => { if (!e.target.closest(DLG) && !e.target.closest('#ui-ov')) { opener = e.target; openerText = opener.textContent.trim(); } }, true);
+  document.addEventListener('pointerdown', e => { const b = e.target.closest('button, a, [tabindex]'); if (b && !b.closest(DLG) && !b.closest('#ui-ov')) { opener = b; openerText = b.textContent.trim(); } }, true);
+  const visible = el => getComputedStyle(el).display !== 'none' && el.isConnected;
+  const closer = d => $$('button', d).find(b => !b.classList.contains('ui-x') && b.textContent.trim() === '閉じる');
+  const shut = () => { if (!cur) return; const b = closer(cur); if (b) b.click(); else if (cur.matches('.md')) cur.parentNode.classList.remove('show'); };
+  const scan = () => {
+    const d = $$(DLG).find(visible) || null;
+    if (d && !d.classList.contains('ui-dlg')) {
+      d.classList.add('ui-dlg'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+      const h = $('h2, h3', d); if (h) { h.id = h.id || 'ui-dh-' + Math.random().toString(36).slice(2, 7); d.setAttribute('aria-labelledby', h.id); }
+      if (!$(':scope > .ui-x', d)) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ui-x ui-dx'; x.setAttribute('aria-label', '閉じる'); x.innerHTML = '<svg class="ic" style="width:16px;height:16px"><use href="#i-x"/></svg>'; x.onclick = shut; d.prepend(x); }
+      if (!cur) { const f = $('input:not([type=hidden]), select, textarea', d); if (f && !d.contains(document.activeElement)) f.focus(); }
+    }
+    if (!d && cur) { if (document.body.classList.contains('ui-dlg-open')) document.body.classList.remove('ui-dlg-open'); const o = opener && opener.isConnected ? opener : $$('button, a').find(x => openerText && x.textContent.trim() === openerText); if (o) o.focus(); }
+    if (d && !document.body.classList.contains('ui-dlg-open')) document.body.classList.add('ui-dlg-open');
+    cur = d;
+  };
+  new MutationObserver(() => requestAnimationFrame(scan)).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur && !$('#ui-ov')) { e.preventDefault(); shut(); } });
+  document.addEventListener('click', e => { if (!cur || $('#ui-ov') || !cur.isConnected) return; if (cur.contains(e.target) || e.target.closest('.toast, .ui-toast, #ui-tip')) return;
+    if (cur.matches('.md') ? e.target === cur.parentNode : true) { e.preventDefault(); e.stopPropagation(); shut(); } }, true);
+  scan();
+}
+
+const init = () => { setupSearch(); setupMore(); setupLinks(); setupMoney(); setupTips(); setupCollapse(); setupDialogs(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 window.GVA = { toast, modal, close, openDateFix, openNewDeal, man };
 })();

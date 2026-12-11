@@ -845,13 +845,14 @@ a.kt { display: block; color: inherit; text-decoration: none; } a.kt:hover, .bsc
     </div>
 
     <div class="db">
-      <div class="db-h"><div><h1>ダッシュボード</h1><p>2026年12月・12/9 時点</p></div><span class="sp"></span><div class="vtabs"><button aria-selected="true">今月</button><button>四半期</button><button>今年度</button></div><button class="fbtn"><svg class="ic"><use href="#i-team"/></svg>担当：全員</button></div>
+      <div class="db-h"><div><h1>ダッシュボード</h1><p id="per-l">2026年12月・12/9 時点</p></div><span class="sp"></span><div class="vtabs" role="tablist" id="per"><button role="tab" data-p="m" aria-selected="true">今月</button><button role="tab" data-p="q" aria-selected="false">四半期</button><button role="tab" data-p="y" aria-selected="false">今年度</button></div><button class="fbtn" disabled aria-disabled="true" title="担当の切り替えは本番で入れます（見本は全員だけ）"><svg class="ic"><use href="#i-team"/></svg>担当：全員</button></div>
       <div class="kp">
-        <div class="kt"><small><span class="kic b"><svg class="ic"><use href="#i-yen"/></svg></span>今月の受注金額<button type="button" class="itip" aria-label="今月の受注金額の説明" data-tip="受注済みの案件の金額を、実施した月（月額は契約が有効な各月）で数えた合計です。請求日・入金日ではありません。">i</button></small><div class="v">368万円<span>/ 300万円</span></div><div class="gb2"><b style="width:100%"></b></div><div class="s" style="flex-wrap:wrap">達成 <b>123%</b><span>見込み込み <b>140%</b></span></div></div>
-        <div class="kt"><small><span class="kic g"><svg class="ic"><use href="#i-chart"/></svg></span>今月の粗利</small><div class="v">277万円<span>粗利率 75%</span></div><div class="s">受注金額から原価を引いた額</div></div>
-        <div class="kt"><small><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span>今月の着地予想</small><div class="v">420万円</div><div class="s">目標を <b class=up>120万円</b> 上回る見込み</div></div>
+        <div class="kt"><small><span class="kic b"><svg class="ic"><use href="#i-yen"/></svg></span><span id="k1l">今月の受注金額<button type="button" class="itip" aria-label="今月の受注金額の説明" data-tip="受注済みの案件の金額を、実施した月（月額は契約が有効な各月）で数えた合計です。請求日・入金日ではありません。">i</button></span></small><div class="v" id="k1v">368万円<span>/ 300万円</span></div><div class="gb2"><b id="k1b" style="width:100%"></b></div><div class="s" style="flex-wrap:wrap" id="k1s">達成 <b>123%</b><span>見込み込み <b>140%</b></span></div></div>
+        <div class="kt"><small><span class="kic g"><svg class="ic"><use href="#i-chart"/></svg></span><span id="k2l">今月の粗利</span></small><div class="v" id="k2v">277万円<span>粗利率 75%</span></div><div class="s">受注金額から原価を引いた額</div></div>
+        <div class="kt"><small><span class="kic p"><svg class="ic"><use href="#i-goal"/></svg></span><span id="k3l">今月の着地予想</span></small><div class="v" id="k3v">420万円</div><div class="s" id="k3s">目標を <b class=up>120万円</b> 上回る見込み</div></div>
         <a class="kt r" href="deals.html?filter=late"><small><span class="kic r"><svg class="ic"><use href="#i-alert"/></svg></span>期限を過ぎた案件</small><div class="v" id="kt-late"></div><div class="s">うち 7日以上過ぎた <b class="dn" id="kt-late7"></b></div></a>
       </div>
+      <p class="bs-n" id="per-n" hidden>グラフと下の表は、月ごと・今月の内訳のままです</p>
       <section class="bs" aria-labelledby="bs-h"><div class="bs-h"><h2 id="bs-h">お金の動き（入金ベース）</h2><a class="lnk2" href="billing.html">請求・入金 →</a></div>
         <div class="bs3" id="bs3">
           <div class="kt bsc"><small>売掛金残高<button type="button" class="itip" aria-label="売掛金残高の説明" data-tip="請求済みで、まだ入金されていない金額です（基準日：12月9日）。">i</button></small><a class="v stretch" href="billing.html?f=open">85万円</a><div class="s">請求済みで未入金</div></div>
@@ -897,6 +898,7 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 }).join('');
 
 
+const PER = {"m": {"lab": "2026年12月・12/9 時点", "title": "今月", "v": "368万円<span>/ 300万円</span>", "b": 100, "s": "達成 <b>123%</b><span>見込み込み <b>140%</b></span>", "gv": "277万円<span>粗利率 75%</span>", "land": "420万円", "ls": "目標を <b class=up>120万円</b> 上回る見込み"}, "q": {"lab": "2026年10〜12月（第3四半期）・12/9 時点", "title": "四半期", "v": "608万円<span>/ 900万円</span>", "b": 68, "s": "達成 <b>68%</b><span>見込み込み <b>73%</b></span>", "gv": "452万円<span>粗利率 74%</span>", "land": "660万円", "ls": "目標まで <b>あと 240万円</b>"}, "y": {"lab": "2026年度（4月〜）・12/9 時点", "title": "年度", "v": "653万円<span>/ 3,600万円</span>", "b": 18, "s": "達成 <b>18%</b><span>見込み込み <b>28%</b></span>", "gv": "482万円<span>粗利率 74%</span>", "land": "995万円", "ls": "目標まで <b>あと 2,605万円</b>"}};
 const BZ = [["A クライアント選考型・リスト提案", 238, 197], ["B ギフティング・UGC件数獲得型", 45, 25], ["C イベント・展示会・店舗オープン", 70, 46], ["F 運用代行", 15, 9]];
 const M = ['7月','8月','9月','10月','11月','12月','1月','2月','3月'];
 const A = [[0], [0], [45], [85], [155], [368], [0], [0], [0]];
@@ -948,6 +950,15 @@ document.getElementById('kt-late').innerHTML = D.filter(x => x[5] < 0).length + 
 document.getElementById('kt-late7').textContent = D.filter(x => x[5] <= -7).length + '件';
 document.querySelectorAll('[data-late]').forEach(td => { const n = td.dataset.late ? D.filter(x => x[5] < 0 && x[6].includes(td.dataset.late)).length : 0; td.textContent = n; if (n) td.style.color = '#A8392E'; });
 // 請求が0件のとき（?bs=empty で見本の表示を確かめられる）は、0円と出さずに案内を出す
+/* Q-5：期間の切り替え（上の3枚の数字が変わる。グラフと表は月ごと・今月の内訳のまま） */
+document.querySelectorAll('#per button').forEach(b => b.onclick = () => { const P = PER[b.dataset.p];
+  document.querySelectorAll('#per button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  document.getElementById('per-l').textContent = P.lab;
+  document.getElementById('k1l').firstChild.textContent = P.title + 'の受注金額';
+  document.getElementById('k1v').innerHTML = P.v; document.getElementById('k1b').style.width = P.b + '%'; document.getElementById('k1s').innerHTML = P.s;
+  document.getElementById('k2l').textContent = P.title + 'の粗利'; document.getElementById('k2v').innerHTML = P.gv;
+  document.getElementById('k3l').textContent = P.title + 'の着地予想'; document.getElementById('k3v').textContent = P.land; document.getElementById('k3s').innerHTML = P.ls;
+  document.getElementById('per-n').hidden = b.dataset.p === 'm'; });
 if (MONEY.invoices.filter(v => v.issued).length === 0 || /bs=empty/.test(location.search)) { document.getElementById('bs3').innerHTML = '<p class="bs-e">請求がまだ登録されていません。<a href="billing.html">請求・入金画面</a>で登録するとここに出ます</p>'; document.getElementById('bs-n').hidden = true; }
 
 </script>

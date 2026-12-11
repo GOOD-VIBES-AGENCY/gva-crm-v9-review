@@ -809,6 +809,7 @@ tr.soft td { color: var(--ink-4); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .none2 { padding: 28px; text-align: center; color: var(--ink-4); font-size: 13px; }
 @media (max-width: 760px) {
+  .bq.sm.dz { min-height: 44px; min-width: 56px; }
   .ar::before { display: none; }
   .ar { grid-template-columns: minmax(0,1fr) auto !important; padding: 8px 14px 12px !important; } .ar .ty { grid-column: 1 !important; grid-row: 1 !important; } .ar .cd2 { grid-column: 1 / -1 !important; grid-row: 2 !important; } .ar .bq { grid-column: 2 !important; grid-row: 1 !important; justify-self: end; align-self: center; } .dg { padding: 12px 16px 4px; }
   .ar_ { grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px; padding: 14px 16px; }
@@ -969,8 +970,12 @@ function render() {
   document.getElementById('cnt').textContent = `${L.length}件`;
   document.getElementById('list').innerHTML = L.length ? `<ul class="fd">${L.map((a, k) => { const day = a.at.slice(0, 10), first = k === 0 || L[k - 1].at.slice(0, 10) !== day, cnt = L.filter(x => x.at.slice(0, 10) === day).length;
     return `${first ? `<li class="dg" aria-hidden="true">${mdhm(day + 'T').replace(/\s*$/, '')}<span class="c">${cnt}</span></li>` : ''}<li class="ar"><span class="ty">${kic(...TYI[a.type])}${tyL(a.type)}</span><div class="cd2"><div class="tt">${esc(a.subject)}</div><div class="mt">${a.deal ? `<a href="deal.html">${esc(a.deal)}</a><span>・</span>` : '<span>—・</span>'}<span>${mdhm(a.at)}・</span>${avo(a.owner)}<span>${esc(a.owner)}</span></div>${a.body ? `<div class="bd2">${esc(a.body)}</div>` : ''}${a.outcome ? `<div class="oc"><svg class="ic"><use href="#i-arrow"/></svg><span class="sr-only">→ </span>${esc(a.outcome)}</div>` : ''}</div><button class="bq sm dz" data-d="${a.id}">削除</button></li>`; }).join('')}</ul>` : '<p class="none2">活動はありません</p>';
-  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = A.findIndex(a => a.id === +b.dataset.d); const [a] = A.splice(i, 1); render();
-    toast('活動を削除しました', () => { A.splice(i, 0, a); render(); return '活動を元に戻しました'; }); });
+  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = A.findIndex(a => a.id === +b.dataset.d); const t = A[i];
+    /* Q-12：消す前に確かめる（消したあとの「元に戻す」も残す） */
+    GVA.modal('活動を削除しますか', esc(String((t.subject || t.body || '') || '').slice(0, 60)), `<p style="margin:0;font-size:13.5px;color:var(--ink-2)">削除すると一覧から消えます。すぐ後なら、下に出る「元に戻す」で戻せます。</p>
+      <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="del-ok" style="background:#C2362B">削除する</button></div>`, ov => {
+      ov.querySelector('#del-ok').onclick = () => { GVA.close(); const [a] = A.splice(i, 1); render();
+    toast('活動を削除しました', () => { A.splice(i, 0, a); render(); return '活動を元に戻しました'; }); }; }); });
   formUI();
 }
 document.getElementById('ty').onchange = e => { type = e.target.value; render(); };

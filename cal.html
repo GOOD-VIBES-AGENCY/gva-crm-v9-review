@@ -736,6 +736,16 @@ body { background: #EEF0F5 !important; }
 .lg2 button[aria-pressed="false"] { opacity: .4; }
 .grp3 { display: inline-flex; align-items: center; gap: 6px; padding-right: 10px; border-right: 1px solid var(--line); } .grp3:last-child { border-right: 0; }
 .grp3 em { font-style: normal; font-size: 12px; color: var(--ink-4); margin-right: 2px; white-space: nowrap; }
+.mg-d.wk { grid-auto-rows: minmax(220px, auto); }
+.cl-list { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.cl-list .none { padding: 40px 20px; text-align: center; color: var(--ink-3); font-size: 13px; } .cl-list .none img { width: 80px; display: block; margin: 0 auto 8px; }
+.cli { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 52px; padding: 10px 16px; text-align: left; border-bottom: 1px solid #F1F2F5; font-size: 13px; color: var(--ink-2); }
+.cli:hover { background: #F7F8FB; } .cli.sel { background: #EAF1FF; }
+.cli .cd { font: 500 15px var(--num); color: var(--ink); } .cli .cd small { margin-left: 4px; font: 400 12px var(--font); color: var(--ink-3); }
+.cli.td .cd { color: #1D5AE6; }
+.cli .cs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .cli .cs .dt { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 2px; }
+.cli .ck { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 10px; }
+.cli .lq { font-size: 12px; color: #A8392E; font-weight: 500; white-space: nowrap; }
 .mg { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
 .mg-w { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid #EEF0F4; }
 .mg-w span { padding: 9px 12px; font-size: 12px; color: var(--ink-4); }
@@ -861,11 +871,11 @@ body { background: #EEF0F5 !important; }
 
     <div class="cl">
       <div>
-        <div class="cl-h"><h1>カレンダー</h1><span class="mon"><button>‹</button>2026年12月<button>›</button></span><button class="tdy">今日</button><span class="sp"></span><div class="vtabs"><button aria-selected="true">月</button><button>週</button><button>リスト</button></div></div>
+        <div class="cl-h"><h1>カレンダー</h1><span class="mon"><button id="mprev" aria-label="前の月">‹</button><span id="mlab">2026年12月</span><button id="mnext" aria-label="次の月">›</button></span><button class="tdy" id="tdy">今日</button><span class="sp"></span><div class="vtabs" role="tablist" id="vw"><button role="tab" data-v="m" aria-selected="true">月</button><button role="tab" data-v="w" aria-selected="false">週</button><button role="tab" data-v="l" aria-selected="false">リスト</button></div></div>
         <div class="cl-sum" id="sum"></div>
         <div class="flt"><label class="q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" placeholder="案件・クライアントで絞る"></label><div class="own" id="own"></div><button class="lo" id="lo" aria-pressed="false"></button></div>
         <div class="lg2" id="lg"></div>
-        <div class="mg"><div class="mg-w"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div class="mg-d" id="md"></div></div>
+        <div class="mg" id="mg"><div class="mg-w"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div class="mg-d" id="md"></div></div><div class="cl-list" id="cll" hidden></div>
       </div>
       <aside><div class="dsd" id="ds"></div></aside>
     </div>
@@ -918,6 +928,8 @@ for (let i = 0; i < 100; i++) {
 }
 const GR = [['案件',['post','ship','shoot','due']],['お金',['money']],['契約',['right']]];
 const SH = { post: '投稿', ship: '発送', shoot: '撮影', due: '工程', money: '入金', right: '二次利用' };
+// Q-2：表示している月（12月＝0）と表示の形。見本データがあるのは12月だけ
+let mo = 0, vw = 'm';
 let sel = TD, own = '全員', q = '', lateOnly = false, openK = {}; const on = { post: 1, ship: 1, shoot: 1, due: 1, money: 1, right: 1 };
 const WD = ['日','月','火','水','木','金','土'];
 const pass = e => on[e.k] && (own === '全員' || DL[e.i].own === (own === '自分' ? '高橋' : own)) && (!q || DL[e.i].name.includes(q)) && (!lateOnly || e.late);
@@ -932,17 +944,29 @@ function render() {
   lo.onclick = () => { lateOnly = !lateOnly; render(); };
   document.getElementById('lg').innerHTML = GR.map(([g, ks]) => `<span class="grp3"><em>${g}</em>${ks.map(k => `<button aria-pressed="${!!on[k]}" data-k="${k}"><i class="dt" style="background:${KIND[k].c}"></i>${KIND[k].l}</button>`).join('')}</span>`).join('');
   document.querySelectorAll('#lg button').forEach(b => b.onclick = () => { on[b.dataset.k] = !on[b.dataset.k]; render(); });
+  const f1 = new Date(2026, 11 + mo, 1), Y = f1.getFullYear(), M = f1.getMonth() + 1, st = f1.getDay(), dim = new Date(Y, M, 0).getDate(), pdim = new Date(Y, M - 1, 0).getDate();
+  document.getElementById('mlab').textContent = `${Y}年${M}月`;
+  document.querySelectorAll('#vw button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === vw)));
+  const FM = mo === 0 ? F : [];
+  const cells = Math.ceil((st + dim) / 7) * 7, wk = Math.floor((st + sel - 1) / 7);
   let h = '';
-  for (let c = 0; c < 35; c++) { const d = c - 1; const out = d < 1 || d > 31; const nn = out ? (d < 1 ? 30 + d : d - 31) : d; const we = c % 7 === 0 || c % 7 === 6;
-    const es = out ? [] : F.filter(e => e.d === d); const dl = es.filter(e => e.late).length;
+  for (let c = 0; c < cells; c++) { if (vw === 'w' && Math.floor(c / 7) !== wk) continue; const d = c - st + 1; const out = d < 1 || d > dim; const nn = out ? (d < 1 ? pdim + d : d - dim) : d; const we = c % 7 === 0 || c % 7 === 6;
+    const es = out ? [] : FM.filter(e => e.d === d); const dl = es.filter(e => e.late).length;
     const rows = Object.keys(KIND).map(k => { const x = es.filter(e => e.k === k); if (!x.length) return '';
       const n = k === 'post' ? x.reduce((a, e) => a + e.n, 0) : x.length, lt = k === 'post' ? x.reduce((a, e) => a + e.late, 0) : x.filter(e => e.late).length, ok = x.every(e => e.done >= e.n);
       return `<div class="tl ${ok && !lt ? 'ok' : ''}"><i class="dt" style="background:${KIND[k].c}"></i><span class="tn">${SH[k]}</span><b>${fmt(n)}</b></div>`; }).join('');
-    h += `<div class="dc2 ${we ? 'we' : ''} ${out ? 'out' : ''} ${d === TD ? 'td' : ''} ${d === sel && !out ? 'sel' : ''}" data-d="${out ? '' : d}"><div class="hd"><span class="n">${nn}</span>${dl ? `<span class="lq">過ぎた ${dl}</span>` : ''}</div>${rows}<div class="dots">${Object.keys(KIND).filter(k => es.some(e => e.k === k)).slice(0, 4).map(k => `<i style="background:${KIND[k].c}"></i>`).join('')}</div></div>`; }
+    h += `<div class="dc2 ${we ? 'we' : ''} ${out ? 'out' : ''} ${d === TD && mo === 0 ? 'td' : ''} ${d === sel && !out ? 'sel' : ''}" data-d="${out ? '' : d}"><div class="hd"><span class="n">${nn}</span>${dl ? `<span class="lq">過ぎた ${dl}</span>` : ''}</div>${rows}<div class="dots">${Object.keys(KIND).filter(k => es.some(e => e.k === k)).slice(0, 4).map(k => `<i style="background:${KIND[k].c}"></i>`).join('')}</div></div>`; }
   document.getElementById('md').innerHTML = h;
+  document.getElementById('mg').hidden = vw === 'l'; document.getElementById('md').classList.toggle('wk', vw === 'w');
+  const days = [...new Set(FM.map(e => e.d))].sort((a, b) => a - b);
+  document.getElementById('cll').hidden = vw !== 'l';
+  if (vw === 'l') document.getElementById('cll').innerHTML = days.length ? days.map(d => { const es = FM.filter(e => e.d === d), lt = es.filter(e => e.late).length;
+    return `<button class="cli ${d === sel ? 'sel' : ''} ${d === TD ? 'td' : ''}" data-d="${d}"><span class="cd">${M}/${d}<small>${WD[new Date(Y, M - 1, d).getDay()]}</small></span><span class="cs">${Object.keys(KIND).filter(k => es.some(e => e.k === k)).map(k => `<span class="ck"><i class="dt" style="background:${KIND[k].c}"></i>${SH[k]} ${k === 'post' ? fmt(es.filter(e => e.k === k).reduce((a, e) => a + e.n, 0)) + '名' : es.filter(e => e.k === k).length + '件'}</span>`).join('')}</span>${lt ? `<span class="lq">過ぎた ${lt}</span>` : ''}</button>`; }).join('')
+    : `<div class="none"><img src="tas/tas-done.png" alt="">${M}月の予定は、見本にはありません（見本のデータは12月だけです）</div>`;
+  document.querySelectorAll('.cli').forEach(c => c.onclick = () => { sel = +c.dataset.d; openK = {}; render(); });
   document.querySelectorAll('.dc2').forEach(c => { if (c.dataset.d) c.onclick = () => { sel = +c.dataset.d; openK = {}; render(); }; });
-  const es = F.filter(e => e.d === sel), dl = es.filter(e => e.late).length;
-  let p = `<h2>12月${sel}日（${WD[(sel + 1) % 7]}）</h2><div class="s">${sel === TD ? '今日・' : ''}${new Set(es.map(e => e.i)).size}案件${dl ? `・<span class="r">期限を過ぎた工程 ${dl}件</span>` : ''}</div>`;
+  const es = FM.filter(e => e.d === sel), dl = es.filter(e => e.late).length;
+  let p = `<h2>${M}月${sel}日（${WD[new Date(Y, M - 1, sel).getDay()]}）</h2><div class="s">${sel === TD && mo === 0 ? '今日・' : ''}${new Set(es.map(e => e.i)).size}案件${dl ? `・<span class="r">期限を過ぎた工程 ${dl}件</span>` : ''}</div>`;
   if (!es.length) p += `<div class="none"><img src="tas/tas-done.png" alt="">この日の予定はありません</div>`;
   Object.keys(KIND).forEach(k => { const x = es.filter(e => e.k === k).sort((a, b) => b.late - a.late || b.n - a.n); if (!x.length) return;
     const tot = k === 'post' ? fmt(x.reduce((a, e) => a + e.n, 0)) + '名・' + x.length + '案件' : x.length + '件';
@@ -955,6 +979,10 @@ function render() {
   document.getElementById('ds').innerHTML = p;
   document.querySelectorAll('#ds .more').forEach(b => b.onclick = () => { openK[b.dataset.k] = 1; render(); });
 }
+document.getElementById('mprev').onclick = () => { mo--; sel = mo === 0 ? TD : 1; render(); };
+document.getElementById('mnext').onclick = () => { mo++; sel = mo === 0 ? TD : 1; render(); };
+document.getElementById('tdy').onclick = () => { mo = 0; sel = TD; render(); };
+document.querySelectorAll('#vw button').forEach(b => b.onclick = () => { vw = b.dataset.v; render(); });
 document.getElementById('q').oninput = ev => { q = ev.target.value.trim(); render(); };
 render();
 

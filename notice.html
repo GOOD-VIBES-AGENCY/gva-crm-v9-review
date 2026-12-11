@@ -943,7 +943,7 @@ function nudge(deal) {
   const txt = `お世話になっております。GOOD VIBES AGENCYの高橋です。\n「${deal}」のご提案につきまして、その後いかがでしょうか。\nご確認いただけましたら、12/11（金）までにお返事をいただけますと幸いです。\nどうぞよろしくお願いいたします。`;
   GVA.modal('催促文をつくる', `${deal}・タスボットの下書きです。直してからコピーしてください`, `<label class="ui-l" for="ng-t">文面</label><textarea id="ng-t" rows="7" style="margin-top:0">${txt}</textarea>
     <div class="ui-ft"><span class="ui-need">送るのはあなたです。ここからは送りません</span><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="ng-ok">コピーする</button></div>`, ov => {
-    ov.querySelector('#ng-ok').onclick = () => { const t = ov.querySelector('#ng-t'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } GVA.close(); GVA.toast('催促文をコピーしました'); }; });
+    ov.querySelector('#ng-ok').onclick = () => { const t = ov.querySelector('#ng-t'); t.select(); try { navigator.clipboard.writeText(t.value).catch(() => document.execCommand("copy")); } catch (e) { document.execCommand('copy'); } GVA.close(); GVA.toast('催促文をコピーしました'); }; });
 }
 document.getElementById('allread').onclick = () => { N.forEach(n => n[2] = 0); render(); };
 document.querySelectorAll('.tg').forEach(t => t.onclick = () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'));

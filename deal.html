@@ -785,6 +785,7 @@ body { background: #EEF0F5 !important; }
 .nx .t { font-size: 17px; font-weight: 500; margin: 4px 0 2px; }
 .nx .s { font-size: 12.5px; color: var(--ink-3); }
 .nx img { position: absolute; right: 10px; top: 10px; width: 62px; }
+.ct-r .url { font-size: 12px; font-weight: 500; color: #1D5AE6; min-height: 28px; }
 .nx .row { display: flex; gap: 8px; margin-top: 14px; }
 .nx .row button { flex: 1; height: 36px; border-radius: 11px; font-weight: 500; font-size: 13px; }
 .nx .row .p { background: #246BFF; color: #fff; }
@@ -842,14 +843,14 @@ body { background: #EEF0F5 !important; }
   .crumb { white-space: nowrap; min-width: 0; } .crumb .cr2 { overflow: hidden; text-overflow: ellipsis; }
 .dd { padding: 14px 14px 90px; }
   .dh { flex-direction: column; gap: 6px; } .dh h1 { font-size: 21px; } .dh .bts { margin-top: 6px; }
-  .stg { grid-template-columns: repeat(5, 1fr); gap: 3px; } .stg div { padding: 8px 6px; font-size: 12px; text-align: center; } .stg div small { display: none; }
-  .ct-h { display: none; }
+  .stg { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; margin-left: -14px; margin-right: -14px; padding: 2px 14px; } .stg div { flex: none; padding: 8px 12px; font-size: 12px; text-align: center; scroll-snap-align: start; } .stg div small { display: none; }
+  .ct-h { display: flex; height: 44px; gap: 10px; padding: 0 14px; } .ct-h > span:not(:first-child) { display: none; } .ct-h::after { content: '表示中をすべて選ぶ'; font-size: 12.5px; color: var(--ink-2); }
   .ct-r { display: flex; flex-wrap: wrap; align-items: center; padding: 12px 16px; gap: 6px 14px; }
   .ct-r .who { flex: 1 1 calc(100% - 80px); } .ct-r > :last-child { order: 1; } .ct-r > [data-l] { order: 2; }
   .ct-r > [data-l] { order: 2; font-size: 12px; } .ct-r > [data-l]::after { content: attr(data-l); order: -1; font-size: 12px; color: var(--ink-4); margin-right: 2px; font-weight: 400; }
   .ct-r .pd { flex-direction: row; gap: 4px; align-items: baseline; } .ct-r .pd b { font-size: 12.5px; }
   .ct-r > .empty { display: none; }
-  .stg div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stg div { white-space: nowrap; overflow: visible; text-overflow: clip; }
   .cd-h { flex-wrap: wrap; }
 }
 
@@ -932,7 +933,7 @@ body { background: #EEF0F5 !important; }
           <div class="meta"><span>クライアント <b>ほしぞら広告</b></span><span>担当 <b>山田・営業部</b></span><span>投稿期間 <b class="num">12/10 – 12/20</b></span></div>
         </div>
         <span class="sp"></span>
-        <div class="bts"><button class="btn-w"><svg class="ic" style="width:15px;height:15px"><use href="#i-share"/></svg>共有</button><button class="btn btn-dark" onclick="openFix(-1)"><svg class="ic"><use href="#i-cal"/></svg>日付を直す</button></div>
+        <div class="bts"><button class="btn-w" id="share"><svg class="ic" style="width:15px;height:15px"><use href="#i-share"/></svg>共有</button><button class="btn btn-dark" onclick="openFix(-1)"><svg class="ic"><use href="#i-cal"/></svg>日付を直す</button></div>
       </div>
       <div class="stg"><div class="dn">受注前<small>11/02 済</small></div><div class="dn">キャスティング<small>11/18 済</small></div><div class="on">制作・発送<small>8 / 13 工程</small></div><div>投稿<small>12/10 –</small></div><div>完了報告<small>12/27 予定</small></div></div>
       <div class="dg">
@@ -955,9 +956,9 @@ body { background: #EEF0F5 !important; }
           <section class="cd nx">
             <img src="tas/tas-run.png" alt="">
             <div class="lb">次にやること</div>
-            <div class="t">初稿のお戻し</div>
-            <div class="s">残り4名分・期日 <b>12/10</b> <span class="pill2 o">あと1日</span></div>
-            <div class="row"><button class="p">済みにする</button><button class="q">先方に送る文</button></div>
+            <div class="t" id="nx-t">初稿のお戻し</div>
+            <div class="s" id="nx-s">残り4名分・期日 <b>12/10</b> <span class="pill2 o">あと1日</span></div>
+            <div class="row"><button class="p" id="nx-done">済みにする</button><button class="q" id="nx-msg">先方に送る文</button></div>
           </section>
           <section class="cd">
             <div class="cd-h"><h2>工程</h2><span class="n">8 / 13</span></div>
@@ -1004,11 +1005,11 @@ document.getElementById('nav').innerHTML = NAV.map(x => {
 
 
 const TD = 9;
-// [名前, フォロワー, 色, 発送済, 初稿OK, 投稿日(12月), 投稿済の日]
+// [名前, フォロワー, 色, 発送済, 初稿OK, 投稿日(12月), 投稿済の日, 投稿URL]
 const C = [
  ['佐々木 あや','82.4K','#E07A5F',1,1,14,0], ['中村 りん','45.1K','#3D8BD9',1,1,12,0], ['高木 ゆい','120K','#7A5AF0',1,0,8,0], ['森 さくら','31.8K','#2F7D6D',1,0,7,0],
  ['小川 みお','66.0K','#C2410C',1,1,16,0], ['藤井 なつ','24.3K','#D94F8A',1,1,18,0], ['石田 かな','58.7K','#4A6CF7',1,0,11,0], ['岡本 れい','39.2K','#1A9F53',1,1,20,0],
- ['松本 ひな','91.5K','#B7791F',1,1,8,8], ['井上 あおい','27.6K','#5B6B82',1,1,7,7],
+ ['松本 ひな','91.5K','#B7791F',1,1,8,8,'https://www.instagram.com/p/mock-matsumoto-1208/'], ['井上 あおい','27.6K','#5B6B82',1,1,7,7,'https://www.instagram.com/p/mock-inoue-1207/'],
 ];
 (() => { let sd = 5; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const FN = ['佐藤','鈴木','田中','渡辺','伊藤','山本','中島','小林','加藤','吉田','山口','松田','斎藤','清水','林','池田','橋本','阿部','石川','前田'], GN = ['ゆか','まい','あかり','ことね','はるな','みゆ','りこ','さき','なな','えま','ひより','かのん','あみ','ちひろ','るな'];
@@ -1032,16 +1033,21 @@ function rows() {
     <span data-l="発送" class="mk ${r[3] ? 'ok' : ''}">${r[3] ? '12/03' : '未'}</span>
     <span data-l="初稿" class="mk ${r[4] ? 'ok' : s === 'late' ? 'ng' : ''}">${r[4] ? 'OK' : s === 'late' ? '未提出' : 'お戻し待ち'}</span>
     <span data-l="投稿" class="pd ${s === 'late' ? 'late' : s === 'done' ? 'done' : ''}"><b>12/${String(r[5]).padStart(2, '0')}</b><small>${s === 'done' ? '' : s === 'late' ? stPill(dd) : s === 'soon' ? stPill(dd) : '予定'}</small></span>
-    <span data-l="済" class="pd ${r[6] ? 'done' : 'empty'}">${r[6] ? `<b style="color:#24804F">12/${String(r[6]).padStart(2, '0')} 済</b><small>URLを確認</small>` : `<small style="color:var(--ink-4)">—</small>`}</span>
+    <span data-l="済" class="pd ${r[6] ? 'done' : 'empty'}">${r[6] ? `<b style="color:#24804F">12/${String(r[6]).padStart(2, '0')} 済</b>${r[7] ? `<a class="url" href="${r[7]}" target="_blank" rel="noopener">投稿を見る</a>` : `<button class="url" data-u="${i}">URLを入れる</button>`}` : `<small style="color:var(--ink-4)">—</small>`}</span>
     <span><button class="fix" onclick="openFix(${i})">直す</button></span></div>`; }).join('') || '<div style="padding:24px;text-align:center;color:var(--ink-4);font-size:13px">当てはまる起用者はいません</div>';
   document.getElementById('pg').innerHTML = `<span>${Math.min(shown, L.length)} / ${L.length}名を表示</span>${L.length > shown ? `<button id="pm">さらに25名を表示</button>` : ''}`;
   const pm = document.getElementById('pm'); if (pm) pm.onclick = () => { shown += 25; rows(); };
+  document.querySelectorAll('#ct button.url').forEach(b => b.onclick = () => { const r = C[+b.dataset.u];
+    GVA.modal('投稿URLを入れる', `${r[0]}・12/${String(r[6]).padStart(2, '0')} 投稿済み`, `<label class="ui-l" for="pu">投稿のURL</label><input id="pu" type="url" placeholder="https://www.instagram.com/p/…" style="width:100%">
+      <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="pu-ok">保存する</button></div>`, ov => {
+      ov.querySelector('#pu-ok').onclick = () => { const v = ov.querySelector('#pu').value.trim(); if (!/^https?:\/\/\S+$/.test(v)) { ov.querySelector('#pu').focus(); return GVA.toast('URLを入れてください（https:// から）'); } r[7] = v; GVA.close(); rows(); GVA.toast('投稿URLを保存しました'); }; }); });
   document.querySelectorAll('#ct .cbx').forEach(b => b.onclick = () => { const i = +b.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); rows(); });
   const vis = L.slice(0, shown).map(([, i]) => i), all = vis.length && vis.every(i => picked.has(i));
   const ab = document.getElementById('all'); ab.setAttribute('aria-checked', all); ab.onclick = () => { vis.forEach(i => all ? picked.delete(i) : picked.add(i)); rows(); };
   const bk = document.getElementById('bulk'); bk.className = 'bulk' + (picked.size ? ' on' : '');
-  bk.innerHTML = `<b>${picked.size}名</b>を選択中<span class="sp"></span><button onclick="openFix(-2)">まとめて日付を直す</button><button>まとめて済みにする</button><button class="x" id="bx">選択を外す</button>`;
+  bk.innerHTML = `<b>${picked.size}名</b>を選択中<span class="sp"></span><button onclick="openFix(-2)">まとめて日付を直す</button><button id="bdone">まとめて済みにする</button><button class="x" id="bx">選択を外す</button>`;
   const bx = document.getElementById('bx'); if (bx) bx.onclick = () => { picked.clear(); rows(); };
+  const bd = document.getElementById('bdone'); if (bd) bd.onclick = () => { const n = [...picked].filter(i => !C[i][6]).length; picked.forEach(i => { if (!C[i][6]) C[i][6] = TD; }); picked.clear(); rows(); GVA.toast(n ? `${n}名を投稿済みにしました。投稿URLは各行の「URLを入れる」から` : '選んだ人は、すでに投稿済みです'); };
 }
 document.getElementById('cq').oninput = e => { cq = e.target.value.trim(); shown = 25; rows(); };
 rows();
@@ -1064,6 +1070,16 @@ document.getElementById('ov').onclick = e => { if (e.target.id === 'ov') closeFi
 const chk = () => document.getElementById('mok').disabled = !(document.querySelector('#rs [aria-pressed="true"]') || document.getElementById('mr').value.trim());
 document.querySelectorAll('#rs button').forEach(b => b.onclick = () => { document.querySelectorAll('#rs button').forEach(x => x.setAttribute('aria-pressed', x === b)); chk(); });
 document.getElementById('mr').oninput = chk;
+/* Q-8：共有・済みにする・先方に送る文 */
+document.getElementById('share').onclick = () => { const u = location.href.split('?')[0]; try { navigator.clipboard.writeText(u).catch(() => {}); } catch (e) {} GVA.toast('この案件のURLをコピーしました'); };
+document.getElementById('nx-done').onclick = () => { const k = SP.findIndex(x => x[2] === 2); if (k < 0) return; const name = SP[k][0]; SP[k][2] = 1; if (SP[k + 1]) SP[k + 1][2] = 2; steps();
+  const nx = SP[k + 1]; document.getElementById('nx-t').textContent = nx ? nx[0] : 'すべて済み'; document.getElementById('nx-s').innerHTML = nx ? `期日 <b>${nx[1]}</b>` : '';
+  GVA.toast(`「${name}」を済みにしました`); };
+document.getElementById('nx-msg').onclick = () => { const t = document.getElementById('nx-t').textContent;
+  const txt = `お世話になっております。GOOD VIBES AGENCYの高橋です。\n「ブランドB 新色リップ 120名」の${t}につきまして、ご連絡いたします。\n残り4名分は12/10（木）までにお戻しいただけますと幸いです。\nどうぞよろしくお願いいたします。`;
+  GVA.modal('先方に送る文', `ブランドB 新色リップ 120名・${t}・タスボットの下書きです。直してからコピーしてください`, `<label class="ui-l" for="sm-t">文面</label><textarea id="sm-t" rows="7" style="margin-top:0">${txt}</textarea>
+    <div class="ui-ft"><span class="ui-need">送るのはあなたです。ここからは送りません</span><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="sm-ok">コピーする</button></div>`, ov => {
+    ov.querySelector('#sm-ok').onclick = () => { const a = ov.querySelector('#sm-t'); a.select(); try { navigator.clipboard.writeText(a.value).catch(() => {}); } catch (e) {} GVA.close(); GVA.toast('文面をコピーしました'); }; }); };
 if (new URLSearchParams(location.search).get('fix')) { openFix(0); document.querySelector('#rs button').click(); }
 
 </script>

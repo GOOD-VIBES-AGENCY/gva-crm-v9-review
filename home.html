@@ -177,10 +177,17 @@ svg { display: block; }
 .tabs button { height: 28px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 400; }
 .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(17,17,20,.08); }
 .acts-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.acts-list li { display: grid; grid-template-columns: 36px minmax(0,1fr) auto 28px; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.acts-list li { display: grid; grid-template-columns: 36px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
 .acts-list .who { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 500 13px var(--font); }
 .acts-list .t { min-width: 0; }
-.acts-list .t div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acts-list .t div { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.55; }
+.nw { white-space: nowrap; }
+@media (max-width: 760px) {
+  .acts-card .ac-h { flex-wrap: wrap; gap: 8px; } .acts-card .ac-h h2 { white-space: nowrap; } .acts-card .ac-h .sp { display: none; }
+  .acts-card .ac-h .tabs { width: 100%; } .acts-card .ac-h .tabs button { flex: 1; white-space: nowrap; min-height: 36px; }
+  .acts-list li { grid-template-columns: 34px minmax(0,1fr) !important; align-items: start; }
+  .acts-list li .st { grid-column: 2; justify-self: start; }
+}
 .acts-list .t b { font-weight: 500; }
 .acts-list .t span { font-size: 12.5px; color: var(--ink-3); }
 .st { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
@@ -612,6 +619,7 @@ body { background: #EEF0F5 !important; }
 .sb5 .pl .none { color: var(--ink-4); } .sb5 .pl .none::before { display: none; }
 @media (max-width: 860px) { .sb5 .n b { font-size: 24px; } }
 .acts-list .st i { display: none; }
+.emp { margin: 8px 0; padding: 16px; border-radius: 12px; background: #F7F8FB; font-size: 13px; color: var(--ink-3); text-align: center; }
 </style>
 <link rel="stylesheet" href="kind.css">
 <script src="kind.js"></script>
@@ -676,7 +684,7 @@ body { background: #EEF0F5 !important; }
     <div class="body">
       <div class="content">
         <div class="ph">
-          <div><h1>おはようございます、高橋さん<img class="tas-hi" src="tas/tas-mini.png" alt=""></h1><p>12月9日（水）・今日やることと、全員の案件の動き</p></div>
+          <div><h1>おはようございます、<span class="nw">高橋さん</span><img class="tas-hi" src="tas/tas-mini.png" alt=""></h1><p>12月9日（水）・今日やることと、全員の案件の動き</p></div>
           <span class="sp"></span>
           <span class="live"><i></i>出勤中 <span class="num">9:58</span>〜</span>
         </div>
@@ -721,13 +729,13 @@ body { background: #EEF0F5 !important; }
         <div class="sec-h"><h2 id="tbl-h"></h2><span class="sp"></span><a class="lk2" href="deals.html?v=list" id="tbl-more"></a></div>
         <div class="tbl" id="tbl"></div>
 
-        <section class="card acts-card"><div class="sec-h ac-h"><h2>最近の動き</h2><span class="sp"></span><div class="tabs"><button class="on">すべて</button><button>自分あて</button><button>日付を直す</button></div></div>
+        <section class="card acts-card"><div class="sec-h ac-h"><h2>最近の動き</h2><span class="sp"></span><div class="tabs" id="act-t"><button class="on" aria-pressed="true" data-f="all">すべて</button><button aria-pressed="false" data-f="me">自分あて</button><button aria-pressed="false" data-f="dt">日付を直す</button></div></div>
         <ul class="acts-list">
-          <li><span class="who" style="background:#EEE9FF;color:#5B3FD0">山</span><div class="t"><div><b>山本さん</b>が <b>ブランドK 年末の投稿企画</b> の「構成案提出」を 12/8 に変えました</div><span>5分前・理由：先方の都合</span></div><span class="st blue"><i></i>日付を直す</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
-          <li><span class="who" style="background:#E6F4EE;color:#1A7F4F">実</span><div class="t"><div><b>実務担当</b>が <b>ブランドC 冬のギフティング</b> で 2人に発送しました</div><span>32分前・7/10人</span></div><span class="st green"><i></i>済み</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
-          <li><span class="who" style="background:#FFF1E6;color:#B4540F">営</span><div class="t"><div><b>営業</b>が <b>ブランドN 新商品の候補者打診</b> の担当をあなたにしました</div><span>1時間前</span></div><span class="st gray"><i></i>割り当て</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
-          <li><span class="who" style="background:var(--red-soft);color:var(--red)">!</span><div class="t"><div><b>ブランドF 店頭サンプリング</b> の「見積提出」が期限を過ぎました</div><span>昨日・期限 12/3</span></div><span class="st red"><i></i>期限を過ぎた</span><button class="dots3"><svg class="ic"><use href="#i-dots"/></svg></button></li>
-        </ul></section>
+          <li data-k="dt"><span class="who" style="background:#EEE9FF;color:#5B3FD0">山</span><div class="t"><div><b>山本さん</b>が <b>ブランドK 年末の投稿企画</b> の「構成案提出」を 12/8 に変えました</div><span>5分前・理由：先方の都合</span></div><span class="st blue"><i></i>日付を直す</span></li>
+          <li data-k="all"><span class="who" style="background:#E6F4EE;color:#1A7F4F">実</span><div class="t"><div><b>実務担当</b>が <b>ブランドC 冬のギフティング</b> で 2人に発送しました</div><span>32分前・7/10人</span></div><span class="st green"><i></i>済み</span></li>
+          <li data-k="me"><span class="who" style="background:#FFF1E6;color:#B4540F">営</span><div class="t"><div><b>営業</b>が <b>ブランドN 新商品の候補者打診</b> の担当をあなたにしました</div><span>1時間前</span></div><span class="st gray"><i></i>割り当て</span></li>
+          <li data-k="all"><span class="who" style="background:var(--red-soft);color:var(--red)">!</span><div class="t"><div><b>ブランドF 店頭サンプリング</b> の「見積提出」が期限を過ぎました</div><span>昨日・期限 12/3</span></div><span class="st red"><i></i>期限を過ぎた</span></li>
+        </ul><p class="emp" id="act-none" hidden>この条件の動きはありません</p></section>
       </div>
 
       <aside class="right">
@@ -791,18 +799,22 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const STAGES = ['受注前','キャスティング','制作・発送','投稿','完了報告'];
 const SCOL = { late: '#E9768A', soon: '#92B5FF', ok: '#92B5FF' };
 const stOf = d => d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok';
-const per = STAGES.map((_, i) => ['late', 'soon', 'ok'].map(k => D.filter(x => x[3] === i && stOf(x[5]) === k).length));
+const lateBy = STAGES.map((_, i) => D.filter(x => x[3] === i && stOf(x[5]) === 'late').length);   // 数字カードの「期限を過ぎた」は全員分
+let dl, dc;
+function drawStage(L) {
+const per = STAGES.map((_, i) => ['late', 'soon', 'ok'].map(k => L.filter(x => x[3] === i && stOf(x[5]) === k).length));
 const cnt = per.map(a => a[0] + a[1] + a[2]);
-const lateBy = per.map(a => a[0]);
-const max = Math.max(...cnt);
-document.getElementById('stg-n').textContent = N;
-document.getElementById('t-stage').textContent = N + '件';
+const max = Math.max(1, ...cnt);
+document.getElementById('stg-n').textContent = L.length;
+document.getElementById('t-stage').textContent = L.length + '件';
 document.getElementById('flow').innerHTML = cnt.map((c, i) => `<a href="deals.html" class="sb5"><span class="lb"><i>${i + 1}</i>${STAGES[i]}</span><span class="n"><b class="num">${c}</b>件</span><span class="sq">${['late', 'soon', 'ok'].map((k, j) => `<i class="${k}"></i>`.repeat(per[i][j])).join('')}</span><span class="pl">${per[i][0] ? `<span class="late">期限を過ぎた<b>${per[i][0]}</b></span>` : ''}${per[i][1] ? `<span class="soon">3日以内<b>${per[i][1]}</b></span>` : ''}${!per[i][0] && !per[i][1] ? '<span class="none">急ぎなし</span>' : ''}</span></a>`).join('');
-const STK = D.slice().sort((a, b) => a[5] - b[5]).map(x => [x[0], STAGES[x[3]], x[4], x[5], x[6][0], x[7], x[8], +x[9]]);
-const dl = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
-const dc = d => d < 0 ? 'r' : d === 0 ? 't' : d <= 3 ? 'o' : 'b';
-document.getElementById('stk').innerHTML = STK.slice(0, 6).map(([n, st, step, d, w, p, t, a]) => `<a href="deal.html" class="ar"><span class="due ${dc(d)}">${dl(d)}</span><span class="nm">${n}<small>${st}・${step}</small></span><span class="pp"><span class="pb2"><b style="width:${p / t * 100}%"></b></span></span><span class="rest"><b class="num">${p}</b>/${t}工程</span><span class="mav2">${w}</span></a>`).join('');
-document.getElementById('stk-more').textContent = `案件ボードで見る（${N}件）`;
+const STK = L.slice().sort((a, b) => a[5] - b[5]).map(x => [x[0], STAGES[x[3]], x[4], x[5], x[6][0], x[7], x[8], +x[9]]);
+dl = d => d < 0 ? `期限を${-d}日過ぎた` : d === 0 ? '今日' : d === 1 ? '明日' : `あと${d}日`;
+dc = d => d < 0 ? 'r' : d === 0 ? 't' : d <= 3 ? 'o' : 'b';
+document.getElementById('stk').innerHTML = !L.length ? '<p class="emp">あなたが担当の案件はありません。「全員」に切り替えると、全員の案件が見られます</p>' : STK.slice(0, 6).map(([n, st, step, d, w, p, t, a]) => `<a href="deal.html" class="ar"><span class="due ${dc(d)}">${dl(d)}</span><span class="nm">${n}<small>${st}・${step}</small></span><span class="pp"><span class="pb2"><b style="width:${p / t * 100}%"></b></span></span><span class="rest"><b class="num">${p}</b>/${t}工程</span><span class="mav2">${w}</span></a>`).join('');
+document.getElementById('stk-more').textContent = `案件ボードで見る（${L.length}件）`;
+}
+
 const NAMES = ['春の新生活応援キャンペーン','ブランドN 新商品の候補者打診','ブランドB 新色リップ 120名','ブランドR 春の撮影投稿','ブランドA 冬の保湿ケア','ブランドS 春のボディケア','ブランドQ 秋冬コスメ','ブランドU 店舗オープン','ブランドV 年始のSNS','ブランドW 新作スニーカー'];
 const nc = N >= 50 ? 38 : 4;
 const cases = Array.from({length: nc}, (_, i) => {
@@ -815,16 +827,18 @@ const cases = Array.from({length: nc}, (_, i) => {
 if (N >= 50) { cases[1].need = 100; cases[1].ok = 46; cases[3].need = 60; cases[3].ok = 52; }
 cases.forEach((c, k) => { c.ing = Math.min(c.need - c.ok, N >= 50 ? [2,30,0,5,3,1,4][k % 7] : [1,2,3,1][k]); });
 const isRisk = c => c.days <= 7 && c.ok < c.need;
-const rest = cases.reduce((t,c) => t + c.need - c.ok, 0);
-const riskN = cases.filter(isRisk).length, okN = cases.filter(c => c.ok >= c.need).length;
-document.getElementById('as-rest').textContent = rest;
-document.getElementById('t-cast').textContent = 'あと' + rest + '人';
-document.querySelector('.sw-tabs .rdot').style.display = riskN ? '' : 'none';
-document.getElementById('as-sub').textContent = `起用者を決めている${nc}案件・必要 ${cases.reduce((t,c)=>t+c.need,0)}人`;
+
 // アサイン確定日まで（負は期限を過ぎた）。見本では投稿日から逆算して作る
 const SLOTS = [-3,-1,-1,0,0,1,1,1,2,2,3,3,4,4,4,7,7,8,9,9,10,10,11,14,16,18,21,25,30,35,40,45,50,55,60,60,60,60];
 cases.forEach((c, k) => { c.ad = N >= 50 ? SLOTS[k % SLOTS.length] : [-1, 2, 4, 20][k]; });
-const open = cases.filter(c => c.ok < c.need).sort((a,b) => a.ad - b.ad);
+function drawCast(cs) {
+const rest = cs.reduce((t,c) => t + c.need - c.ok, 0);
+const riskN = cs.filter(isRisk).length, okN = cs.filter(c => c.ok >= c.need).length;
+document.getElementById('as-rest').textContent = rest;
+document.getElementById('t-cast').textContent = 'あと' + rest + '人';
+document.querySelector('.sw-tabs .rdot').style.display = riskN ? '' : 'none';
+document.getElementById('as-sub').textContent = `起用者を決めている${cs.length}案件・必要 ${cs.reduce((t,c)=>t+c.need,0)}人`;
+const open = cs.filter(c => c.ok < c.need).sort((a,b) => a.ad - b.ad);
 const g1 = open.filter(c => c.ad < 0), g0 = open.filter(c => c.ad === 0), g2 = open.filter(c => c.ad >= 1 && c.ad <= 3), g3 = open.filter(c => c.ad > 3);
 const ppl = a => a.reduce((t,c) => t + c.need - c.ok, 0);
 const box = (cls, lb, g) => `<a href="deals.html?v=board" class="s3 g k-${cls}"><span class="lb">${lb}</span><span class="n"><b class="num">${g.length}</b>案件</span><span class="sb"></span><span class="p ${g.length ? 'on' : ''}">${g.length ? `● あと ${ppl(g)}人` : 'なし'}</span></a>`;
@@ -832,8 +846,10 @@ document.getElementById('sum3').innerHTML = box('r', '期限を過ぎた', g1) +
 const dueTxt = c => c.ad < 0 ? `期限を${-c.ad}日過ぎた` : c.ad === 0 ? '本日確定' : c.ad === 1 ? '明日' : `あと${c.ad}日`;
 const dueCls = c => c.ad < 0 ? 'r' : c.ad === 0 ? 't' : c.ad <= 3 ? 'o' : 'b';
 const pips = c => `<span class="pb2"><b style="width:${c.ok / c.need * 100}%"></b><i style="width:${c.ing / c.need * 100}%"></i></span>`;
-document.getElementById('al').innerHTML = open.slice(0, 6).map(c => `<a href="deal.html" class="ar"><span class="due ${dueCls(c)}">${dueTxt(c)}</span><span class="nm">${c.name}<small><b class="num">${c.ok}</b> / ${c.need}人 決定${c.ing ? `・打診中 ${c.ing}人` : ''}</small></span><span class="pp">${pips(c)}</span><span class="rest ${dueCls(c)}">あと<b class="num">${c.need - c.ok}</b>人</span><span class="mav2" title="担当">${c.who}</span></a>`).join('');
+document.getElementById('al').innerHTML = !open.length ? '<p class="emp">あなたが担当で、起用者が決まっていない案件はありません</p>' : open.slice(0, 6).map(c => `<a href="deal.html" class="ar"><span class="due ${dueCls(c)}">${dueTxt(c)}</span><span class="nm">${c.name}<small><b class="num">${c.ok}</b> / ${c.need}人 決定${c.ing ? `・打診中 ${c.ing}人` : ''}</small></span><span class="pp">${pips(c)}</span><span class="rest ${dueCls(c)}">あと<b class="num">${c.need - c.ok}</b>人</span><span class="mav2" title="担当">${c.who}</span></a>`).join('');
 document.getElementById('al-more').textContent = `すべて見る（未決定のある ${open.length}案件）`;
+}
+
 const STUCK = [['ブランドH 店頭イベント','受注前','提案・すり合わせ',13,'実'],['春の新生活応援キャンペーン','キャスティング','打診',9,'山'],['ブランドL 冬の店頭POP連動','制作・発送','住所引き上げ',6,'山'],['ブランドF 店頭サンプリング','受注前','見積提出',4,'実'],['ブランドK 年末の投稿企画','制作・発送','構成案提出',3,'山']];
 const av = w => `<span class="mav2">${w}</span>`;
 function table(t) {
@@ -867,10 +883,17 @@ document.getElementById('k-late-d').textContent = '最長13日';
 // 全員／自分：管理者は全員、担当者は自分を初期表示（?role=member で確かめる）
 const ROLE = new URLSearchParams(location.search).get('role') || 'admin';
 let who = ROLE === 'admin' ? 'all' : 'me';
-function setWho(w) { who = w; document.querySelectorAll('.who-sw button').forEach(b => b.classList.toggle('on', b.dataset.w === w)); document.querySelector('.sw').dataset.who = w; }
+const ME = ROLE === 'admin' ? '高' : '山';
+function setWho(w) { who = w; document.querySelectorAll('.who-sw button').forEach(b => { b.classList.toggle('on', b.dataset.w === w); b.setAttribute('aria-pressed', String(b.dataset.w === w)); }); document.querySelector('.sw').dataset.who = w;
+  drawStage(w === 'all' ? D : D.filter(x => x[6].includes(ME))); drawCast(w === 'all' ? cases : cases.filter(c => c.who === ME)); }
 document.querySelectorAll('.who-sw button').forEach(b => b.onclick = () => setWho(b.dataset.w));
 setWho(who);
 document.getElementById('ai-late').textContent = LATE + '件';
+// Q-7 最近の動きのタブで絞る
+document.querySelectorAll('#act-t button').forEach(b => b.onclick = () => { const f = b.dataset.f;
+  document.querySelectorAll('#act-t button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  let n = 0; document.querySelectorAll('.acts-list li[data-k]').forEach(li => { const on = f === 'all' || li.dataset.k.split(' ').includes(f); li.hidden = !on; n += on; });
+  document.getElementById('act-none').hidden = n > 0; });
 </script>
 </body>
 </html>

@@ -811,6 +811,7 @@ tr.soft td { color: var(--ink-4); }
 .ppl .bt { grid-column: 1 / -1; display: flex; gap: 6px; }
 .addp { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 860px) {
+  .bq.sm.dz { min-height: 44px; min-width: 56px; }
   .ch2 { display: none; }
   .cr { grid-template-columns: minmax(0,1fr) auto; gap: 2px 10px; padding: 12px 16px; }
   .cr .nm { grid-column: 1; }
@@ -958,8 +959,12 @@ function render() {
   document.getElementById('list').innerHTML = L.length ? `<div class="ch2"><span>会社名</span><span>担当者</span><span>業界</span><span>メール／電話</span><span></span></div>` + L.map(c => { const p = prim(c);
     return `<div class="cr"><span class="nm">${iniTile(c.name.replace(/（架空）/, ''), 38)}<b>${esc(c.name)}</b></span><span class="ps"><span class="lbm">担当者 </span><span class="pi"><svg class="ic"><use href="#i-team"/></svg></span><span class="pn">${esc(p?.name || '—')}</span></span><span class="ind ps"><span class="lbm">業界 </span>${itg(c.industry)}</span><span class="ml"><span><svg class="ic"><use href="#i-mail"/></svg>${esc(p?.email || '—')}</span><span class="tel"><svg class="ic"><use href="#i-phone"/></svg>${esc(c.phone || '')}</span></span><span class="ac"><button class="bq sm" data-e="${c.id}">編集</button><button class="bq sm dz" data-d="${c.id}">削除</button></span></div>`; }).join('') : '<p class="none2">ありません</p>';
   document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => open(b.dataset.e));
-  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = C.findIndex(c => c.id === b.dataset.d); const [c] = C.splice(i, 1); render();
-    toast('クライアントを削除しました', () => { C.splice(i, 0, c); render(); return 'クライアントを元に戻しました'; }); });
+  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = C.findIndex(c => c.id === b.dataset.d); const t = C[i];
+    /* Q-12：消す前に確かめる（消したあとの「元に戻す」も残す） */
+    GVA.modal('クライアントを削除しますか', esc(String(t.name || '').slice(0, 60)), `<p style="margin:0;font-size:13.5px;color:var(--ink-2)">削除すると一覧から消えます。すぐ後なら、下に出る「元に戻す」で戻せます。</p>
+      <div class="ui-ft"><button type="button" class="ui-q" data-close>閉じる</button><button type="button" class="ui-p" id="del-ok" style="background:#C2362B">削除する</button></div>`, ov => {
+      ov.querySelector('#del-ok').onclick = () => { GVA.close(); const [c] = C.splice(i, 1); render();
+    toast('クライアントを削除しました', () => { C.splice(i, 0, c); render(); return 'クライアントを元に戻しました'; }); }; }); });
   formUI();
 }
 function open(id) { const c = C.find(x => x.id === id); edit = id; err = {};
