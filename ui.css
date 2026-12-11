@@ -164,3 +164,11 @@ body.ui-dlg-open { overflow: hidden; }
 
 /* P1-7 文中のリンクは色だけでなく下線でも分かるように */
 .nb a, p a[href]:not(.btn):not(.bq) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* P2-4b タス：1画面に1体。意味で使い分ける（DESIGN.md「キャラクター」） */
+.ui-skl { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink-3); font-size: 13px; }
+.ui-skl img { width: 32px; height: auto; animation: ui-bob 1.2s ease-in-out infinite; }
+@keyframes ui-bob { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .ui-skl img { animation: none; } }
+.tas-h { width: 40px; height: auto; vertical-align: -8px; margin-left: 8px; }
+.tas-s { width: 28px; height: auto; vertical-align: -7px; margin-right: 6px; }

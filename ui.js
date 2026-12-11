@@ -160,8 +160,8 @@ function setupMoney() {
 /* P1-6 共通の状態表示：空（EmptyState）・エラー（ErrorState）・読み込み中（Skeleton）
    見本では URL に ?state=empty / error / loading を付けると、各一覧でその状態を確かめられる */
 const stEmpty = (msg, btn) => `<div class="ui-st" role="status"><img src="tas/tas-done.png" alt=""><p>${msg}</p>${btn || ''}</div>`;
-const stError = (msg = '読み込めませんでした', again = 'もう一度読み込む') => `<div class="ui-st err" role="alert"><p>${msg}</p><button type="button" class="btn btn-line" data-st-retry>${again}</button></div>`;
-const stSkel = (kind = 'rows', n = 5) => `<div class="ui-sk ${kind}" aria-busy="true" aria-label="読み込み中">${Array.from({ length: n }, () => '<i></i>').join('')}</div>`;
+const stError = (msg = '読み込めませんでした', again = 'もう一度読み込む') => `<div class="ui-st err" role="alert"><img src="tas/tas-wait.png" alt=""><p>${msg}</p><button type="button" class="btn btn-line" data-st-retry>${again}</button></div>`;
+const stSkel = (kind = 'rows', n = 5) => `<div class="ui-skw"><p class="ui-skl"><img src="tas/tas.png" alt="">読み込み中…</p><div class="ui-sk ${kind}" aria-busy="true" aria-label="読み込み中">${Array.from({ length: n }, () => '<i></i>').join('')}</div></div>`;
 const ST_PAGES = {
   'deals.html': ['#view', () => stEmpty('条件に合う案件はありません。条件を変えるか、新しい案件を作ってください', '<button type="button" class="btn btn-dark" onclick="GVA.openNewDeal()">新しい案件</button>'), 'rows'],
   'clients.html': ['#list', () => stEmpty('まだクライアントがありません', '<button type="button" class="btn btn-dark" onclick="document.getElementById(\'add\').click()">クライアント追加</button>'), 'rows'],

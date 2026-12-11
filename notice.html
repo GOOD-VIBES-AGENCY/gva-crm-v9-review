@@ -861,7 +861,7 @@ body { background: #EEF0F5 !important; }
       </div>
       <aside class="nside">
         <section class="nc"><h2>いま気にすること</h2><div class="sum"><div class="r"><small>期限を過ぎた案件</small><b id="nc-late"></b></div><div class="o"><small>日付を直す</small><b>4</b></div><div><small>返事待ち</small><b>5</b></div><div><small>今日の済み</small><b>2</b></div></div></section>
-        <section class="nc" id="pc"><h2>今日の投稿確認</h2><p class="pc-s">今日・明日に投稿予定の起用者（全案件）。URLが入っていない人は赤</p><ul class="pcl" id="pcl"></ul></section>
+        <section class="nc" id="pc"><h2><img class="tas-s" id="pc-tas" src="tas/tas-wait.png" alt="">今日の投稿確認</h2><p class="pc-s">今日・明日に投稿予定の起用者（全案件）。URLが入っていない人は赤</p><ul class="pcl" id="pcl"></ul></section>
         <section class="nc"><h2>知らせが届く決まり</h2><ol class="rl"><li>アサインのときは期日が必須</li><li>日付を直すときは理由が必須。案件の担当と依頼した人に届く</li><li>期限を過ぎたら、案件の担当と依頼した人に届く</li><li>実績の日付が入ったら、依頼した人に「済み」が届く</li></ol></section>
         <section class="nc"><h2>受け取り方</h2><div class="tw">アプリ<button class="tg" role="switch" aria-label="アプリで受け取る" aria-checked="true"></button></div><div class="tw">メール<button class="tg" role="switch" aria-label="メールで受け取る" aria-checked="false"></button></div><div class="tw">Slack<button class="tg" role="switch" aria-label="Slackで受け取る" aria-checked="true"></button></div></section>
       </aside>
@@ -907,7 +907,8 @@ const N = [
 ];
 // 今日の投稿確認：[日, 起用者, 案件, 投稿URL]
 const PC = [['今日','松本 ひな','ブランドB 新色リップ 120名','https://www.instagram.com/p/mock-matsumoto-1208/'],['今日','高木 りな','ブランドB 新色リップ 120名',''],['今日','小林 さき','ブランドK 年末の投稿企画',''],['明日','佐々木 あや','ブランドB 新色リップ 120名',''],['明日','中村 ゆい','ブランドS 春のボディケア','']];
-function renderPC() { document.getElementById('pcl').innerHTML = PC.map(p => `<li class="${p[3]?'':'no'}"><span class="d">${p[0]}</span><span class="w"><b>${p[1]}</b><small><a href="deal.html">${p[2]}</a></small></span>${p[3]?`<a class="u" href="${p[3]}" target="_blank" rel="noopener">URLを見る</a>`:`<span class="u x">URL未入力</span>`}</li>`).join(''); }
+function renderPC() { const tz = document.getElementById('pc-tas'); if (tz) tz.src = PC.every(p => p[3]) ? 'tas/tas-done.png' : 'tas/tas-wait.png';   // URLがそろえば緑、足りなければ黄
+  document.getElementById('pcl').innerHTML = PC.map(p => `<li class="${p[3]?'':'no'}"><span class="d">${p[0]}</span><span class="w"><b>${p[1]}</b><small><a href="deal.html">${p[2]}</a></small></span>${p[3]?`<a class="u" href="${p[3]}" target="_blank" rel="noopener">URLを見る</a>`:`<span class="u x">URL未入力</span>`}</li>`).join(''); }
 const IC = { lt: 'i-alert', dt: 'i-cal', ok: 'i-todo', as: 'i-team', ms: 'i-chat' };
 const F = [['all','すべて',()=>true],['me','自分あて',n=>n[3]],['dt','日付を直す',n=>n[1]==='dt'],['lt','期限を過ぎた',n=>n[1]==='lt'],['ok','済み',n=>n[1]==='ok']];
 let f = 'all';

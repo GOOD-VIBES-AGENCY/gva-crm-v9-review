@@ -810,6 +810,8 @@ tr.soft td { color: var(--ink-4); }
 .pc-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 34px 28px 30px; margin: 0; position: relative; overflow: hidden; }
 .pc-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; background: radial-gradient(120% 100% at 50% 0%, #EEF4FE 0%, rgba(238,244,254,0) 70%); pointer-events: none; display: none; }
 .pc-date { margin: 0; font-size: 15px; color: var(--ink-2); font-weight: 500; }
+.pc-hero { position: relative; } .pc-tas { position: absolute; top: 16px; right: 16px; width: 56px; height: auto; }
+@media (max-width: 760px) { .pc-tas { width: 44px; top: 12px; right: 12px; } }
 .pc-clock { margin: 6px 0 2px; font: 300 88px/1 var(--num); letter-spacing: -.03em; color: var(--ink); }
 .pc-clock .sec { font-size: 26px; color: var(--ink-4); margin-left: 4px; letter-spacing: 0; }
 .pc-real { margin: 8px 0 16px; font-size: 12px; color: var(--ink-4); }
@@ -1239,7 +1241,7 @@ function render() {
   document.getElementById('app').innerHTML = `${pageHead('打刻')}
     ${forgotten ? `<div class="alr" role="alert"><svg class="ic"><use href="#i-alert"/></svg><p>${esc(mdw(forgotten))} の退勤が打刻されていません</p>${btn('req-open', '修正を申請', { value: 'correction', date: forgotten }, 'ab sm')}</div>` : ''}
     <div class="pc-g">
-    <section class="ac pc-hero"><p class="pc-date">${esc(mdw(today))}</p><p class="pc-clock" id="punch-clock">${esc(now)}</p>
+    <section class="ac pc-hero"><img class="pc-tas" src="tas/tas-clock.png" alt=""><p class="pc-date">${esc(mdw(today))}</p><p class="pc-clock" id="punch-clock">${esc(now)}</p>
       <p class="pc-real">${esc(PUNCH_REAL_NOTE)}</p>
       <p class="pc-st ${st}"><i></i>${esc(ATT_STATES[st])}</p>
       <div class="pc-btns">${buttons}</div></section>
